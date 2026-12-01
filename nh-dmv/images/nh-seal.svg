@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="sealTitle">
+  <title id="sealTitle">New Hampshire DMV seal — Safety · Vehicles</title>
+  <defs>
+    <path id="seal-arc-top" d="M 36,100 A 64,64 0 0 1 164,100" fill="none"/>
+    <path id="seal-arc-bot" d="M 36,100 A 64,64 0 0 0 164,100" fill="none"/>
+  </defs>
+  <circle cx="100" cy="100" r="99" fill="#16204A"/>
+  <circle cx="100" cy="100" r="92" fill="#FEFA07"/>
+  <circle cx="100" cy="100" r="68" fill="#16204A"/>
+  <text fill="#16204A" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.4">
+    <textPath href="#seal-arc-top" startOffset="50%" text-anchor="middle">SAFETY · NEW HAMPSHIRE</textPath>
+  </text>
+  <text fill="#16204A" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" letter-spacing="3.2">
+    <textPath href="#seal-arc-bot" startOffset="50%" text-anchor="middle">VEHICLES</textPath>
+  </text>
+  <path fill="#FEFA07" transform="translate(34 28) scale(0.82)" d="M34 4c8 1 16 5 22 12l8 14 7 18 4 18c1 10 0 20-2 29l-6 18-8 16-9 12-10 7-12 2-11-5-8-12-6-16-4-18c-1-12 1-24 4-35l7-20 8-16C22 9 28 5 34 4z"/>
+  <text x="100" y="148" text-anchor="middle" fill="#FEFA07" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="800" letter-spacing="2.5">DMV</text>
+</svg>

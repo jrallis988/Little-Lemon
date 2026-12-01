@@ -54,7 +54,19 @@
       <p>Welcome. Answer a few questions and we’ll build a simple plan for your license, vehicle, title, and residency documents — so you know what to do in your first 60 days.</p>
     </header>
 
-    <div class="wizard" id="new-resident-quiz" data-new-resident-quiz>
+    <div class="wizard" id="new-resident-quiz" data-new-resident-quiz data-save-flow="new-resident">
+      <nav class="flow-stepper" aria-label="Progress">
+        <p class="flow-stepper-status" id="new-resident-step-status">Step 1 of 4: Eligibility</p>
+        <ol>
+          <li data-flow-step="0" class="is-active">Eligibility</li>
+          <li data-flow-step="1">Vehicle</li>
+          <li data-flow-step="2">Title</li>
+          <li data-flow-step="3">Documents</li>
+        </ol>
+        <div class="flow-stepper-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-save-later>Save &amp; finish later</button>
+        </div>
+      </nav>
       <div class="wizard-steps" aria-label="Quiz progress">
         <div class="wizard-step is-active" data-quiz-step-indicator="0"><span>1</span>License</div>
         <div class="wizard-step" data-quiz-step-indicator="1"><span>2</span>Vehicle</div>

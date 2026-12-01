@@ -4,6 +4,7 @@
   const AUTH_KEY = 'nhdmv_demo_signed_in';
   const BOOKING_KEY = 'nhdmv_demo_booking';
   const ORDER_KEY = 'nhdmv_demo_order';
+  const SAVE_KEY = 'nhdmv_demo_saved_flows';
 
   const isSignedIn = () => localStorage.getItem(AUTH_KEY) === '1';
   const setSignedIn = (on) => {
@@ -142,6 +143,78 @@
         return `<span class="way ${cls}">${label}</span>`;
       })
       .join('');
+  }
+
+  function brandLockupHtml() {
+    return `<span class="brand-lockup" aria-hidden="true">
+      <svg class="brand-shield" viewBox="0 0 42 44" width="42" height="44">
+        <path fill="#16204A" d="M7 2h28l5 7v21c0 7-10 12-19 15C10.5 42 2 37 2 30V9z"/>
+        <path fill="#FEFA07" d="M20.5 7.2l4.2 2.1 2.1 4.4 1.7 5.2.7 5.1-.9 5-2.1 4.4-2.8 3.2-3.4 1.6-3.2-.6-2.4-3.1-1.6-4.4-.7-5.2.9-5.4 1.8-4.8 2.4-4.2 3.3-2.3z"/>
+        <text x="21" y="41.2" text-anchor="middle" fill="#FEFA07" font-size="7.4" font-weight="800" font-family="Arial, sans-serif" letter-spacing="0.8">DMV</text>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <span class="brand-name">New Hampshire</span>
+      <span class="brand-sub">Division of Motor Vehicles</span>
+    </span>`;
+  }
+
+  function initBrandChrome() {
+    if (!document.querySelector('link[rel="icon"]') || document.querySelector('link[rel="icon"][href^="data:"]')) {
+      document.querySelectorAll('link[rel="icon"]').forEach((el) => el.remove());
+      const icon = document.createElement('link');
+      icon.rel = 'icon';
+      icon.type = 'image/svg+xml';
+      icon.href = 'images/favicon.svg';
+      document.head.appendChild(icon);
+      const touch = document.createElement('link');
+      touch.rel = 'apple-touch-icon';
+      touch.href = 'images/app-icon.svg';
+      document.head.appendChild(touch);
+    }
+    const theme = document.querySelector('meta[name="theme-color"]');
+    if (theme) theme.setAttribute('content', '#16204A');
+
+    const brand = $('.brand');
+    if (brand && !brand.querySelector('.brand-lockup')) {
+      brand.innerHTML = brandLockupHtml();
+    }
+
+    const header = $('.app-header');
+    if (header && !$('.civic-bar', header)) {
+      const bar = document.createElement('div');
+      bar.className = 'civic-bar';
+      bar.innerHTML = `<span>Mon–Fri · most offices 8:00–4:30</span><a href="tel:6032274000">603-227-4000</a><span>15 branches</span>`;
+      header.appendChild(bar);
+    }
+  }
+
+  function savedFlows() {
+    try {
+      return JSON.parse(localStorage.getItem(SAVE_KEY) || '[]');
+    } catch {
+      return [];
+    }
+  }
+
+  function initSaveLater() {
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-save-later]');
+      if (!btn) return;
+      const host = btn.closest('[data-save-flow]') || $('#main');
+      const flow = host?.dataset.saveFlow || 'journey';
+      const label = host?.querySelector('.flow-stepper-status')?.textContent || 'Saved progress';
+      const list = savedFlows().filter((s) => s.flow !== flow);
+      list.unshift({
+        flow,
+        label,
+        href: location.pathname.split('/').pop() || 'index.html',
+        savedAt: new Date().toISOString()
+      });
+      localStorage.setItem(SAVE_KEY, JSON.stringify(list.slice(0, 6)));
+      setSignedIn(true);
+      toast('Saved in this demo — finish from your dashboard');
+    });
   }
 
   /* Auth chrome — Sign in / Dashboard / Sign out across pages */
@@ -311,9 +384,9 @@
             <p>${booking.branch} · ${booking.date} · ${booking.time}</p>
             <p style="margin-top:0.35rem">Confirmation ${booking.confirmationId}</p>
           </div>
-          <div class="appt-actions">
+            <div class="appt-actions">
             <a class="btn btn-primary btn-sm" href="confirmation.html#appointment">Print receipt</a>
-            <a class="btn btn-secondary btn-sm" href="appointments.html#service=${encodeURIComponent(booking.serviceId || 'other')}">Reschedule</a>
+            <a class="btn btn-ghost btn-sm" href="appointments.html#service=${encodeURIComponent(booking.serviceId || 'other')}">Reschedule</a>
             <button type="button" class="btn btn-ghost btn-sm" data-cancel-booking>Cancel</button>
           </div>
         </div>`);
@@ -411,7 +484,7 @@
               ${bookDisabled
                 ? `<button type="button" class="btn btn-secondary btn-sm" disabled>Closed</button>`
                 : `<a class="btn btn-primary btn-sm" href="appointments.html#branch=${b.id}">Book here</a>`}
-              <a class="btn btn-secondary btn-sm" href="checklist.html">What to bring</a>
+              <a class="btn btn-ghost btn-sm" href="branch.html#${b.id}">Hours &amp; parking</a>
             </div>
           </article>`;
         })
@@ -836,8 +909,8 @@
           </div>
           <div>
             <h2>Resident</h2>
-            <div class="summary-row"><span>Name</span><span>${booking.name}</span></div>
-            <div class="summary-row"><span>Email</span><span>${booking.email}</span></div>
+            <div class="summary-row"><span>Name</span><span>${booking.name || window.NHDMV?.user?.name || 'Alex Morgan'}</span></div>
+            <div class="summary-row"><span>Email</span><span>${booking.email || window.NHDMV?.user?.email || 'alex.morgan@email.demo'}</span></div>
             <div class="summary-row"><span>Help line</span><span><a href="tel:6032274000">603-227-4000</a></span></div>
           </div>
         </div>
@@ -845,12 +918,36 @@
           <h3>Before you go</h3>
           <p>Bring original documents. Run the <a href="checklist.html">What to bring</a> checklist. Confirmation emails on the live site come from noreply@dos.nh.gov — check spam.</p>
         </div>
+        <div class="pass-card">
+          <svg class="pass-qr" viewBox="0 0 29 29" aria-hidden="true">${qrSvg(booking.confirmationId)}</svg>
+          <div>
+            <h3>Mobile appointment pass</h3>
+            <p>Show this code at the counter with a photo ID. ${booking.confirmationId} · ${booking.date} · ${booking.time}</p>
+          </div>
+        </div>
         <div class="hero-actions" style="margin-top:1.25rem">
           <button type="button" class="btn btn-primary" onclick="window.print()">Print receipt</button>
-          <a class="btn btn-navy" href="dashboard.html">View dashboard</a>
-          <a class="btn btn-secondary" href="checklist.html">What to bring</a>
+          <a class="btn btn-ghost" href="dashboard.html">Dashboard</a>
+          <a class="btn btn-ghost" href="checklist.html">What to bring</a>
         </div>
       </div>`;
+  }
+
+  function qrSvg(seed) {
+    let n = 0;
+    for (let i = 0; i < String(seed).length; i++) n = (n * 31 + String(seed).charCodeAt(i)) >>> 0;
+    const cells = [];
+    for (let y = 0; y < 29; y++) {
+      for (let x = 0; x < 29; x++) {
+        const finder =
+          (x < 7 && y < 7) || (x > 21 && y < 7) || (x < 7 && y > 21);
+        const on = finder
+          ? x === 0 || y === 0 || x === 6 || y === 6 || x === 22 || y === 28 || (x > 1 && x < 5 && y > 1 && y < 5) || (x > 23 && x < 27 && y > 1 && y < 5) || (x > 1 && x < 5 && y > 23 && y < 27)
+          : ((n + x * 7 + y * 13) % 5) < 2;
+        if (on) cells.push(`<rect x="${x}" y="${y}" width="1" height="1"/>`);
+      }
+    }
+    return `<rect width="29" height="29" fill="#fff"/>${cells.join('')}`;
   }
 
   function money(n) {
@@ -910,6 +1007,31 @@
     const result = $('#vanity-result');
     const requestForm = $('#vanity-request-form');
     let chosen = null;
+    const comboInput = $('#vanity-combo');
+    const plateCombo = $('#live-plate-combo');
+    const plateStatus = $('#live-plate-status');
+    const plateFlag = $('#live-plate-flag');
+    const livePlate = $('#live-plate');
+
+    function previewCombo() {
+      const combo = (comboInput?.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 7);
+      if (comboInput && comboInput.value !== combo) comboInput.value = combo;
+      if (plateCombo) plateCombo.textContent = combo || 'NH';
+      if (plateStatus) plateStatus.textContent = `${combo.length} / 7`;
+      if (!livePlate) return;
+      livePlate.classList.remove('is-taken', 'is-open');
+      if (plateFlag) plateFlag.textContent = '';
+      if (combo.length < 2) return;
+      if (TAKEN.has(combo)) {
+        livePlate.classList.add('is-taken');
+        if (plateFlag) plateFlag.textContent = 'Taken';
+      } else {
+        livePlate.classList.add('is-open');
+        if (plateFlag) plateFlag.textContent = 'Open';
+      }
+    }
+    comboInput?.addEventListener('input', previewCombo);
+    previewCombo();
 
     const typeLabels = {
       passenger: 'Passenger vanity',
@@ -1068,6 +1190,22 @@
   function initRealIdChecker() {
     const form = $('#realid-checker');
     if (!form) return;
+    const FLOW = ['Eligibility', 'Documents', 'Review', 'Confirmation'];
+    function setFlow(n) {
+      const status = $('#realid-step-status');
+      if (status) status.textContent = `Step ${n + 1} of 4: ${FLOW[n]}`;
+      $$('[data-flow-step]').forEach((el) => {
+        const i = Number(el.dataset.flowStep);
+        el.classList.toggle('is-active', i === n);
+        el.classList.toggle('is-done', i < n);
+      });
+    }
+    setFlow(1);
+    form.addEventListener('change', () => {
+      const answers = $$('input[type="checkbox"]', form);
+      const done = answers.filter((a) => a.checked).length;
+      setFlow(done === answers.length ? 2 : 1);
+    });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const answers = $$('input[type="checkbox"]', form);
@@ -1075,11 +1213,12 @@
       const out = $('#realid-result');
       out.hidden = false;
       out.className = `result-box ${ok ? '' : 'warn'}`;
+      setFlow(ok ? 3 : 1);
       out.innerHTML = ok
         ? `<h3>Likely eligible to book</h3><p>REAL ID Operator fee is <strong>$60.00</strong> on the official schedule. Bring originals to your appointment.</p>
            <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap">
              <a class="btn btn-primary" href="appointments.html#service=real-id">Book REAL ID appointment</a>
-             <a class="btn btn-secondary" href="checklist.html#intent=real-id">Full document wizard</a>
+             <a class="btn btn-ghost" href="checklist.html#intent=real-id">Full document wizard</a>
            </div>`
         : `<h3>Complete the checklist first</h3><p>Missing documents are the #1 reason REAL ID visits fail. Finish the items above or open the full wizard.</p>`;
     });
@@ -1528,7 +1667,7 @@
             <div class="summary-row"><span>Where</span><span>${detail.where}</span></div>
             <div class="hero-actions" style="margin-top:1rem;flex-direction:column">
               <a class="btn btn-primary btn-block" href="${detail.primaryCta.href}">${detail.primaryCta.label}</a>
-              ${detail.secondaryCta ? `<a class="btn btn-secondary btn-block" href="${detail.secondaryCta.href}">${detail.secondaryCta.label}</a>` : ''}
+              ${detail.secondaryCta ? `<a class="btn btn-ghost btn-block" href="${detail.secondaryCta.href}">${detail.secondaryCta.label}</a>` : ''}
             </div>
           </div>
           <div class="panel readiness-card">
@@ -1810,6 +1949,7 @@
       }
     });
 
+    const FLOW = ['Eligibility', 'Vehicle', 'Title', 'Documents'];
     function show(n) {
       step = n;
       steps.forEach((p, i) => {
@@ -1818,6 +1958,13 @@
       indicators.forEach((t, i) => {
         t.classList.toggle('is-active', i === step);
         t.classList.toggle('is-done', i < step);
+      });
+      const status = $('#new-resident-step-status');
+      if (status) status.textContent = `Step ${step + 1} of 4: ${FLOW[step]}`;
+      $$('[data-flow-step]', root).forEach((el) => {
+        const i = Number(el.dataset.flowStep);
+        el.classList.toggle('is-active', i === step);
+        el.classList.toggle('is-done', i < step);
       });
     }
 
@@ -1902,10 +2049,26 @@
     const reqEl = $('#journey-requirements');
     const nextEl = $('#journey-next-action');
 
+    const FLOW = ['Eligibility', 'Documents', 'Review', 'Confirmation'];
+    function flowIndex() {
+      if (current <= 1) return 0;
+      if (current <= 3) return 1;
+      if (current === 4) return 2;
+      return 3;
+    }
+
     function render() {
       $$('[data-journey-step]', journey).forEach((el, i) => {
         el.classList.toggle('is-active', i === current);
         el.classList.toggle('is-done', i < current);
+      });
+      const fi = flowIndex();
+      const status = $('#first-license-step-status');
+      if (status) status.textContent = `Step ${fi + 1} of 4: ${FLOW[fi]}`;
+      $$('[data-flow-step]').forEach((el) => {
+        const i = Number(el.dataset.flowStep);
+        el.classList.toggle('is-active', i === fi);
+        el.classList.toggle('is-done', i < fi);
       });
       const step = steps[current];
       if (!step) return;
@@ -1923,8 +2086,8 @@
       if (nextEl) {
         nextEl.innerHTML = `
           <a class="btn btn-primary" href="${step.action.href}">${step.action.label}</a>
-          <button type="button" class="btn btn-secondary" data-journey-prev ${current === 0 ? 'disabled' : ''}>Previous step</button>
-          <button type="button" class="btn btn-navy" data-journey-next ${current === steps.length - 1 ? 'disabled' : ''}>Next step</button>`;
+          <button type="button" class="btn btn-ghost" data-journey-prev ${current === 0 ? 'disabled' : ''}>Previous step</button>
+          <button type="button" class="btn btn-ghost" data-journey-next ${current === steps.length - 1 ? 'disabled' : ''}>Next step</button>`;
       }
     }
 
@@ -2139,6 +2302,16 @@
       if (booking && /appointment/i.test(`${c.eyebrow} ${c.title}`)) return false;
       return true;
     });
+    savedFlows().forEach((s) => {
+      live.push({
+        eyebrow: 'Saved for later',
+        title: s.label,
+        body: 'Continue this demo workflow on this device.',
+        cta: 'Resume',
+        href: s.href,
+        tone: 'ok'
+      });
+    });
     const cards = [...live, ...canned].slice(0, 4);
     host.innerHTML = cards
       .map(
@@ -2146,7 +2319,7 @@
           <p class="attention-eyebrow">${c.eyebrow}</p>
           <h3>${c.title}</h3>
           <p>${c.body}</p>
-          <a class="btn btn-primary btn-sm" href="${c.href}">${c.cta} →</a>
+          <a class="btn btn-primary btn-sm" href="${c.href}">${c.cta}</a>
         </article>`
       )
       .join('');
@@ -2213,6 +2386,7 @@
       { href: 'fees.html', label: 'Fees' },
       { href: 'contact.html', label: 'Contact' },
       { href: 'faq.html', label: 'FAQ' },
+      { href: 'brand.html', label: 'Brand system' },
       { href: 'dashboard.html', label: 'Dashboard' }
     ];
     const journeys = [
@@ -2279,11 +2453,12 @@
       footer.innerHTML = `
         <div class="footer-inner footer-connected">
           <div>
+            <img class="footer-seal" src="images/nh-seal.svg" width="68" height="68" alt="NH DMV seal">
             <div class="footer-brand">NH DMV</div>
             <p>New Hampshire Division of Motor Vehicles. Demo portal — not a live state system and not affiliated with the State of New Hampshire.</p>
             <div class="hero-actions" style="margin-top:0.85rem">
               <a class="btn btn-primary btn-sm" href="appointments.html">Book appointment</a>
-              <a class="btn btn-secondary btn-sm" href="contact.html">Contact</a>
+              <a class="btn btn-ghost btn-sm" href="contact.html">Contact</a>
             </div>
           </div>
           <div>
@@ -2329,7 +2504,9 @@
   }
 
   initDemoForms();
+  initBrandChrome();
   initAuthChrome();
+  initSaveLater();
   initHeaderSearch();
   initSiteConnectivity();
   initHomeAuth();

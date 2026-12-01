@@ -118,5 +118,9 @@
   {
     "file": "confirmation.png",
     "label": "Appointment receipt"
+  },
+  {
+    "file": "brand.png",
+    "label": "Brand system"
   }
 ]

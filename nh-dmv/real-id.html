@@ -54,6 +54,19 @@
       <p>Required for domestic flights and secure federal facilities. Check documents here, then book — all in one place.</p>
     </header>
 
+    <nav class="flow-stepper" data-save-flow="real-id" aria-label="Progress">
+      <p class="flow-stepper-status" id="realid-step-status">Step 2 of 4: Documents</p>
+      <ol>
+        <li data-flow-step="0" class="is-done">Eligibility</li>
+        <li data-flow-step="1" class="is-active">Documents</li>
+        <li data-flow-step="2">Review</li>
+        <li data-flow-step="3">Confirmation</li>
+      </ol>
+      <div class="flow-stepper-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-save-later>Save &amp; finish later</button>
+      </div>
+    </nav>
+
     <div class="flow-grid">
       <section class="panel">
         <h2>When you need it</h2>
@@ -83,8 +96,8 @@
         <div class="summary-row"><span>1</span><span>Verify documents</span></div>
         <div class="summary-row"><span>2</span><span>Book appointment</span></div>
         <div class="summary-row"><span>3</span><span>Bring originals</span></div>
-        <a class="btn btn-primary btn-block" style="margin-top:1rem" href="checklist.html#intent=real-id">Full document wizard</a>
-        <a class="btn btn-secondary btn-block" style="margin-top:0.5rem" href="appointments.html#service=real-id">Skip to booking</a>
+        <a class="btn btn-primary btn-block" style="margin-top:1rem" href="appointments.html#service=real-id">Book REAL ID</a>
+        <a class="btn btn-ghost btn-block" style="margin-top:0.5rem" href="checklist.html#intent=real-id">Full document wizard</a>
         <a class="btn btn-ghost btn-block" style="margin-top:0.35rem" href="renew.html">Renewing soon?</a>
       </aside>
     </div>

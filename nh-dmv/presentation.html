@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#16204A">
+  <title>Workspace mockup — NH DMV</title>
+  <base href="/nh-dmv/">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="topbar"><div class="topbar-inner"></div></div>
+  <header class="app-header">
+    <div class="header-top">
+      <a class="brand" href="index.html" aria-label="NH DMV home"></a>
+      <nav class="life-nav" id="life-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="license.html">License &amp; ID</a>
+        <a href="vehicle.html">Vehicle</a>
+        <a href="records.html">Records</a>
+        <a href="appointments.html">Appointments</a>
+        <a href="branches.html">Branches</a>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-primary btn-sm" href="appointments.html">Book appointment</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="life-nav"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="page">
+    <header class="page-intro">
+      <p class="section-kicker">Presentation</p>
+      <h1>Desk mockup — real screens</h1>
+      <p>Ultrawide, tablet, printed lockup cards, and the Version 2.0 guidelines cover use exports from this portal — not generated desk photos.</p>
+    </header>
+    <div class="desk-scene">
+      <figure class="desk-monitor">
+        <img src="screenshots/home.png" alt="Home screen on ultrawide monitor">
+      </figure>
+      <div class="desk-row">
+        <figure class="desk-tablet">
+          <img src="screenshots/vanity.png" alt="Vanity check on tablet">
+        </figure>
+        <div class="desk-book">
+          <img src="images/nh-seal.svg" alt="">
+          <h2>NH DMV: Brand and User Guidelines — Version 2.0</h2>
+          <p>Navy #16204A · Yellow #FEFA07</p>
+        </div>
+        <div class="desk-card">
+          <img src="images/nh-seal.svg" width="72" height="72" alt="Seal">
+          <p style="font-weight:800;color:var(--navy);margin-top:0.5rem">Circular seal</p>
+          <p class="field-hint" style="margin:0">Footer · hero · print</p>
+        </div>
+        <div class="desk-card">
+          <p style="font-weight:800;color:var(--navy)">Navbar lockup</p>
+          <p class="field-hint">Shield + live type. Do not scale the circular seal into 32px chrome.</p>
+        </div>
+      </div>
+    </div>
+    <p class="field-hint" style="margin-top:1rem">Open <a href="all-screens.html">every screen</a> including mobile frames.</p>
+  </main>
+  <footer class="app-footer"></footer>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

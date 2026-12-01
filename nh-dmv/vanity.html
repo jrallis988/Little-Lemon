@@ -54,13 +54,23 @@
       <p>Passenger plates allow up to 7 characters. Demo availability is simulated — not a live DMV inventory check.</p>
     </header>
 
+    <div class="plate-stage" style="margin-bottom:1.25rem">
+      <div class="live-plate" id="live-plate" aria-live="polite">
+        <span class="live-plate-state">New Hampshire</span>
+        <span class="live-plate-combo" id="live-plate-combo">NH</span>
+        <span class="live-plate-motto">Live Free or Die</span>
+        <span class="live-plate-flag" id="live-plate-flag"></span>
+        <span class="live-plate-status" id="live-plate-status">0 / 7</span>
+      </div>
+    </div>
+
     <div class="flow-grid">
       <form class="panel" id="vanity-check-form">
         <h2>Availability</h2>
         <div class="field">
           <label for="vanity-combo">Combination</label>
           <input id="vanity-combo" required maxlength="7" autocomplete="off" placeholder="e.g. GRANITE" aria-describedby="vanity-combo-hint">
-          <p class="field-hint" id="vanity-combo-hint">Letters and numbers · 2–7 characters · no spaces. Try GRANITE to see a taken result.</p>
+          <p class="field-hint" id="vanity-combo-hint">Letters and numbers · 2–7 characters · no spaces. Availability updates on the plate. Try GRANITE to see a taken result.</p>
         </div>
         <div class="field">
           <label for="vanity-type">Plate type</label>
