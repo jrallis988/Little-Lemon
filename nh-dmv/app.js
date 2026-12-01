@@ -88,7 +88,7 @@
   }
 
   function initDemoForms() {
-    ['#appt-form', '#renew-form', '#america-order-form'].forEach((sel) => {
+    ['#appt-form', '#renew-form', '#america-order-form', '#request-form'].forEach((sel) => {
       const form = $(sel);
       if (!form) return;
       form.setAttribute('novalidate', '');
@@ -290,38 +290,54 @@
     if (nameEl) nameEl.textContent = user.name.split(' ')[0];
 
     const booking = JSON.parse(sessionStorage.getItem(BOOKING_KEY) || 'null');
-    const extra = booking
-      ? `<div class="appt-row">
+    const order = JSON.parse(sessionStorage.getItem(ORDER_KEY) || 'null');
+
+    const nextHint = $('#dash-next-hint');
+    const nextValue = $('#dash-next-value');
+    if (booking) {
+      if (nextValue) nextValue.textContent = booking.time || 'Held';
+      if (nextHint) nextHint.textContent = `${booking.service} · ${booking.branch} · ${booking.date}`;
+    } else {
+      if (nextValue) nextValue.textContent = 'None held';
+      if (nextHint) nextHint.textContent = 'Book when you need a counter visit';
+    }
+
+    const live = [];
+    if (booking) {
+      live.push(`<div class="appt-row">
           <div>
-            <span class="badge badge-ok">Just booked</span>
+            <span class="badge badge-ok">Your appointment</span>
             <h3 style="margin-top:0.4rem">${booking.service}</h3>
             <p>${booking.branch} · ${booking.date} · ${booking.time}</p>
-            <p style="margin-top:0.35rem"><a href="confirmation.html">View receipt</a> · confirmation ${booking.confirmationId}</p>
+            <p style="margin-top:0.35rem">Confirmation ${booking.confirmationId}</p>
           </div>
           <div class="appt-actions">
-            <a class="btn btn-secondary btn-sm" href="appointments.html#service=${encodeURIComponent(booking.serviceId || 'other')}&reschedule=1">Reschedule</a>
+            <a class="btn btn-primary btn-sm" href="confirmation.html#appointment">Print receipt</a>
+            <a class="btn btn-secondary btn-sm" href="appointments.html#service=${encodeURIComponent(booking.serviceId || 'other')}">Reschedule</a>
+            <button type="button" class="btn btn-ghost btn-sm" data-cancel-booking>Cancel</button>
           </div>
-        </div>`
-      : '';
+        </div>`);
+    }
+    if (order) {
+      live.push(`<div class="appt-row">
+          <div>
+            <span class="badge badge-info">Last completed</span>
+            <h3 style="margin-top:0.4rem">${order.heading || order.item || order.kind}</h3>
+            <p>${order.counter || 'Recorded in this demo'} · ${order.confirmationId || ''}</p>
+          </div>
+          <div class="appt-actions">
+            <a class="btn btn-primary btn-sm" href="confirmation.html">Print receipt</a>
+          </div>
+        </div>`);
+    }
 
     list.innerHTML = `
-      ${extra}
-      <div class="appt-row">
-        <div>
-          <span class="badge badge-ok">Confirmed</span>
-          <h3 style="margin-top:0.4rem">Knowledge test</h3>
-          <p>Concord DMV · Thursday, Mar 12, 2026 · 10:30 AM</p>
-        </div>
-        <div class="appt-actions">
-          <a class="btn btn-secondary btn-sm" href="appointments.html#service=knowledge-test&reschedule=1">Reschedule</a>
-          <button type="button" class="btn btn-ghost btn-sm" data-cancel="knowledge">Cancel</button>
-        </div>
-      </div>
+      ${live.join('')}
       <div class="appt-row">
         <div>
           <span class="badge badge-warn">Action needed</span>
           <h3 style="margin-top:0.4rem">License renewal window</h3>
-          <p>${user.licenseType} · expires ${user.licenseExpires} · REAL ID fee $60.00</p>
+          <p>${user.licenseType} · expires ${user.licenseExpires} · Operator $50 · REAL ID $60</p>
         </div>
         <div class="appt-actions">
           <a class="btn btn-primary btn-sm" href="renew.html">Start renewal</a>
@@ -331,18 +347,19 @@
         <div>
           <span class="badge badge-info">On file</span>
           <h3 style="margin-top:0.4rem">Vehicle registration</h3>
-          <p>Plate ${user.plate} · pay town/city permit fees before state portion</p>
+          <p>Plate ${user.plate} · pay town/city permit fees before the state portion</p>
         </div>
         <div class="appt-actions">
-          <a class="btn btn-secondary btn-sm" href="vehicle.html">Manage vehicle</a>
+          <a class="btn btn-secondary btn-sm" href="registration.html">Renew registration</a>
         </div>
       </div>`;
 
     list.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-cancel]');
-      if (!btn) return;
-      btn.closest('.appt-row')?.remove();
-      toast('Appointment canceled in this demo');
+      if (e.target.closest('[data-cancel-booking]')) {
+        sessionStorage.removeItem(BOOKING_KEY);
+        toast('Appointment canceled in this demo');
+        location.reload();
+      }
     });
   }
 
@@ -583,8 +600,10 @@
   function initConfirmation() {
     const root = $('#confirmation-root');
     if (!root) return;
-    const order = JSON.parse(sessionStorage.getItem(ORDER_KEY) || 'null');
+    let order = JSON.parse(sessionStorage.getItem(ORDER_KEY) || 'null');
     const booking = JSON.parse(sessionStorage.getItem(BOOKING_KEY) || 'null');
+    const wantAppt = params.get('id') === 'appointment' || params.get('intent') === 'appointment';
+    if (wantAppt) order = null;
 
     if (order?.kind === 'america-250') {
       root.innerHTML = `
@@ -747,6 +766,40 @@
           <div class="hero-actions" style="margin-top:1.25rem">
             <button type="button" class="btn btn-primary" onclick="window.print()">Print receipt</button>
             <a class="btn btn-navy" href="vehicle.html">Vehicle hub</a>
+          </div>
+        </div>`;
+      return;
+    }
+
+    if (order?.kind && order.heading) {
+      const rows = (order.rows || [])
+        .map(([k, v]) => `<div class="summary-row"><span>${k}</span><span>${v}</span></div>`)
+        .join('');
+      root.innerHTML = `
+        <div class="receipt" id="receipt">
+          <div class="receipt-banner">
+            <p class="section-kicker" style="color:var(--navy-mid)">${order.kicker || 'Request'}</p>
+            <h1>${order.heading}</h1>
+            <p>Confirmation <strong>${order.confirmationId}</strong> · demo — not a live state record</p>
+          </div>
+          <div class="receipt-grid">
+            <div>
+              <h2>Details</h2>
+              ${rows}
+            </div>
+            <div>
+              <h2>Which counter</h2>
+              <p>${order.counter || 'See the service page for town vs branch vs Concord.'}</p>
+            </div>
+          </div>
+          <div class="result-box" style="margin-top:1.25rem">
+            <h3>What happens next</h3>
+            <p>${order.next || 'Keep this receipt. Nothing was billed or posted to a live DMV system.'}</p>
+          </div>
+          <div class="hero-actions" style="margin-top:1.25rem">
+            <button type="button" class="btn btn-primary" onclick="window.print()">Print receipt</button>
+            <a class="btn btn-navy" href="dashboard.html">Dashboard</a>
+            <a class="btn btn-secondary" href="index.html">Home</a>
           </div>
         </div>`;
       return;
@@ -1151,6 +1204,86 @@
     });
   }
 
+  function finishRequest(reqId, form) {
+    const spec = window.NHDMV?.requests?.[reqId];
+    if (!spec) return;
+    const rows = (spec.fields || []).map((f) => {
+      const el = form.querySelector(`#${f.id}`) || document.getElementById(f.id);
+      const val = el ? (el.tagName === 'SELECT' ? el.selectedOptions[0]?.textContent : el.value) : f.value || '';
+      return [f.label, val];
+    });
+    sessionStorage.setItem(
+      ORDER_KEY,
+      JSON.stringify({
+        kind: reqId,
+        kicker: spec.title,
+        heading: 'Request received',
+        confirmationId: `NHREQ-${Date.now().toString().slice(-6)}`,
+        rows,
+        counter: spec.counter,
+        next: spec.lede,
+        createdAt: new Date().toISOString()
+      })
+    );
+    setSignedIn(true);
+    location.href = 'confirmation.html';
+  }
+
+  function initRequestFlow() {
+    const form = $('#request-form');
+    if (!form || !window.NHDMV?.requests) return;
+    const id = params.get('id');
+    const spec = window.NHDMV.requests[id];
+    const empty = $('#req-empty');
+    if (!spec) {
+      if (empty) empty.classList.add('is-visible');
+      return;
+    }
+    if (empty) empty.classList.remove('is-visible');
+    form.hidden = false;
+    const title = $('#req-title');
+    const lede = $('#req-lede');
+    const kicker = $('#req-kicker');
+    if (title) title.textContent = spec.title;
+    if (lede) lede.textContent = spec.lede;
+    if (kicker) kicker.textContent = 'Which counter';
+    document.title = `${spec.title} — NH DMV`;
+    const counter = $('#req-counter');
+    const counterBody = $('#req-counter-body');
+    if (counter && spec.counter) {
+      counter.hidden = false;
+      if (counterBody) counterBody.textContent = spec.counter;
+    }
+    const fee = $('#req-fee');
+    if (fee) fee.textContent = spec.fee;
+    const submit = $('#req-submit');
+    if (submit) submit.textContent = spec.submit || 'Submit request';
+    const fields = $('#req-fields');
+    if (fields) {
+      fields.innerHTML = spec.fields
+        .map((f) => {
+          if (f.type === 'select') {
+            const opts = (f.options || []).map((o) => `<option>${o}</option>`).join('');
+            return `<div class="field"><label for="${f.id}">${f.label}</label><select id="${f.id}" required>${opts}</select></div>`;
+          }
+          const type = f.type || 'text';
+          const ac = f.autocomplete ? ` autocomplete="${f.autocomplete}"` : '';
+          const val = f.value ? ` value="${f.value}"` : '';
+          return `<div class="field"><label for="${f.id}">${f.label}</label><input id="${f.id}" type="${type}" required${ac}${val}></div>`;
+        })
+        .join('');
+    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const invalid = firstInvalidControl(form);
+      if (invalid) {
+        invalid.focus();
+        return;
+      }
+      finishRequest(id, form);
+    });
+  }
+
   function initRecordsActions() {
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-inline-action]');
@@ -1165,6 +1298,13 @@
     $$('form[data-demo-submit]').forEach((form) => {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
+        const panel = form.closest('section');
+        const map = { 'mvr-panel': 'mvr', 'accident-panel': 'accident', 'ticket-panel': 'ticket' };
+        const reqId = map[panel?.id];
+        if (reqId && window.NHDMV?.requests?.[reqId]) {
+          finishRequest(reqId, form);
+          return;
+        }
         const done = form.querySelector('[data-demo-done]');
         if (done) done.hidden = false;
         toast('Submitted in-demo — not sent to state systems');
@@ -1373,6 +1513,11 @@
             <h2>Expected process</h2>
             <ol class="process-list">${detail.process.map((p) => `<li>${p}</li>`).join('')}</ol>
           </section>
+          ${
+            detail.counter
+              ? `<div class="counter-box"><h2>${detail.counter.title}</h2><p>${detail.counter.body}</p></div>`
+              : `<div class="counter-box"><h2>Which counter</h2><p>${detail.where}</p></div>`
+          }
           ${related ? `<section class="panel"><h2>Related services</h2><div class="tax-list">${related}</div></section>` : ''}
         </div>
         <aside class="service-rail sticky-rail">
@@ -1849,8 +1994,7 @@
       if (e.target.closest('[data-address-back]')) show(Math.max(step - 1, 0));
       if (e.target.closest('[data-address-submit]')) {
         e.preventDefault();
-        show(steps.length - 1);
-        toast('Address change submitted (demo)');
+        form.requestSubmit();
       }
       if (e.target.closest('[data-address-show-error]')) {
         form.hidden = true;
@@ -1865,8 +2009,27 @@
     });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      show(steps.length - 1);
-      toast('Address change submitted (demo)');
+      fillReview();
+      sessionStorage.setItem(
+        ORDER_KEY,
+        JSON.stringify({
+          kind: 'address',
+          kicker: 'Address change',
+          heading: 'Address change received',
+          confirmationId: `NHADR-${Date.now().toString().slice(-6)}`,
+          item: 'Address change reprint',
+          rows: [
+            ['License / ID', $('#addr-license')?.value || ''],
+            ['Name', $('#addr-last')?.value || ''],
+            ['New address', $('#addr-review-address')?.textContent || '']
+          ],
+          counter: 'Reprint is $10. Drop box friendly — not a town-clerk motor vehicle window.',
+          next: 'The card mails to the new address on file. Demo only — not billed.',
+          createdAt: new Date().toISOString()
+        })
+      );
+      setSignedIn(true);
+      location.href = 'confirmation.html';
     });
     show(0);
   }
@@ -1949,7 +2112,35 @@
   function initProactiveDashboard() {
     const host = $('#attention-board');
     if (!host || !window.NHDMV?.attentionCards) return;
-    host.innerHTML = window.NHDMV.attentionCards
+    const booking = JSON.parse(sessionStorage.getItem(BOOKING_KEY) || 'null');
+    const order = JSON.parse(sessionStorage.getItem(ORDER_KEY) || 'null');
+    const live = [];
+    if (booking) {
+      live.push({
+        eyebrow: 'Appointment held',
+        title: booking.service,
+        body: `${booking.branch} · ${booking.date} · ${booking.time}`,
+        cta: 'Print receipt',
+        href: 'confirmation.html',
+        tone: 'ok'
+      });
+    }
+    if (order) {
+      live.push({
+        eyebrow: 'Last transaction',
+        title: order.heading || order.item || 'Request received',
+        body: `${order.confirmationId || ''} · demo — not a live state record`.trim(),
+        cta: 'Print receipt',
+        href: 'confirmation.html',
+        tone: 'ok'
+      });
+    }
+    const canned = window.NHDMV.attentionCards.filter((c) => {
+      if (booking && /appointment/i.test(`${c.eyebrow} ${c.title}`)) return false;
+      return true;
+    });
+    const cards = [...live, ...canned].slice(0, 4);
+    host.innerHTML = cards
       .map(
         (c) => `<article class="attention-card tone-${c.tone}">
           <p class="attention-eyebrow">${c.eyebrow}</p>
@@ -2006,11 +2197,12 @@
           'service.html',
           'change-address.html',
           'new-resident.html',
-          'motorcycle.html'
+          'motorcycle.html',
+          'request.html'
         ]
       },
-      { href: 'vehicle.html', label: 'Vehicle', match: ['vehicle.html', 'america-250.html', 'plates.html', 'vanity.html', 'registration.html', 'placard.html'] },
-      { href: 'records.html', label: 'Records', match: ['records.html'] },
+      { href: 'vehicle.html', label: 'Vehicle', match: ['vehicle.html', 'america-250.html', 'plates.html', 'vanity.html', 'registration.html', 'placard.html', 'request.html'] },
+      { href: 'records.html', label: 'Records', match: ['records.html', 'request.html'] },
       { href: 'appointments.html', label: 'Appointments', match: ['appointments.html', 'confirmation.html'] },
       { href: 'branches.html', label: 'Branches', match: ['branches.html', 'branch.html', 'locations.html'] }
     ];
@@ -2019,6 +2211,8 @@
       { href: 'online.html', label: 'Can I do this online?' },
       { href: 'checklist.html', label: 'Am I ready?' },
       { href: 'fees.html', label: 'Fees' },
+      { href: 'contact.html', label: 'Contact' },
+      { href: 'faq.html', label: 'FAQ' },
       { href: 'dashboard.html', label: 'Dashboard' }
     ];
     const journeys = [
@@ -2086,10 +2280,10 @@
         <div class="footer-inner footer-connected">
           <div>
             <div class="footer-brand">NH DMV</div>
-            <p>Task-first NH DMV. Not an official State of New Hampshire website.</p>
+            <p>New Hampshire Division of Motor Vehicles. Demo portal — not a live state system and not affiliated with the State of New Hampshire.</p>
             <div class="hero-actions" style="margin-top:0.85rem">
               <a class="btn btn-primary btn-sm" href="appointments.html">Book appointment</a>
-              <a class="btn btn-secondary btn-sm" href="search.html">Search tasks</a>
+              <a class="btn btn-secondary btn-sm" href="contact.html">Contact</a>
             </div>
           </div>
           <div>
@@ -2107,13 +2301,13 @@
                 .slice(0, 6)
                 .map((j) => `<li><a href="${j.href}">${j.label}</a></li>`)
                 .join('')}
-              <li><a href="../index.html">Artistic Fountain portfolio</a></li>
+              <li><a href="faq.html">FAQ</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© 2026 Artistic Fountain · Conceptual redesign — not affiliated with the State of New Hampshire.</span>
-          <a href="index.html">Back to portal home</a>
+          <span>Demo only — nothing is billed or posted to a live DMV record.</span>
+          <a href="contact.html">603-227-4000</a>
         </div>`;
     }
 
@@ -2157,6 +2351,7 @@
   initRenewal();
   initRegistrationFlow();
   initPlacardFlow();
+  initRequestFlow();
   initRecordsActions();
   initMyRecords();
   initNotices();

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d3557">
+  <title>Request — NH DMV</title>
+  <base href="/nh-dmv/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="topbar"><div class="topbar-inner"><div class="topbar-meta"><span>Mon–Fri · most offices 8:00–4:30</span><span>603-227-4000</span><span>15 branches statewide</span></div></div></div>
+  <header class="app-header">
+    <div class="header-top">
+      <a class="brand" href="index.html" aria-label="NH DMV home"><span class="brand-mark">NH</span><span class="brand-text"><span class="brand-name">NH DMV</span><span class="brand-sub">Division of Motor Vehicles</span></span></a>
+      <nav class="life-nav" id="life-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="license.html">License &amp; ID</a>
+        <a href="vehicle.html">Vehicle</a>
+        <a href="records.html">Records</a>
+        <a href="appointments.html">Appointments</a>
+        <a href="branches.html">Branches</a>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-primary btn-sm" href="appointments.html">Book appointment</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="life-nav"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="page page-narrow">
+    <header class="page-intro">
+      <p class="section-kicker" id="req-kicker">Request</p>
+      <h1 id="req-title">Choose a service</h1>
+      <p id="req-lede">Open a request from Vehicle, Records, or a service page.</p>
+    </header>
+    <div class="counter-box" id="req-counter" hidden>
+      <h2>Which counter</h2>
+      <p id="req-counter-body"></p>
+    </div>
+    <form class="panel" id="request-form" hidden>
+      <div id="req-fields"></div>
+      <p class="fee-callout" id="req-fee"></p>
+      <button class="btn btn-primary form-submit" type="submit" id="req-submit">Submit request</button>
+      <p class="field-hint">Demo only — not a live State of New Hampshire filing.</p>
+    </form>
+    <div class="empty-state is-visible" id="req-empty">
+      <h2>No request selected</h2>
+      <p>Use a link such as <code>request.html#title</code>.</p>
+      <div class="hero-actions" style="margin-top:1rem">
+        <a class="btn btn-primary" href="vehicle.html">Vehicle</a>
+        <a class="btn btn-secondary" href="records.html">Records</a>
+        <a class="btn btn-navy" href="search.html">Search tasks</a>
+      </div>
+    </div>
+  </main>
+  <footer class="app-footer"></footer>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

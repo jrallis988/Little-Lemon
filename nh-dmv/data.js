@@ -189,21 +189,22 @@ window.NHDMV = {
     { id: 'duplicate', category: 'license', group: 'updates', name: 'Duplicate license or ID', blurb: 'Replace lost, stolen, or damaged credentials — $20.00', ways: ['online', 'drop', 'appt'], href: 'service.html#duplicate', fee: '$20' },
     { id: 'address', category: 'license', group: 'updates', name: 'Update address', blurb: 'Address change reprint — $10.00 · drop box friendly', ways: ['drop'], href: 'change-address.html', fee: '$10' },
     { id: 'name-change', category: 'license', group: 'updates', name: 'Name or gender change', blurb: 'Bring certified court or vital records to your appointment', ways: ['appt'], href: 'service.html#name-change' },
+    { id: 'cdl', category: 'license', group: 'testing', name: 'CDL knowledge or skills test', blurb: 'Commercial tests by appointment — medical certificate must be on file', ways: ['appt'], href: 'service.html#cdl' },
     { id: 'cdl-med', category: 'license', group: 'updates', name: 'CDL medical card update', blurb: 'Submit via drop box, email, or mail', ways: ['drop', 'mail'], href: 'service.html#cdl-med' },
     { id: 'reg-renew', category: 'vehicle', group: 'registration', name: 'Renew vehicle registration', blurb: 'Pay town/city permit fees first, then state portion at DMV or municipal agent', ways: ['drop', 'appt'], href: 'registration.html' },
     { id: 'reg-new', category: 'vehicle', group: 'registration', name: 'New or transfer registration', blurb: 'Title and plate workflows · first-time plate fee $8.00', ways: ['drop', 'appt'], href: 'vehicle.html#reg-new', fee: '+$8 plates' },
     { id: 'temp-plates', category: 'vehicle', group: 'registration', name: 'Temporary plates', blurb: 'Short-term plates while permanent paperwork clears', ways: ['drop', 'appt'], href: 'vehicle.html#temp-plates' },
-    { id: 'boat', category: 'vehicle', group: 'registration', name: 'Boat registration', blurb: 'New, renew, or commercial boat registration', ways: ['drop', 'appt'], href: 'vehicle.html#boat' },
+    { id: 'boat', category: 'vehicle', group: 'registration', name: 'Boat registration', blurb: 'New, renew, or commercial boat registration', ways: ['drop', 'appt'], href: 'request.html#boat' },
     { id: 'title', category: 'vehicle', group: 'titles', name: 'Certificate of title', blurb: 'New title processing with ownership documents', ways: ['drop', 'appt'], href: 'vehicle.html#title' },
-    { id: 'dup-title', category: 'vehicle', group: 'titles', name: 'Duplicate title', blurb: 'Replace a lost or damaged title via drop box or appointment', ways: ['drop', 'appt'], href: 'vehicle.html#dup-title' },
+    { id: 'dup-title', category: 'vehicle', group: 'titles', name: 'Duplicate title', blurb: 'Replace a lost or damaged title via drop box or appointment', ways: ['drop', 'appt'], href: 'request.html#dup-title' },
     { id: 'america-250', category: 'vehicle', group: 'specialty', name: 'America’s 250th commemorative plate', blurb: 'Cover plate $25 + $4.95 shipping · display Jan 1, 2026 – Jul 4, 2027 · LCHIP proceeds', ways: ['online'], href: 'america-250.html', fee: '$25 + $4.95 ship' },
     { id: 'vanity', category: 'vehicle', group: 'specialty', name: 'Vanity plates', blurb: 'Personalized plate combinations and other specialty designs', ways: ['online', 'appt'], href: 'vanity.html' },
     { id: 'placard', category: 'vehicle', group: 'specialty', name: 'Walking disability placard', blurb: 'Accessible parking placard applications', ways: ['drop', 'appt'], href: 'placard.html' },
     { id: 'mvr', category: 'records', group: 'records', name: 'Request your driving record', blurb: 'Your own record only online · third-party requests must go to Concord', ways: ['online', 'drop', 'appt'], href: 'records.html#mvr', fee: '$20 research' },
     { id: 'accident', category: 'records', group: 'records', name: 'Request accident report', blurb: 'Drop-box request for crash reports', ways: ['drop'], href: 'records.html#accident' },
-    { id: 'ticket', category: 'records', group: 'compliance', name: 'Respond to a ticket', blurb: 'Pay or respond online when eligible · Financial Responsibility in Concord', ways: ['online', 'drop', 'appt'], href: 'records.html#ticket' },
-    { id: 'restoration', category: 'records', group: 'compliance', name: 'Pay restoration fee', blurb: 'Reinstate after suspension when eligible', ways: ['drop', 'appt'], href: 'records.html#restoration' },
-    { id: 'interlock', category: 'records', group: 'compliance', name: 'Ignition interlock info', blurb: 'Removal appointments available in Concord only', ways: ['appt'], href: 'records.html#interlock' }
+    { id: 'ticket', category: 'records', group: 'compliance', name: 'Respond to a ticket', blurb: 'Pay or respond online when eligible · Financial Responsibility in Concord', ways: ['online', 'drop', 'appt'], href: 'request.html#ticket' },
+    { id: 'restoration', category: 'records', group: 'compliance', name: 'Pay restoration fee', blurb: 'Reinstate after suspension when eligible', ways: ['drop', 'appt'], href: 'request.html#restoration' },
+    { id: 'interlock', category: 'records', group: 'compliance', name: 'Ignition interlock info', blurb: 'Removal appointments available in Concord only', ways: ['appt'], href: 'request.html#interlock' }
   ],
 
   branches: [
@@ -573,7 +574,11 @@ window.NHDMV = {
       process: ['Gather certified documents', 'Book appointment', 'Update credential at counter'],
       appointment: true,
       where: 'Licensing branches by appointment',
-      primaryCta: { label: 'Book appointment', href: 'appointments.html' },
+      counter: {
+        title: 'Appointment with certified originals',
+        body: 'Name and gender marker changes are done at a licensing branch with certified court or vital records — not by drop box alone.'
+      },
+      primaryCta: { label: 'File change request', href: 'request.html#name-change' },
       secondaryCta: { label: 'Checklist', href: 'checklist.html#intent=name-change' },
       beforeBegin: ['Obtain certified copies', 'Update SSA records if name changed'],
       related: ['duplicate']
@@ -589,7 +594,11 @@ window.NHDMV = {
       process: ['Obtain medical certificate', 'Submit via drop box / mail / email path', 'Confirm on file'],
       appointment: false,
       where: 'Drop box · mail · email path',
-      primaryCta: { label: 'Open checklist', href: 'checklist.html#intent=cdl-med' },
+      counter: {
+        title: 'File first, then test',
+        body: 'Medical certificates go in the drop box, mail, or this portal. They are not a town-clerk item. Book a CDL test only after the card is on file.'
+      },
+      primaryCta: { label: 'Submit medical card', href: 'request.html#cdl-med' },
       secondaryCta: { label: 'Find a branch', href: 'branches.html' },
       beforeBegin: ['Have the original or certified certificate'],
       related: []
@@ -604,7 +613,11 @@ window.NHDMV = {
       cost: 'Town/city fees vary · state portion per schedule · plates/decals as needed',
       process: ['Pay municipal permit fees', 'Complete state registration', 'Receive decal / confirmation'],
       appointment: false,
-      where: 'Municipal agent · DMV drop box · appointment',
+      where: 'Town or city clerk first for municipal permit fees, then DMV drop box, municipal agent, or appointment for the state portion',
+      counter: {
+        title: 'Town clerk first, then the state',
+        body: 'Pay municipal permit fees at your city or town. The DMV cannot finish registration until those fees are paid. State work is drop box, municipal agent, or appointment — not a walk-in window.'
+      },
       primaryCta: { label: 'Renew registration', href: 'registration.html' },
       secondaryCta: { label: 'Book appointment', href: 'appointments.html#service=registration' },
       beforeBegin: ['Check municipal requirements', 'Confirm insurance'],
@@ -636,8 +649,12 @@ window.NHDMV = {
       cost: 'Per title fee schedule',
       process: ['Assemble ownership chain', 'Submit via drop box or appointment', 'Receive title'],
       appointment: false,
-      where: 'Drop box · appointment',
-      primaryCta: { label: 'Title services', href: 'vehicle.html#title' },
+      where: 'Branch drop box or appointment. Complex chains often go to Concord (23 Hazen Drive). Town clerks do not issue titles.',
+      counter: {
+        title: 'Not town hall',
+        body: 'Titles are a state function. Use a branch drop box or book an appointment. Ownership problems and research are handled at Concord DMV, 23 Hazen Drive.'
+      },
+      primaryCta: { label: 'Submit title request', href: 'request.html#title' },
       secondaryCta: { label: 'Book appointment', href: 'appointments.html#service=registration' },
       beforeBegin: ['Do not laminate titles', 'Bring complete ownership chain'],
       related: ['reg-new', 'dup-title']
@@ -689,6 +706,280 @@ window.NHDMV = {
       secondaryCta: { label: 'My DMV records', href: 'records.html' },
       beforeBegin: ['Have your license number ready'],
       related: ['ticket']
+    },
+    'dup-title': {
+      title: 'Duplicate title',
+      summary: 'Replace a lost, stolen, or damaged New Hampshire certificate of title.',
+      eligible: 'Owners of NH-titled vehicles whose title is missing or unusable.',
+      online: 'partial',
+      onlineLabel: 'Request in this portal — finish by drop box or appointment',
+      docs: ['Vehicle identification (VIN, plate)', 'Owner identification', 'Lienholder information if a lien is on file'],
+      cost: 'Per duplicate title fee schedule',
+      process: ['Identify the vehicle', 'Submit the request', 'Mail or pick up the replacement title'],
+      appointment: false,
+      where: 'Drop box or appointment · Concord if a lien or research is involved',
+      counter: {
+        title: 'State title work',
+        body: 'Duplicate titles are not issued by town clerks. Most requests go through a branch drop box. Lien and research cases go to Concord, 23 Hazen Drive.'
+      },
+      primaryCta: { label: 'Request duplicate title', href: 'request.html#dup-title' },
+      secondaryCta: { label: 'Book appointment', href: 'appointments.html#service=registration' },
+      beforeBegin: ['Have the VIN ready', 'Note any lienholder'],
+      related: ['title', 'reg-new']
+    },
+    boat: {
+      title: 'Boat registration',
+      summary: 'Register or renew a boat with the state after any municipal steps that apply.',
+      eligible: 'Owners of boats required to be registered in New Hampshire.',
+      online: 'partial',
+      onlineLabel: 'Start the request here — drop box or appointment to finish',
+      docs: ['Hull identification / registration number if renewing', 'Proof of ownership', 'Owner ID'],
+      cost: 'Per boat registration schedule',
+      process: ['Identify the vessel', 'Submit the request', 'Receive decal / confirmation'],
+      appointment: false,
+      where: 'DMV drop box or appointment — not a town motor vehicle window unless that town is a municipal agent',
+      counter: {
+        title: 'State registration',
+        body: 'Boat registration is a DMV transaction. If your town is a municipal agent they may collect fees; otherwise use a branch drop box or appointment.'
+      },
+      primaryCta: { label: 'Start boat registration', href: 'request.html#boat' },
+      secondaryCta: { label: 'Book appointment', href: 'appointments.html#service=registration' },
+      beforeBegin: ['Have hull ID or current registration'],
+      related: ['reg-renew']
+    },
+    'temp-plates': {
+      title: 'Temporary plates',
+      summary: 'Short-term plates while permanent title or registration paperwork clears.',
+      eligible: 'Residents who need legal plates while a title or out-of-state transfer is pending.',
+      online: 'visit',
+      onlineLabel: 'Appointment or drop box — not a fully online issuance',
+      docs: ['Proof of ownership or pending title', 'ID', 'Insurance'],
+      cost: 'Per temporary plate schedule',
+      process: ['Explain why permanent plates are pending', 'Submit request', 'Display temps until permanents arrive'],
+      appointment: true,
+      where: 'Branch appointment or drop box',
+      counter: {
+        title: 'Branch, not town hall',
+        body: 'Temporary plates are issued by the DMV, not the city clerk. Book a registration/title appointment or use a drop box with complete paperwork.'
+      },
+      primaryCta: { label: 'Request temporary plates', href: 'request.html#temp-plates' },
+      secondaryCta: { label: 'Book appointment', href: 'appointments.html#service=registration' },
+      beforeBegin: ['Bring ownership paperwork', 'Confirm insurance'],
+      related: ['title', 'reg-new']
+    },
+    cdl: {
+      title: 'CDL knowledge or skills test',
+      summary: 'Commercial driver testing by appointment. A current medical examiner certificate must be on file.',
+      eligible: 'Applicants who meet CDL age, medical, and knowledge/skills prerequisites.',
+      online: 'visit',
+      onlineLabel: 'Book online — test in person',
+      docs: ['CDL permit or application', 'Medical examiner certificate', 'Identity documents'],
+      cost: 'CDL Class A/B/C $60.00 · learner permit additional $20.00 · endorsements $10.00 each',
+      process: ['File medical certificate', 'Book the correct test type', 'Take the test at a CDL-capable location'],
+      appointment: true,
+      where: 'CDL testing locations by appointment — medical updates via drop box, mail, or this portal',
+      counter: {
+        title: 'Testing branch plus medical file',
+        body: 'Skills and knowledge tests are appointment-only. Submit the medical card first (drop box, mail, or this portal). Not every branch offers CDL skills tests.'
+      },
+      primaryCta: { label: 'Book CDL test', href: 'appointments.html#service=cdl' },
+      secondaryCta: { label: 'Submit medical card', href: 'request.html#cdl-med' },
+      beforeBegin: ['Have a current medical certificate', 'Know class and endorsements'],
+      related: ['cdl-med', 'knowledge']
+    },
+    ticket: {
+      title: 'Respond to a motor vehicle ticket',
+      summary: 'Pay or contest a ticket when eligible. Hearings and Financial Responsibility are Concord.',
+      eligible: 'People with an NH motor vehicle ticket or summons.',
+      online: 'partial',
+      onlineLabel: 'Pay or respond here when eligible',
+      docs: ['Ticket / summons number', 'License number'],
+      cost: 'Fine amount on the ticket · additional FR fees if applicable',
+      process: ['Enter ticket number', 'Choose pay or hearing', 'Get a receipt or Concord next step'],
+      appointment: false,
+      where: 'Online/demo response here · Financial Responsibility and hearings at Concord, 23 Hazen Drive',
+      counter: {
+        title: 'Pay here, hearings in Concord',
+        body: 'Eligible payments can be recorded in this portal (demo). License restoration and Financial Responsibility are Concord DMV, 23 Hazen Drive — not your local branch window.'
+      },
+      primaryCta: { label: 'Respond to ticket', href: 'request.html#ticket' },
+      secondaryCta: { label: 'Restoration fee', href: 'request.html#restoration' },
+      beforeBegin: ['Have the summons number'],
+      related: ['restoration']
+    },
+    restoration: {
+      title: 'Pay a restoration fee',
+      summary: 'Reinstate after a suspension when you are eligible. Concord handles Financial Responsibility.',
+      eligible: 'Drivers who have completed suspension requirements and owe a restoration fee.',
+      online: 'partial',
+      onlineLabel: 'Start here — Concord if FR is involved',
+      docs: ['License number', 'Notice of suspension / eligibility'],
+      cost: 'Restoration fee per official schedule',
+      process: ['Confirm you are eligible to restore', 'Submit payment request', 'Wait for record update'],
+      appointment: false,
+      where: 'Drop box or this portal for a simple fee · Concord (23 Hazen Drive) for Financial Responsibility',
+      counter: {
+        title: 'Concord for Financial Responsibility',
+        body: 'A simple restoration fee can be submitted here or at a drop box. If you were told to deal with Financial Responsibility, that work is Concord DMV only — 23 Hazen Drive.'
+      },
+      primaryCta: { label: 'Submit restoration request', href: 'request.html#restoration' },
+      secondaryCta: { label: 'Book Concord', href: 'appointments.html#service=other&branch=concord' },
+      beforeBegin: ['Read your suspension notice', 'Do not drive until the record shows eligible'],
+      related: ['ticket', 'interlock']
+    },
+    interlock: {
+      title: 'Ignition interlock',
+      summary: 'Information and Concord-only appointments for interlock removal.',
+      eligible: 'Drivers required to install or remove an ignition interlock device.',
+      online: 'visit',
+      onlineLabel: 'Removal appointments in Concord only',
+      docs: ['License', 'Provider paperwork', 'Court or DMV order'],
+      cost: 'Device fees are paid to the provider · DMV visit has no separate listed demo fee',
+      process: ['Install through an approved provider', 'Complete the required period', 'Book Concord for removal'],
+      appointment: true,
+      where: 'Concord DMV, 23 Hazen Drive — not other branches',
+      counter: {
+        title: 'Concord only',
+        body: 'Interlock removal is not offered at Manchester, Nashua, or other licensing offices. Book Concord (23 Hazen Drive).'
+      },
+      primaryCta: { label: 'Request Concord appointment', href: 'request.html#interlock' },
+      secondaryCta: { label: 'Book Concord', href: 'appointments.html#service=other&branch=concord' },
+      beforeBegin: ['Confirm the required period is complete'],
+      related: ['restoration']
+    }
+  },
+
+  requests: {
+    title: {
+      title: 'Certificate of title',
+      lede: 'State title work — not town hall. Demo only; nothing is recorded on a live title system.',
+      counter: 'Use a branch drop box or appointment. Research and problem cases go to Concord, 23 Hazen Drive.',
+      fee: 'Per title fee schedule · demo — not billed',
+      submit: 'Submit title request',
+      fields: [
+        { id: 'req-name', label: 'Owner full name', value: 'Alex Morgan', autocomplete: 'name' },
+        { id: 'req-vin', label: 'VIN', value: '1HGCM82633A004352' },
+        { id: 'req-prior', label: 'Prior title or MSO number', value: 'NH-T-482193' }
+      ]
+    },
+    'dup-title': {
+      title: 'Duplicate title',
+      lede: 'Replace a lost or damaged title. Town clerks cannot print this.',
+      counter: 'Drop box or appointment. Lien or research cases: Concord, 23 Hazen Drive.',
+      fee: 'Duplicate title fee · demo — not billed',
+      submit: 'Request duplicate title',
+      fields: [
+        { id: 'req-name', label: 'Owner full name', value: 'Alex Morgan', autocomplete: 'name' },
+        { id: 'req-vin', label: 'VIN', value: '1HGCM82633A004352' },
+        { id: 'req-plate', label: 'Current plate (if any)', value: '482-193' }
+      ]
+    },
+    boat: {
+      title: 'Boat registration',
+      lede: 'Register or renew a boat with the DMV.',
+      counter: 'DMV drop box or appointment. A municipal agent may collect fees if your town offers that.',
+      fee: 'Per boat schedule · demo — not billed',
+      submit: 'Submit boat registration',
+      fields: [
+        { id: 'req-name', label: 'Owner full name', value: 'Alex Morgan', autocomplete: 'name' },
+        { id: 'req-hull', label: 'Hull ID / registration number', value: 'NH1234AB' },
+        { id: 'req-town', label: 'Town of principal use', value: 'Concord' }
+      ]
+    },
+    'temp-plates': {
+      title: 'Temporary plates',
+      lede: 'Short-term plates while a title or transfer is pending.',
+      counter: 'Branch appointment or drop box — not the city clerk motor vehicle window.',
+      fee: 'Temporary plate fee · demo — not billed',
+      submit: 'Request temporary plates',
+      fields: [
+        { id: 'req-name', label: 'Full name', value: 'Alex Morgan', autocomplete: 'name' },
+        { id: 'req-vin', label: 'VIN', value: '1HGCM82633A004352' },
+        { id: 'req-reason', label: 'Why permanents are pending', value: 'Out-of-state title in transit' }
+      ]
+    },
+    'cdl-med': {
+      title: 'CDL medical certificate',
+      lede: 'File a medical examiner certificate so you can test or keep a CDL current.',
+      counter: 'Drop box, mail, or this form. Skills tests are still by appointment at a CDL site.',
+      fee: 'No separate listed submission fee · demo',
+      submit: 'Submit medical certificate',
+      fields: [
+        { id: 'req-name', label: 'Full name', value: 'Alex Morgan', autocomplete: 'name' },
+        { id: 'req-cdl', label: 'CDL / license number', value: 'NHL482193' },
+        { id: 'req-exp', label: 'Certificate expiration', value: '2027-06-01', type: 'date' }
+      ]
+    },
+    'name-change': {
+      title: 'Name or gender marker change',
+      lede: 'Certified court or vital records are required. This files the request; issuance is at the counter.',
+      counter: 'Licensing branch by appointment with certified originals. Not a drop-box-only change.',
+      fee: 'Credential reissue fees · demo — not billed',
+      submit: 'File change request',
+      fields: [
+        { id: 'req-name', label: 'Current name on credential', value: 'Alex Morgan', autocomplete: 'name' },
+        { id: 'req-new', label: 'New name (if changing)', value: 'Alex Morgan' },
+        { id: 'req-license', label: 'License / ID number', value: 'NHL482193' }
+      ]
+    },
+    ticket: {
+      title: 'Respond to a ticket',
+      lede: 'Pay or request a hearing. Financial Responsibility stays in Concord.',
+      counter: 'Eligible payments can be recorded here (demo). Hearings and FR: Concord, 23 Hazen Drive.',
+      fee: 'Fine on the summons · demo — not billed',
+      submit: 'Submit response',
+      fields: [
+        { id: 'req-ticket', label: 'Ticket / summons number', value: 'NH-2026-004812' },
+        { id: 'req-license', label: 'License number', value: 'NHL482193' },
+        { id: 'req-action', label: 'Action', type: 'select', options: ['Pay fine', 'Request hearing in Concord', 'Submit documentation'] }
+      ]
+    },
+    restoration: {
+      title: 'Restoration fee',
+      lede: 'Ask to restore driving privileges after a suspension when you are eligible.',
+      counter: 'Simple fee: this form or a drop box. Financial Responsibility: Concord only, 23 Hazen Drive.',
+      fee: 'Restoration fee per schedule · demo — not billed',
+      submit: 'Submit restoration request',
+      fields: [
+        { id: 'req-name', label: 'Full name', value: 'Alex Morgan', autocomplete: 'name' },
+        { id: 'req-license', label: 'License number', value: 'NHL482193' },
+        { id: 'req-notice', label: 'Suspension notice number', value: 'FR-2026-118' }
+      ]
+    },
+    interlock: {
+      title: 'Ignition interlock — Concord',
+      lede: 'Removal is Concord only. This holds a Concord appointment request.',
+      counter: 'Concord DMV, 23 Hazen Drive. Other branches cannot remove an interlock.',
+      fee: 'Provider fees are separate · demo',
+      submit: 'Request Concord appointment',
+      fields: [
+        { id: 'req-name', label: 'Full name', value: 'Alex Morgan', autocomplete: 'name' },
+        { id: 'req-license', label: 'License number', value: 'NHL482193' },
+        { id: 'req-provider', label: 'Interlock provider', value: 'Approved NH provider' }
+      ]
+    },
+    mvr: {
+      title: 'Driving record (your own)',
+      lede: 'Your own MVR. Third-party research stays in Concord.',
+      counter: 'Your own record: this portal. Someone else’s record: Concord research, 23 Hazen Drive.',
+      fee: '$20.00 research when Concord handles it · demo — not billed',
+      submit: 'Request my record',
+      fields: [
+        { id: 'req-license', label: 'License / ID number', value: 'NHL482193' },
+        { id: 'req-dob', label: 'Date of birth', type: 'date', value: '1992-06-14' }
+      ]
+    },
+    accident: {
+      title: 'Accident report',
+      lede: 'Drop-box style request for a crash report.',
+      counter: 'Processed like a drop-box request. Not an instant download.',
+      fee: 'Copy fees may apply · demo',
+      submit: 'Submit report request',
+      fields: [
+        { id: 'req-date', label: 'Incident date', type: 'date', value: '2026-02-01' },
+        { id: 'req-town', label: 'Town / city', value: 'Concord' },
+        { id: 'req-name', label: 'Your name', value: 'Alex Morgan', autocomplete: 'name' }
+      ]
     }
   },
 
@@ -708,7 +999,15 @@ window.NHDMV = {
     { phrases: ['america', '250', 'commemorative', 'cover plate', 'celebrate america', 'lchip', 'specialty plate'], title: 'America’s 250th commemorative plate', blurb: 'Order the cover plate online — $25 + shipping.', href: 'america-250.html', badge: 'Online' },
     { phrases: ['vanity', 'personalized plate', 'custom plate', 'moose plate', 'parks plate'], title: 'Vanity & specialty plates', blurb: 'Check a combination, then request the plate.', href: 'vanity.html', badge: 'Plates' },
     { phrases: ['motorcycle', 'bike', 'rider training', 'motorcycle permit', 'endorsement'], title: 'Motorcycle rider training', blurb: 'Seasonal training, permit, and endorsement path.', href: 'motorcycle.html', badge: 'Training' },
-    { phrases: ['video', 'how to appointment', 'how to make an appointment', 'appointment video'], title: 'How to make an appointment', blurb: 'Short how-to video with transcript, then book.', href: 'appointments.html#how-to-video', badge: 'Video' }
+    { phrases: ['video', 'how to appointment', 'how to make an appointment', 'appointment video'], title: 'How to make an appointment', blurb: 'Short how-to video with transcript, then book.', href: 'appointments.html#how-to-video', badge: 'Video' },
+    { phrases: ['title', 'duplicate title', 'lost title', 'ownership'], title: 'Certificate of title', blurb: 'State title work — not town hall.', href: 'request.html#title', badge: 'State / Concord' },
+    { phrases: ['cdl', 'commercial', 'class a', 'medical card', 'dot physical'], title: 'CDL testing & medical card', blurb: 'Book a test and file the medical certificate.', href: 'service.html#cdl', badge: 'Appointment' },
+    { phrases: ['boat', 'vessel', 'hull'], title: 'Boat registration', blurb: 'Register a boat with the DMV.', href: 'request.html#boat', badge: 'Drop box or appt' },
+    { phrases: ['ticket', 'summons', 'fine', 'speeding'], title: 'Respond to a ticket', blurb: 'Pay or ask for a Concord hearing.', href: 'request.html#ticket', badge: 'Online / Concord' },
+    { phrases: ['suspension', 'restore', 'restoration', 'reinstatement'], title: 'Pay a restoration fee', blurb: 'Concord handles Financial Responsibility.', href: 'request.html#restoration', badge: 'Concord if FR' },
+    { phrases: ['interlock', 'ignition'], title: 'Ignition interlock', blurb: 'Removal appointments in Concord only.', href: 'request.html#interlock', badge: 'Concord only' },
+    { phrases: ['phone', 'call', 'contact', 'customer service'], title: 'Contact DMV', blurb: '603-227-4000 and what the line can do.', href: 'contact.html', badge: 'Help' },
+    { phrases: ['faq', 'question', 'help'], title: 'Frequently asked questions', blurb: 'Appointments, town fees, REAL ID, and this demo.', href: 'faq.html', badge: 'Help' }
   ],
 
   firstLicenseJourney: [

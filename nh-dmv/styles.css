@@ -2031,3 +2031,19 @@ summary:focus-visible {
 @media (max-width: 560px) {
   .screen-wall { grid-template-columns: 1fr; }
 }
+
+.counter-box {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--navy);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.15rem;
+}
+.counter-box h2 {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  color: var(--navy);
+  margin: 0 0 0.35rem;
+}
+.counter-box p { margin: 0; color: var(--ink); font-size: 0.95rem; }
