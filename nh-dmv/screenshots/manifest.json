@@ -77,7 +77,7 @@
   },
   {
     "file": "change-address.png",
-    "label": "Change address"
+    "label": "Change of address"
   },
   {
     "file": "america-250.png",
@@ -94,6 +94,22 @@
   {
     "file": "motorcycle.png",
     "label": "Motorcycle training"
+  },
+  {
+    "file": "request.png",
+    "label": "Title request"
+  },
+  {
+    "file": "contact.png",
+    "label": "Contact"
+  },
+  {
+    "file": "faq.png",
+    "label": "FAQ"
+  },
+  {
+    "file": "not-found.png",
+    "label": "Page not found"
   },
   {
     "file": "scam-alert.png",
