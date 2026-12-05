@@ -95,6 +95,41 @@ button {
 }
 
 /* Top ad */
+.portfolio-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 8px 14px;
+  background: #111;
+  color: #7cff4a;
+  border: 2px solid #000;
+  box-shadow: var(--shadow);
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.portfolio-ribbon p {
+  margin: 0;
+}
+
+.portfolio-ribbon a {
+  color: #ffe566;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.portfolio-ribbon__tag {
+  padding: 2px 8px;
+  background: #ff6600;
+  color: #fff;
+  border: 2px solid #000;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .ad-banner {
   display: flex;
   flex-wrap: wrap;
@@ -603,12 +638,25 @@ button {
   gap: clamp(12px, 2vw, 32px);
   padding: clamp(22px, 3.6vw, 48px) clamp(20px, 3.4vw, 52px);
   background:
-    radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.35), transparent 35%),
+    radial-gradient(circle at 12% 20%, rgba(255, 102, 0, 0.28), transparent 28%),
+    radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.4), transparent 35%),
     linear-gradient(135deg, #7ad7ff 0%, #b4f06a 45%, #ffe566 100%);
   border: 3px solid #000;
   border-radius: var(--radius-hero);
   box-shadow: var(--shadow);
-  min-height: clamp(220px, 28vw, 340px);
+  min-height: clamp(240px, 30vw, 380px);
+}
+
+.hero-feature__brand {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff6600;
+  text-shadow: 2px 2px 0 #000;
+  transform: rotate(-3deg);
 }
 
 .hero-feature.bleed,
@@ -1436,11 +1484,12 @@ button {
 
 .arcade-banner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1.2fr) minmax(160px, 0.55fr) auto;
   gap: var(--gap);
   align-items: center;
   padding: clamp(16px, 2vw, 24px);
   background:
+    radial-gradient(circle at 90% 20%, rgba(255, 255, 255, 0.35), transparent 35%),
     repeating-linear-gradient(
       -8deg,
       #7cff4a,
@@ -1451,6 +1500,12 @@ button {
   border: 3px solid #000;
   border-radius: var(--radius-card);
   box-shadow: var(--shadow);
+}
+
+.arcade-banner__art {
+  justify-self: center;
+  width: min(220px, 100%);
+  filter: drop-shadow(3px 4px 0 #000);
 }
 
 .arcade-banner__eyebrow {
@@ -2226,6 +2281,10 @@ button {
   .arcade-banner,
   .desk-layout {
     grid-template-columns: 1fr;
+  }
+
+  .arcade-banner__art {
+    order: -1;
   }
 
   .lately__band {

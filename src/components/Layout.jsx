@@ -1,4 +1,4 @@
-import { Outlet, useLocation } from 'react-router-dom'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { BottomBar, CharacterStrip, SideRail, TopTabs } from './Chrome'
 import { SlimeCursor } from './Chaos'
@@ -52,13 +52,21 @@ export function Layout() {
         </div>
       </div>
 
+      <div className="portfolio-ribbon">
+        <span className="portfolio-ribbon__tag">Portfolio</span>
+        <p>
+          Unofficial conceptual redesign — not a live Nick site.{' '}
+          <Link to="/about">Read the project brief →</Link>
+        </p>
+      </div>
+
       <div className="ad-banner" role="note">
         <span className="ad-banner__tag">Ad</span>
         <strong>SpongeBob 10-Lane Bowling</strong>
         <span>— roll for slime high scores this weekend only!</span>
-        <button type="button" className="ad-banner__cta">
+        <Link to="/games" className="ad-banner__cta">
           Play Free
-        </button>
+        </Link>
       </div>
 
       <TopTabs />

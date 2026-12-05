@@ -407,24 +407,44 @@ export const footerColumns = [
 
 export const infoPages = {
   about: {
-    title: 'About Nickelodeon',
-    eyebrow: 'Corporate',
-    body: 'Kids first — on TV and on the web. This unofficial redesign treats Nickelodeon as a playground, not a beige streaming shelf.',
+    title: 'About this redesign',
+    eyebrow: 'Portfolio concept',
+    body: 'Unofficial conceptual portfolio piece — not a live Nickelodeon product. Kids first on TV and on the web: a playground, not a beige streaming shelf.',
     sections: [
       {
-        heading: 'What this site is',
+        heading: 'Project description',
         paragraphs: [
-          'A fan / portfolio redesign inspired by mid-2000s Nick.com: busy, colorful, and interactive on purpose.',
-          'Streaming flattened kids’ products into content shelves. This project argues for mess, motion, and mashable UI again.',
+          'A fan redesign of classic Nick.com that argues kids still deserve loud, pokeable internet. Built as a React/Vite SPA with mid-2000s Nick energy — slime, games on the homepage, polls, codes, and mashable UI — updated for modern full-width layouts without flattening the brand into a content platform.',
         ],
       },
       {
-        heading: 'What this site is not',
+        heading: 'What it includes',
         paragraphs: [
-          'Not affiliated with Paramount, Nickelodeon, or any official brand property.',
-          'No real accounts, purchases, or live TV schedules — just a loud prototype of how kid-first web could feel.',
+          'Full portal IA: Home, Games, Shows, Video, Your World, More, plus Nick Jr., Nick News, Weekenders, and Orbitz.',
+          'Playable arcade cabinets, sticker lab, Nicktane codes, daily poll, and sidebar search.',
+          'Pretend See My Nick login and a fake video stage as set dressing that still feels interactive.',
+          'Custom SVG art language (character badges, cabinets, posters) on lime / orange / yellow Nick chrome.',
+          'Footer corporate / support / brand pages framed as portfolio stubs, not legal product docs.',
         ],
       },
+      {
+        heading: 'Thesis',
+        paragraphs: [
+          'Nickelodeon is for kids on TV and on the web. Clean is fine for taxes. Kids need mess, motion, and stuff you can mash.',
+        ],
+      },
+      {
+        heading: 'What this is not',
+        paragraphs: [
+          'Not affiliated with Paramount or Nickelodeon. Not a live site, app, or official property.',
+          'No real accounts, purchases, or production backend — portfolio craft only.',
+        ],
+      },
+    ],
+    links: [
+      { label: 'Start on Home', to: '/' },
+      { label: 'Play Games', to: '/games' },
+      { label: 'Your World', to: '/fan' },
     ],
   },
   press: {

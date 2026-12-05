@@ -23,8 +23,11 @@ export function Games() {
           <h2>Slime Dash is live</h2>
           <p>
             Each cabinet has its own targets and timer. High scores stick in this
-            browser — no beige leaderboards required.
+            browser — portfolio demo energy, not a beige leaderboard.
           </p>
+        </div>
+        <div className="arcade-banner__art" aria-hidden="true">
+          <GameCabinetArt accent="#7CFF4A" emoji="🟢" title="Slime Dash" />
         </div>
         <button
           type="button"

@@ -57,6 +57,7 @@ export function Home() {
 
       <section className="hero-feature bleed">
         <div className="hero-feature__body">
+          <p className="hero-feature__brand">Nick.com</p>
           <div className="hero-feature__badge">Featured Fun House</div>
           <h1 className="hero-feature__title">Jimmy Neutron&apos;s Fun House</h1>
           <p className="hero-feature__copy">

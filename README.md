@@ -1,14 +1,22 @@
-# Nickelodeon Web App (classic Nick.com energy)
+# Nickelodeon Web Redesign — portfolio concept
 
-Unofficial fan redesign inspired by mid-2000s / late-90s **Nick.com** — busy, colorful, and interactive on purpose.
+Unofficial conceptual portfolio piece inspired by mid-2000s / late-90s **Nick.com** — busy, colorful, and interactive on purpose. **Not a live website or app.**
 
-## Thesis
+## Description
 
-Nickelodeon is for **kids**. Streaming and the internet both forgot that when everything got flattened into beige, minimal “content platforms.” Clean is fine for taxes. Kids need mess, motion, games on the homepage, polls, codes, and stuff you can mash.
+A fan redesign of classic Nick.com that argues kids still deserve loud, pokeable internet — not a beige streaming shelf. Built as a React/Vite SPA with the energy of mid-2000s Nick: slime, games on the homepage, polls, codes, and mashable UI, updated for modern full-width layouts without flattening the brand into a content platform.
 
-Early Nick web design was “basic” by today’s polish standards — and **more fun** than most kids’ products shipping now.
+**What it includes**
 
-## Run
+- Full portal IA: Home, Games, Shows, Video, Your World, More, plus Nick Jr., Nick News, Weekenders, and Orbitz
+- Playable arcade cabinets, sticker lab, Nicktane codes, daily poll, and sidebar search
+- Pretend “See My Nick” login and fake video stage as set dressing that still feels interactive
+- Custom SVG art language (character badges, cabinets, posters) on a lime/orange/yellow Nick chrome shell
+- Footer corporate/support/brand pages framed as portfolio stubs, not legal product docs
+
+**Thesis:** Nickelodeon is for kids on TV and on the web. Clean is fine for taxes. Kids need mess, motion, and stuff you can mash.
+
+## Run (local demo)
 
 ```bash
 npm install
@@ -24,7 +32,7 @@ Try clicking empty space (slime pops), smash the “Too basic?” button, unlock
 | Route | Feel |
 | --- | --- |
 | `/` | Portal + Nick Jr. spotlight, News / Weekenders / Orbitz rails |
-| `/games` | Playable arcade cabinets (Slime Dash splat rounds + high scores) |
+| `/games` | Playable arcade cabinets (unique targets + high scores) |
 | `/shows` | Toon + live-action hubs |
 | `/video` | Chunk player + clip rail |
 | `/fan` | Sticker lab, poll, web-lab toys |
@@ -33,6 +41,7 @@ Try clicking empty space (slime pops), smash the “Too basic?” button, unlock
 | `/weekenders` | Weekend calendar you can save to a list |
 | `/orbitz` | Family travel trips with pack lists |
 | `/more` | Shop extras that open + parent/help links |
+| `/about` | Portfolio case description |
 
 Primary nav: **Home**, Games, Shows, Video, Your World, More. Music is removed.
 
@@ -40,4 +49,4 @@ Primary nav: **Home**, Games, Shows, Video, Your World, More. Music is removed.
 
 React 19 + Vite + React Router. Custom CSS + SVG art (lime field, orange splat, rectangular yellow portal shell, character badges, arcade cabinets).
 
-Not affiliated with Paramount or Nickelodeon.
+Not affiliated with Paramount or Nickelodeon. Portfolio concept only.
