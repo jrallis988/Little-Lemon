@@ -9,7 +9,7 @@ Independent design venture portfolio — digital media, graphic design, visual i
 | **Creative** | Artistic Fountain (this repo) | Visual media, graphic identity, conceptual design, client design services |
 | **Engineering** | Developer portfolio (separate) | Back-end systems, Python/FastAPI, AI/RAG applications |
 
-See `STATUS.md` for the full status report and a **project-by-project inventory** (83 projects — each with languages, frontend/backend/desktop/mobile role, stack hints, and a short description).
+See `STATUS.md` for the full status report and a **project-by-project inventory** (84 projects — each with languages, frontend/backend/desktop/mobile/cloud role, stack hints, and a short description).
 
 ## Stack
 

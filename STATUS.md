@@ -14,13 +14,14 @@ ARTISTIC FOUNTAIN: STATUS REPORT
 
 3. DUAL-TRACK SEPARATION
 • Creative Track (Artistic Fountain): Houses visual media, graphic identity work, and atmospheric conceptual designs.
-• Engineering Track (Developer Portfolio): Houses back-end systems, Python/FastAPI code, and AI/RAG applications.
+• Engineering Track (Developer Portfolio): Houses back-end systems, Python/FastAPI, AI/RAG applications.
 
 4. PROJECT LANGUAGES, ROLES & DESCRIPTIONS
 • Inventory of project branches in this repository.
-• For each project: name, role (frontend / backend / full-stack / desktop / mobile), languages, stack hints, and a short description.
+• For each project: name, role (frontend / backend / full-stack / desktop / mobile / cloud), languages, stack hints, and a short description.
 • Public summary page: `stacks.html`.
-• Last updated 2026-10-06 from git remote branches — 83 projects (excludes this docs branch).
+• Last updated 2026-12-05 from git remote branches — 84 projects (excludes this docs branch).
+• Since 2026-10-06: added Azure Integration Pipeline (Python + Azure Service Bus / Blob + Bicep).
 
 4.1 STATIC HTML / CSS / JAVASCRIPT (20)
 
@@ -257,7 +258,7 @@ ARTISTIC FOUNTAIN: STATUS REPORT
   - Branch: `cursor/roam-coffee-packaging-c900`
 • Transactional Security
   - Role: Full-stack (frontend + backend)
-  - Languages: HTML, CSS, TypeScript, SQL | Stack: React, Vite
+  - Languages: HTML, CSS, TypeScript, SQL | Stack: React, Vite, Docker
   - Description: Transactional security product UI in typed React.
   - Branch: `cursor/transactional-security-376b`
 • Velocity Portfolio
@@ -290,7 +291,7 @@ ARTISTIC FOUNTAIN: STATUS REPORT
   - Branch: `cursor/bch-redesign-architecture-752a`
 • ClearDose RX
   - Role: Full-stack (frontend + backend)
-  - Languages: CSS, JavaScript, TypeScript, SQL | Stack: Next.js, Tailwind CSS, Prisma
+  - Languages: CSS, JavaScript, TypeScript, SQL | Stack: Next.js, Tailwind CSS, Prisma, Docker
   - Description: Prescription cash-discount platform with pharmacy pricing, digital coupons, accounts, and membership billing.
   - Branch: `cursor/cleardose-rx-platform-42b9`
 • ECMCO Website
@@ -363,7 +364,7 @@ ARTISTIC FOUNTAIN: STATUS REPORT
   - Branch: `cursor/product-revision-pass-5805`
 • Rate My Employer
   - Role: Mobile app (frontend)
-  - Languages: JavaScript, TypeScript, SQL | Stack: Expo / React Native
+  - Languages: JavaScript, TypeScript, SQL | Stack: Expo / React Native, Docker
   - Description: Employer rating / review product concept with typed front-end surfaces.
   - Branch: `cursor/rate-my-employer-134f`
 • StaticVolume
@@ -447,12 +448,12 @@ ARTISTIC FOUNTAIN: STATUS REPORT
   - Branch: `cursor/pace-social-case-study-37e9`
 • Rate My University
   - Role: Mobile app (frontend)
-  - Languages: JavaScript, TypeScript | Stack: Expo / React Native, Python
+  - Languages: HTML, JavaScript, TypeScript, Python, SQL | Stack: Expo / React Native, Python, Docker
   - Description: University rating platform architecture with Python backend components.
   - Branch: `cursor/rate-my-university-architecture-8240`
 • Supplement Profile Ingestion
   - Role: Full-stack (frontend + backend)
-  - Languages: HTML, CSS, JavaScript, Python, SQL | Stack: Python
+  - Languages: HTML, CSS, JavaScript, Python, SQL | Stack: Python, Docker
   - Description: Supplement profile data ingestion pipeline with Python backend.
   - Branch: `cursor/supplement-profile-ingestion-d7d6`
 • Thomas (Retail Assistant)
@@ -460,5 +461,13 @@ ARTISTIC FOUNTAIN: STATUS REPORT
   - Languages: Python | Stack: React, Tailwind CSS, Python
   - Description: Retail virtual assistant with Python core logic and a React front-end scaffold.
   - Branch: `cursor/thomas-retail-assistant-8684`
+
+4.9 BACKEND / CLOUD (PYTHON + AZURE) (1)
+
+• Azure Integration Pipeline
+  - Role: Backend / cloud pipeline
+  - Languages: Python, Bicep | Stack: Python, Azure Service Bus / Blob, Bicep, Docker
+  - Description: Decoupled Azure cloud pipeline: Python ingestion API publishes to Service Bus; a worker validates messages and writes JSON records to blob storage, with Bicep infra and Dockerized services.
+  - Branch: `cursor/azure-integration-pipeline-4d3d`
 
 --------------------------------------------------------------------------------
