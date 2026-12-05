@@ -9,7 +9,7 @@ Independent design venture portfolio — digital media, graphic design, visual i
 | **Creative** | Artistic Fountain (this repo) | Visual media, graphic identity, conceptual design, client design services |
 | **Engineering** | Developer portfolio (separate) | Back-end systems, Python/FastAPI, AI/RAG applications |
 
-See `STATUS.md` for the full status report and a **project-by-project inventory** (84 projects — each with languages, frontend/backend/desktop/mobile/cloud role, stack hints, and a short description).
+See [`PROJECTS.md`](PROJECTS.md) for the full **project-by-project inventory** (84 projects — role, languages, stack, and description). `STATUS.md` has the same inventory inside the status report; [`stacks.html`](stacks.html) is the public summary.
 
 ## Stack
 
@@ -19,6 +19,7 @@ Static site: HTML, CSS, and vanilla JS (built in Cursor). Custom typefaces (Arca
 
 - `index.html` — home (hero, designer, services, portfolio, blog, contact)
 - `stacks.html` — public stack summary (roles + language families across the studio)
+- `PROJECTS.md` — full project inventory (role, languages, stack, description)
 - `nh-dmv/` — conceptual redesign of the New Hampshire DMV website (civic UX case study)
 - `services/` — detail pages for each service offering
 - `blog/` — blog index and post pages (content can be drafted in Blaze AI)

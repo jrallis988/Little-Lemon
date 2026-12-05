@@ -19,6 +19,7 @@ ARTISTIC FOUNTAIN: STATUS REPORT
 4. PROJECT LANGUAGES, ROLES & DESCRIPTIONS
 • Inventory of project branches in this repository.
 • For each project: name, role (frontend / backend / full-stack / desktop / mobile / cloud), languages, stack hints, and a short description.
+• Standalone readable inventory: `PROJECTS.md`.
 • Public summary page: `stacks.html`.
 • Last updated 2026-12-05 from git remote branches — 84 projects (excludes this docs branch).
 • Since 2026-10-06: added Azure Integration Pipeline (Python + Azure Service Bus / Blob + Bicep).
