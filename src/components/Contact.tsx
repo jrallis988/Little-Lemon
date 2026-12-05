@@ -88,7 +88,7 @@ export default function Contact() {
             For reps, producers, and serious reads.
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted md:text-lg">
-            Tell me who you are and which pages you want. Industry inquiries
+            Name the title and why you want the pages. Industry inquiries
             only—no unsolicited rewrites.
           </p>
           <p className="mt-8 text-sm text-muted">

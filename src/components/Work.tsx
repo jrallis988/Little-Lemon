@@ -18,8 +18,8 @@ export default function Work() {
             Film & television.
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-            Features, pilots, and series—with loglines. Full pages available for
-            industry reads on request.
+            Selected features, pilots, and series—loglines first. Pages available
+            for industry reads on request.
           </p>
         </div>
 

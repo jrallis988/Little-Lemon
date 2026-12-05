@@ -28,14 +28,20 @@ export const writer = {
   email: "jjrallis@unh.edu",
   tagline: "East Coast stories for the screen—features, pilots, and series.",
   bio: [
-    "I write live-action film and television rooted in Atlantic towns, working lives, and the quiet pressure of weather and place.",
-    "Features, pilots, and limited series—precise characters, moral weather, and drama that earns its turns on the page before it ever reaches a set.",
+    "James Rallis writes live-action film and television rooted in Atlantic towns, working lives, and the quiet pressure of weather and place. His scripts favor moral weather over spectacle—characters who earn every turn on the page before the story ever reaches a set.",
+    "The slate spans features, pilots, and limited series: ferry captains and mill heirs, EMS dispatchers and shipyard families, independent cinema owners and musicians rebuilding a scene. Geography is never backdrop. It is the force that shapes what people can keep and what they have to lose.",
+    "Based on the East Coast, he develops original material for the screen with an eye toward precise dialogue, inherited debts, and the kind of suspense that arrives like fog—slow, local, and hard to leave.",
   ],
   themes: [
     "Place as pressure",
     "Working-class Atlantic",
     "Family & inheritance",
     "Quiet suspense",
+  ],
+  focus: [
+    { label: "Formats", value: "Features · Pilots · Limited Series" },
+    { label: "Territory", value: "New England & Atlantic Coast" },
+    { label: "Mode", value: "Original drama & thriller" },
   ],
   /** Optional industry URLs. Leave blank until the real profile is ready. */
   links: {
