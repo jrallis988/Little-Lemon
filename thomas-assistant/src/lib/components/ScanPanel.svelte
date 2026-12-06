@@ -157,7 +157,7 @@
   {#if view === "overview"}
     <div class="scroll-body">
       <section class="health" aria-label="Cellar health">
-        <article class="health-card">
+        <article class="health-card ok">
           <span class="label">Matched expected</span>
           <strong>{health.exact}</strong>
         </article>
@@ -472,8 +472,27 @@
     color: var(--midnight);
   }
 
+  .health-card.ok {
+    background: var(--green-bg);
+    border-color: rgba(45, 138, 94, 0.28);
+  }
+
+  .health-card.ok strong {
+    color: var(--green);
+  }
+
+  .health-card.warn {
+    background: var(--watch-bg);
+    border-color: rgba(163, 107, 40, 0.28);
+  }
+
   .health-card.warn strong {
-    color: var(--cognac);
+    color: var(--watch);
+  }
+
+  .health-card.low {
+    background: var(--red-bg);
+    border-color: rgba(196, 74, 74, 0.28);
   }
 
   .health-card.low strong {
@@ -539,12 +558,15 @@
 
   .product.exact {
     border-left-color: var(--green);
+    background: var(--green-bg);
   }
   .product.minor {
-    border-left-color: var(--cognac);
+    border-left-color: var(--watch);
+    background: var(--watch-bg);
   }
   .product.critical {
     border-left-color: var(--red);
+    background: var(--red-bg);
   }
 
   .product-main {
@@ -582,7 +604,7 @@
     color: var(--green);
   }
   .gap.minor {
-    color: var(--cognac);
+    color: var(--watch);
   }
   .gap.critical {
     color: var(--red);
@@ -764,12 +786,15 @@
   }
   .scan-card.exact {
     border-left-color: var(--green);
+    background: var(--green-bg);
   }
   .scan-card.minor {
-    border-left-color: var(--yellow);
+    border-left-color: var(--watch);
+    background: var(--watch-bg);
   }
   .scan-card.critical {
     border-left-color: var(--red);
+    background: var(--red-bg);
   }
 
   .scan-main {

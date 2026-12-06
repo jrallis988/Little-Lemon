@@ -17,10 +17,21 @@
   --accent-text: #ffffff;
   --green: #2d8a5e;
   --green-bg: #e8f5ee;
-  --yellow: #c78a2c;
-  --yellow-bg: #fdf3e8;
+  /* Watch / low — distinct from cognac CTAs */
+  --watch: #a36b28;
+  --watch-bg: #f6ead8;
+  --yellow: #a36b28;
+  --yellow-bg: #f6ead8;
   --red: #c44a4a;
   --red-bg: #fceaea;
+  --kind-wine: #7a3048;
+  --kind-wine-bg: #f6ecef;
+  --kind-beer: #8a5a22;
+  --kind-beer-bg: #f4ead8;
+  --kind-spirits: #3d4a5c;
+  --kind-spirits-bg: #eef1f4;
+  --kind-bubbles: #7a4d62;
+  --kind-bubbles-bg: #f6eef2;
   --cloud-blue: #6b8fa8;
   --cloud-bg: #f3f6f8;
   --chat-bg: #f6f0e7;

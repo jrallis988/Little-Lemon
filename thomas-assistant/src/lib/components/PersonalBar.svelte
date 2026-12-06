@@ -66,6 +66,7 @@
           {#each kinds as item}
             <button
               type="button"
+              class={item.id}
               class:active={kind === item.id}
               onclick={() => (kind = item.id)}
             >
@@ -110,7 +111,7 @@
       </div>
     {:else}
       {#each appState.personalBottles as bottle (bottle.id)}
-        <article class="bottle">
+        <article class="bottle kind-{bottle.kind}">
           <div class="bottle-top">
             <span class="kind">{kindLabel(bottle.kind)}</span>
             <button
@@ -267,10 +268,28 @@
     cursor: pointer;
   }
 
-  .kind-row button.active {
-    background: var(--accent-light);
-    border-color: var(--cognac);
-    color: var(--midnight);
+  .kind-row button.active.wine {
+    background: var(--kind-wine-bg);
+    border-color: var(--kind-wine);
+    color: var(--kind-wine);
+  }
+
+  .kind-row button.active.beer {
+    background: var(--kind-beer-bg);
+    border-color: var(--kind-beer);
+    color: var(--kind-beer);
+  }
+
+  .kind-row button.active.spirits {
+    background: var(--kind-spirits-bg);
+    border-color: var(--kind-spirits);
+    color: var(--kind-spirits);
+  }
+
+  .kind-row button.active.bubbles {
+    background: var(--kind-bubbles-bg);
+    border-color: var(--kind-bubbles);
+    color: var(--kind-bubbles);
   }
 
   .form-actions,
@@ -301,6 +320,42 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--cognac);
+  }
+
+  .bottle.kind-wine {
+    background: var(--kind-wine-bg);
+    border-color: rgba(122, 48, 72, 0.22);
+  }
+
+  .bottle.kind-wine .kind {
+    color: var(--kind-wine);
+  }
+
+  .bottle.kind-beer {
+    background: var(--kind-beer-bg);
+    border-color: rgba(138, 90, 34, 0.22);
+  }
+
+  .bottle.kind-beer .kind {
+    color: var(--kind-beer);
+  }
+
+  .bottle.kind-spirits {
+    background: var(--kind-spirits-bg);
+    border-color: rgba(61, 74, 92, 0.22);
+  }
+
+  .bottle.kind-spirits .kind {
+    color: var(--kind-spirits);
+  }
+
+  .bottle.kind-bubbles {
+    background: var(--kind-bubbles-bg);
+    border-color: rgba(122, 77, 98, 0.22);
+  }
+
+  .bottle.kind-bubbles .kind {
+    color: var(--kind-bubbles);
   }
 
   .remove {

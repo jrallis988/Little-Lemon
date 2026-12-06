@@ -104,7 +104,14 @@
   <div class="scroll-body">
     {#if !emptyHouse}
     <section class="snapshot" aria-label="House snapshot">
-      <article class="snap-card">
+      <article
+        class="snap-card"
+        class:tone-ok={snapshot.inventoryAttention === 0 &&
+          snapshot.inventoryMinor === 0}
+        class:tone-watch={snapshot.inventoryAttention === 0 &&
+          snapshot.inventoryMinor > 0}
+        class:tone-alert={snapshot.inventoryAttention > 0}
+      >
         <span class="snap-label">Inventory counts</span>
         <strong
           >{snapshot.inventoryExact} matched expected</strong
@@ -113,12 +120,20 @@
           {snapshot.inventoryMinor} need review · {snapshot.inventoryAttention} need recount
         </span>
       </article>
-      <article class="snap-card">
+      <article
+        class="snap-card"
+        class:tone-ok={snapshot.tonightClose === "Closed"}
+        class:tone-watch={snapshot.tonightClose !== "Closed"}
+      >
         <span class="snap-label">Tonight’s close</span>
         <strong>{snapshot.tonightClose}</strong>
         <span class="snap-meta">REG-01 ready when you are</span>
       </article>
-      <article class="snap-card">
+      <article
+        class="snap-card"
+        class:tone-ok={snapshot.recentDiscrepancies === 0}
+        class:tone-alert={snapshot.recentDiscrepancies > 0}
+      >
         <span class="snap-label">Open discrepancies</span>
         <strong
           >{snapshot.recentDiscrepancies} open</strong
@@ -139,7 +154,7 @@
       {#if !ready}
         <p class="empty">Reading the house…</p>
       {:else if emptyHouse}
-        <p class="empty">
+        <p class="empty quiet">
           The house is quiet — nothing has been counted or closed on this device.
         </p>
         <div class="empty-actions">
@@ -258,6 +273,33 @@
     gap: 0.2rem;
   }
 
+  .snap-card.tone-ok {
+    background: var(--green-bg);
+    border-color: rgba(45, 138, 94, 0.28);
+  }
+
+  .snap-card.tone-ok strong {
+    color: var(--green);
+  }
+
+  .snap-card.tone-watch {
+    background: var(--watch-bg);
+    border-color: rgba(163, 107, 40, 0.28);
+  }
+
+  .snap-card.tone-watch strong {
+    color: var(--watch);
+  }
+
+  .snap-card.tone-alert {
+    background: var(--red-bg);
+    border-color: rgba(196, 74, 74, 0.28);
+  }
+
+  .snap-card.tone-alert strong {
+    color: var(--red);
+  }
+
   .snap-label {
     font-size: 0.65rem;
     font-weight: 600;
@@ -305,14 +347,17 @@
 
   .notice.urgent {
     border-left-color: var(--red);
+    background: var(--red-bg);
   }
 
   .notice.watch {
-    border-left-color: var(--cognac);
+    border-left-color: var(--watch);
+    background: var(--watch-bg);
   }
 
   .notice.info {
     border-left-color: var(--cloud-blue);
+    background: var(--cloud-bg);
   }
 
   .severity-label {
@@ -328,7 +373,7 @@
   }
 
   .notice.watch .severity-label {
-    color: var(--cognac);
+    color: var(--watch);
   }
 
   .notice.info .severity-label {
@@ -380,6 +425,15 @@
     font-style: italic;
     color: var(--text-muted);
     font-size: 0.9rem;
+  }
+
+  .empty.quiet {
+    padding: 0.75rem 0.85rem;
+    border-radius: 10px;
+    background: var(--green-bg);
+    border: 1px solid rgba(45, 138, 94, 0.22);
+    color: var(--green);
+    font-style: normal;
   }
 
   .empty-actions {
