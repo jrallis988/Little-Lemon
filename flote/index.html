@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-voice="studio">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Seacoast Flōte is a concept float studio in Portsmouth and Hampton. Private cabins, warm salt water, and a booking flow with a simpler-words mode.">
+  <meta name="theme-color" content="#0c3a42">
+  <title>Seacoast Flōte — Float therapy in Portsmouth and Hampton</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.dataset.voice = 'studio';
+    try {
+      if (localStorage.getItem('flote-voice') === 'plain') {
+        document.documentElement.dataset.voice = 'plain';
+      }
+    } catch (err) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="voice-status" class="visually-hidden" aria-live="polite"></div>
+
+  <div class="concept-ribbon">
+    Concept by <a href="../index.html">Artistic Fountain</a>. Not a real studio. Booking stays in this browser.
+  </div>
+
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Seacoast Flōte home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="20" fill="#0c3a42"/>
+          <path d="M11 13h18" fill="none" stroke="#f3eee4" stroke-width="1.6" stroke-linecap="round"/>
+          <ellipse cx="20" cy="23" rx="11" ry="4.4" fill="none" stroke="#f3eee4" stroke-width="1.5"/>
+          <ellipse cx="20" cy="23" rx="6" ry="2.2" fill="none" stroke="#d5e6e2" stroke-width="1.3"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-place">Seacoast</span>
+          <span class="brand-name">Flōte</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav" id="primary-nav">
+          <li><a href="#sessions">Sessions</a></li>
+          <li><a href="visit.html">What to expect</a></li>
+          <li><a href="studios.html">Studios</a></li>
+          <li class="nav-book"><a class="btn btn-primary" href="book.html">Book a float</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="voice-toggle" id="voice-toggle" aria-pressed="false" aria-describedby="voice-hint">
+          <span class="voice-studio">Simpler words</span>
+          <span class="voice-plain">Studio voice</span>
+        </button>
+        <span id="voice-hint" class="visually-hidden">Switches between studio writing and shorter sentences.</span>
+        <a class="btn btn-primary header-book" href="book.html">Book a float</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="kicker">Portsmouth and Hampton</p>
+        <h1 id="hero-title">
+          <span class="voice-studio">You don’t have to hold yourself up.</span>
+          <span class="voice-plain">You can float. The water holds you.</span>
+        </h1>
+        <p class="lede voice-studio">A private cabin, water held near the temperature of your skin, and about a thousand pounds of Epsom salt. Lights and sound are yours to turn down. Seacoast Flōte is a design concept, not an open studio.</p>
+        <p class="lede voice-plain">You get your own room. The water is warm and very salty, so you float. You can turn the lights and sound off. This website is a design idea. It is not a real business.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="book.html">Book a float</a>
+          <a class="btn btn-ghost" href="visit.html">What to expect</a>
+        </div>
+      </div>
+      <figure class="hero-mark">
+        <svg viewBox="0 0 200 140" aria-hidden="true">
+          <path d="M28 46h144" fill="none" stroke="#f3eee4" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="100" cy="78" rx="78" ry="28" fill="none" stroke="#f3eee4" stroke-width="1.6"/>
+          <ellipse cx="100" cy="78" rx="52" ry="16" fill="none" stroke="#d5e6e2" stroke-width="1.4"/>
+          <ellipse cx="100" cy="78" rx="24" ry="6" fill="none" stroke="#f3eee4" stroke-width="1.2"/>
+        </svg>
+        <figcaption>Still water. Nothing else to do.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section section-tight" id="sessions" aria-labelledby="sessions-title">
+      <p class="kicker">Sessions</p>
+      <h2 id="sessions-title">
+        <span class="voice-studio">Three ways to be in the room.</span>
+        <span class="voice-plain">Pick how long you want to float.</span>
+      </h2>
+      <p class="voice-studio">Prices are part of the concept. Nothing here charges a card.</p>
+      <p class="voice-plain">These prices are pretend. You will not be charged.</p>
+      <div class="grid-3">
+        <a class="session-card" href="book.html#session=still60">
+          <h3>Still 60</h3>
+          <p class="price">$89</p>
+          <p class="meta">60 minutes</p>
+          <p class="voice-studio">One hour. Long enough for the day to get quiet, short enough to try once.</p>
+          <p class="voice-plain">One hour. A good first float.</p>
+        </a>
+        <a class="session-card" href="book.html#session=still90">
+          <h3>Still 90</h3>
+          <p class="price">$119</p>
+          <p class="meta">90 minutes</p>
+          <p class="voice-studio">Ninety minutes. The length people ask for after they know they like it.</p>
+          <p class="voice-plain">Ninety minutes. More time in the water.</p>
+        </a>
+        <a class="session-card" href="book.html#session=family">
+          <h3>Family 45</h3>
+          <p class="price">$109</p>
+          <p class="meta">45 minutes · ages 8–15</p>
+          <p class="voice-studio">A guardian and one child in the cabin together. Lights stay on low. This is not a dark isolation float, and it is not a drop-off.</p>
+          <p class="voice-plain">A grown-up and one child, ages 8 to 15. The grown-up stays in the room. The lights stay on a little.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="band">
+      <section class="section" aria-labelledby="how-title">
+        <p class="kicker">The hour</p>
+        <h2 id="how-title">
+          <span class="voice-studio">What the time is for.</span>
+          <span class="voice-plain">What happens when you come.</span>
+        </h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num">01</span>
+            <div>
+              <h3>Arrive ten minutes early</h3>
+              <p class="voice-studio">Tea if you want it. A shower before you float, with unscented soap in the cabin.</p>
+              <p class="voice-plain">Come a little early. Take a shower in your room. The soap has no smell.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <div>
+              <h3>The cabin is only yours</h3>
+              <p class="voice-studio">Earplugs, a neck pillow, and a cloth if you want something over your eyes. A button within reach brings the lights up when you are done.</p>
+              <p class="voice-plain">You get earplugs and a pillow for your neck. A button turns the lights on if you want to stop.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <div>
+              <h3>The salt does the work</h3>
+              <p class="voice-studio">You lie back. The water holds you. A soft chime marks the end. You can get out sooner.</p>
+              <p class="voice-plain">Lie back. The salty water keeps you up. A quiet bell says the time is over. You can get out early.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">04</span>
+            <div>
+              <h3>Rinse, then sit</h3>
+              <p class="voice-studio">Shower the salt off. The lounge is there until you feel like driving. No one hurries you out the door.</p>
+              <p class="voice-plain">Rinse off. Sit for a bit before you drive. Take the time you need.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="section" aria-labelledby="sensory-title">
+      <div class="grid-2">
+        <div>
+          <p class="kicker">The room</p>
+          <h2 id="sensory-title">
+            <span class="voice-studio">You set the dark and the quiet.</span>
+            <span class="voice-plain">You choose the light and the sound.</span>
+          </h2>
+          <p class="voice-studio">Nothing here is a treatment. It is a quiet room and very salty water. Tell us what you need when you book and the cabin is set that way before you arrive.</p>
+          <p class="voice-plain">This is not medicine. It is a quiet room and salty water. Tell us what you need when you book.</p>
+          <ul class="note-list">
+            <li>Darkness, a dim lamp, or a low light the whole time.</li>
+            <li>Silence, a soft tone, or music.</li>
+            <li>The door can stay unlocked.</li>
+            <li>Extra time to get in and out. Say so on the form.</li>
+            <li>Soaps and towels are unscented.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="kicker">With a child</p>
+          <h2>
+            <span class="voice-studio">Family floats stay lit.</span>
+            <span class="voice-plain">Kids float with a grown-up.</span>
+          </h2>
+          <p class="voice-studio">Family 45 is for one child, ages 8 to 15, with their guardian in the water or beside it the entire time. Staff do not take the guardian’s place. If the child wants out, you both get out.</p>
+          <p class="voice-plain">One child, age 8 to 15. A grown-up stays the whole time. If the child wants to stop, you stop. Staff do not watch the child for you.</p>
+          <p><a href="visit.html#with-a-child">Read the family rules</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="band">
+      <section class="section" aria-labelledby="studios-title">
+        <p class="kicker">Two rooms</p>
+        <h2 id="studios-title">Portsmouth on the river. Hampton by the beach.</h2>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Portsmouth</h3>
+            <p class="meta">Near Market Square · closed Tuesday</p>
+            <p class="voice-studio">Quieter on weekday mornings. A short walk from the square. Open Wednesday through Monday, 9 a.m. to 7 p.m.</p>
+            <p class="voice-plain">Closed Tuesday. Open the other days, 9 in the morning until 7 at night. Easy to walk to from Market Square.</p>
+            <p><a href="studios.html#portsmouth">Studio hours</a></p>
+          </article>
+          <article class="card">
+            <h3>Hampton</h3>
+            <p class="meta">Near Ocean Boulevard · closed Tuesday and Wednesday</p>
+            <p class="voice-studio">Easier parking, busier in summer. Open Thursday through Monday, 10 a.m. to 7 p.m. Saturday floats go first.</p>
+            <p class="voice-plain">Closed Tuesday and Wednesday. Open the other days, 10 in the morning until 7 at night. Saturdays fill up in the summer.</p>
+            <p><a href="studios.html#hampton">Studio hours</a></p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" aria-labelledby="faq-title">
+      <p class="kicker">Questions</p>
+      <h2 id="faq-title">Before you book</h2>
+      <div>
+        <details>
+          <summary>Do I need to know how to float?</summary>
+          <p>No. The salt holds you up. If your head feels low, the neck pillow fixes it. You can keep a light on.</p>
+        </details>
+        <details>
+          <summary>What do I wear?</summary>
+          <p>The cabin is private and locks. Most people float without a suit. A swimsuit is fine if you would rather wear one.</p>
+        </details>
+        <details>
+          <summary>What if the dark feels like too much?</summary>
+          <p>Leave the lamp on, leave the door unlocked, or end early with the button. You do not have to finish the hour.</p>
+        </details>
+        <details>
+          <summary>Is this a medical treatment?</summary>
+          <p>No. Seacoast Flōte is a quiet room, not a clinic. It does not treat pain, anxiety, or any condition.</p>
+        </details>
+        <details>
+          <summary>Will this page charge me?</summary>
+          <p>No. The booking form builds a confirmation in this browser tab. It does not send email, take a card, or hold a tank.</p>
+        </details>
+      </div>
+      <div class="cluster">
+        <a class="btn btn-primary" href="book.html">Book a float</a>
+        <a class="btn btn-ghost" href="visit.html">Who should wait</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>Seacoast Flōte is a concept prototype. Locations, prices, and bookings are not real.</p>
+      <nav aria-label="Footer">
+        <a href="visit.html">What to expect</a>
+        <a href="studios.html">Studios</a>
+        <a href="book.html">Book</a>
+        <a href="../index.html#portfolio">Back to portfolio</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
