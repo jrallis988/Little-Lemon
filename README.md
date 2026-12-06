@@ -35,6 +35,12 @@ Opens a local static server at [http://localhost:3000](http://localhost:3000).
 
 Or open `index.html` directly in a browser.
 
+## Study Room
+
+`study-room/` is a separate app for students, not a portfolio case study. One sitting has a subject, a focus clock, a task list, and notes, kept in the browser.
+
+Open [http://localhost:3000/study-room/](http://localhost:3000/study-room/) after `npm start`.
+
 ## Structure
 
 ```
