@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-voice="studio">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Concept hours for Seacoast Flōte studios near Market Square in Portsmouth and Ocean Boulevard in Hampton.">
+  <meta name="theme-color" content="#0c3a42">
+  <title>Studios — Seacoast Flōte</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.dataset.voice = 'studio';
+    try {
+      if (localStorage.getItem('flote-voice') === 'plain') {
+        document.documentElement.dataset.voice = 'plain';
+      }
+    } catch (err) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="voice-status" class="visually-hidden" aria-live="polite"></div>
+  <div class="concept-ribbon">
+    Concept by <a href="../index.html">Artistic Fountain</a>. Not a real studio. Booking stays in this browser.
+  </div>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Seacoast Flōte home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="20" fill="#0c3a42"/>
+          <path d="M11 13h18" fill="none" stroke="#f3eee4" stroke-width="1.6" stroke-linecap="round"/>
+          <ellipse cx="20" cy="23" rx="11" ry="4.4" fill="none" stroke="#f3eee4" stroke-width="1.5"/>
+          <ellipse cx="20" cy="23" rx="6" ry="2.2" fill="none" stroke="#d5e6e2" stroke-width="1.3"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-place">Seacoast</span>
+          <span class="brand-name">Flōte</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav" id="primary-nav">
+          <li><a href="index.html#sessions">Sessions</a></li>
+          <li><a href="visit.html">What to expect</a></li>
+          <li><a href="studios.html" aria-current="page">Studios</a></li>
+          <li class="nav-book"><a class="btn btn-primary" href="book.html">Book a float</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="voice-toggle" id="voice-toggle" aria-pressed="false" aria-describedby="voice-hint">
+          <span class="voice-studio">Simpler words</span>
+          <span class="voice-plain">Studio voice</span>
+        </button>
+        <span id="voice-hint" class="visually-hidden">Switches between studio writing and shorter sentences.</span>
+        <a class="btn btn-primary header-book" href="book.html">Book a float</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <p class="kicker">Studios</p>
+      <h1>Same tub. Different town.</h1>
+      <p class="voice-studio">Both cabins are built the same way: a private shower, a step and a rail, unscented soap, and a tank of still salt water. The towns around them are not the same. These are concept locations. They do not occupy a real address.</p>
+      <p class="voice-plain">Both rooms are the same inside. The towns are different. These places are pretend. There is no real address.</p>
+    </header>
+
+    <section class="section section-tight" id="portsmouth" aria-labelledby="portsmouth-title">
+      <h2 id="portsmouth-title">Portsmouth</h2>
+      <p class="meta">Near Market Square · closed Tuesday</p>
+      <p class="voice-studio">Weekday mornings are the quiet hours. You can walk from the square. The last start time depends on the session, so a 90-minute float cannot begin at 6 p.m.</p>
+      <p class="voice-plain">Mornings in the week are quiet. You can walk from Market Square. A long float cannot start at the end of the day.</p>
+      <table>
+        <caption class="visually-hidden">Portsmouth hours</caption>
+        <thead>
+          <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Monday</th><td>9:00 a.m. – 7:00 p.m.</td></tr>
+          <tr><th scope="row">Tuesday</th><td>Closed</td></tr>
+          <tr><th scope="row">Wednesday</th><td>9:00 a.m. – 7:00 p.m.</td></tr>
+          <tr><th scope="row">Thursday</th><td>9:00 a.m. – 7:00 p.m.</td></tr>
+          <tr><th scope="row">Friday</th><td>9:00 a.m. – 7:00 p.m.</td></tr>
+          <tr><th scope="row">Saturday</th><td>9:00 a.m. – 7:00 p.m.</td></tr>
+          <tr><th scope="row">Sunday</th><td>9:00 a.m. – 7:00 p.m.</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://www.openstreetmap.org/search?query=Market%20Square%20Portsmouth%20NH" rel="noopener">Market Square on a map</a> · <a href="book.html#session=still60&amp;studio=portsmouth">Book Portsmouth</a></p>
+    </section>
+
+    <div class="band">
+      <section class="section" id="hampton" aria-labelledby="hampton-title">
+        <h2 id="hampton-title">Hampton</h2>
+        <p class="meta">Near Ocean Boulevard · closed Tuesday and Wednesday</p>
+        <p class="voice-studio">Parking is simpler than downtown Portsmouth. In summer, Saturday floats are the ones that disappear first. The room itself is the same cabin, with the same step, rail, and unscented soap.</p>
+        <p class="voice-plain">Parking is easier here. In summer, Saturdays fill up first. The room is the same as Portsmouth.</p>
+        <table>
+          <caption class="visually-hidden">Hampton hours</caption>
+          <thead>
+            <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Monday</th><td>10:00 a.m. – 7:00 p.m.</td></tr>
+            <tr><th scope="row">Tuesday</th><td>Closed</td></tr>
+            <tr><th scope="row">Wednesday</th><td>Closed</td></tr>
+            <tr><th scope="row">Thursday</th><td>10:00 a.m. – 7:00 p.m.</td></tr>
+            <tr><th scope="row">Friday</th><td>10:00 a.m. – 7:00 p.m.</td></tr>
+            <tr><th scope="row">Saturday</th><td>10:00 a.m. – 7:00 p.m.</td></tr>
+            <tr><th scope="row">Sunday</th><td>10:00 a.m. – 7:00 p.m.</td></tr>
+          </tbody>
+        </table>
+        <p><a href="https://www.openstreetmap.org/search?query=Ocean%20Boulevard%20Hampton%20NH" rel="noopener">Ocean Boulevard on a map</a> · <a href="book.html#studio=hampton">Book Hampton</a></p>
+      </section>
+    </div>
+
+    <section class="section" aria-labelledby="same-title">
+      <h2 id="same-title">What does not change</h2>
+      <ul class="plain-list">
+        <li>The tank, the shower, and the height of the step.</li>
+        <li>Still 60, Still 90, and Family 45, at the same concept prices.</li>
+        <li>A guardian stays with a child for the whole Family 45.</li>
+        <li>You choose light, sound, an unlocked door, and extra time on the booking form.</li>
+      </ul>
+      <a class="btn btn-primary" href="book.html">Book a float</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>Seacoast Flōte is a concept prototype. Locations, prices, and bookings are not real.</p>
+      <nav aria-label="Footer">
+        <a href="index.html#sessions">Sessions</a>
+        <a href="visit.html">What to expect</a>
+        <a href="book.html">Book</a>
+        <a href="../index.html#portfolio">Back to portfolio</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

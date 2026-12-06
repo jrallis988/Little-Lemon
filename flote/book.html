@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-voice="studio">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book a concept float at Seacoast Flōte in Portsmouth or Hampton. This form does not charge a card or reserve a real tank.">
+  <meta name="theme-color" content="#0c3a42">
+  <title>Book a float — Seacoast Flōte</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.dataset.voice = 'studio';
+    try {
+      if (localStorage.getItem('flote-voice') === 'plain') {
+        document.documentElement.dataset.voice = 'plain';
+      }
+    } catch (err) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="voice-status" class="visually-hidden" aria-live="polite"></div>
+  <div class="concept-ribbon">
+    Concept by <a href="../index.html">Artistic Fountain</a>. Not a real studio. Booking stays in this browser.
+  </div>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Seacoast Flōte home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="20" fill="#0c3a42"/>
+          <path d="M11 13h18" fill="none" stroke="#f3eee4" stroke-width="1.6" stroke-linecap="round"/>
+          <ellipse cx="20" cy="23" rx="11" ry="4.4" fill="none" stroke="#f3eee4" stroke-width="1.5"/>
+          <ellipse cx="20" cy="23" rx="6" ry="2.2" fill="none" stroke="#d5e6e2" stroke-width="1.3"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-place">Seacoast</span>
+          <span class="brand-name">Flōte</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav" id="primary-nav">
+          <li><a href="index.html#sessions">Sessions</a></li>
+          <li><a href="visit.html">What to expect</a></li>
+          <li><a href="studios.html">Studios</a></li>
+          <li class="nav-book"><a class="btn btn-primary" href="book.html" aria-current="page">Book a float</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="voice-toggle" id="voice-toggle" aria-pressed="false" aria-describedby="voice-hint">
+          <span class="voice-studio">Simpler words</span>
+          <span class="voice-plain">Studio voice</span>
+        </button>
+        <span id="voice-hint" class="visually-hidden">Switches between studio writing and shorter sentences.</span>
+        <a class="btn btn-primary header-book" href="book.html" aria-current="page">Book a float</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <p class="kicker">Booking</p>
+      <h1>
+        <span class="voice-studio">Hold an hour. Or forty-five.</span>
+        <span class="voice-plain">Pick a float.</span>
+      </h1>
+      <p class="voice-studio">Choose a session, a studio, and a time. The confirmation stays in this tab. It does not email you, charge you, or reserve a real tank.</p>
+      <p class="voice-plain">Choose a float, a town, and a time. This page does not email you or take money. It does not save a real room.</p>
+      <noscript>
+        <p class="placeholder-note">Picking a day needs JavaScript in this prototype. You can still read <a href="visit.html">what to expect</a> and <a href="studios.html">studio hours</a>.</p>
+      </noscript>
+    </header>
+
+    <div class="section section-tight book-layout">
+      <form id="booking-form" novalidate>
+        <div id="form-errors" class="errors" hidden tabindex="-1" role="alert"></div>
+
+        <fieldset id="session-group" tabindex="-1">
+          <legend>1. Session</legend>
+          <p class="field-help" id="session-help">One cabin. Prices are part of the concept.</p>
+          <div class="choice-grid" role="presentation">
+            <label class="choice">
+              <input type="radio" name="session" value="still60">
+              <span class="choice-face"><strong>Still 60 · $89</strong><span>60 minutes. A first float, or a short one.</span></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="session" value="still90">
+              <span class="choice-face"><strong>Still 90 · $119</strong><span>90 minutes. More time in the water.</span></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="session" value="family">
+              <span class="choice-face"><strong>Family 45 · $109</strong><span>45 minutes. One child, ages 8 to 15, with a guardian in the room. Lights stay on low.</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset id="studio-group" tabindex="-1">
+          <legend>2. Studio</legend>
+          <p class="field-help">The cabins match. The towns and the closed days do not.</p>
+          <div class="choice-grid">
+            <label class="choice">
+              <input type="radio" name="studio" value="portsmouth">
+              <span class="choice-face"><strong>Portsmouth</strong><span>Near Market Square. Closed Tuesday. Opens at 9 a.m.</span></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="studio" value="hampton">
+              <span class="choice-face"><strong>Hampton</strong><span>Near Ocean Boulevard. Closed Tuesday and Wednesday. Opens at 10 a.m.</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset id="date-group" tabindex="-1">
+          <legend>3. Day</legend>
+          <p class="field-help">The next open days in Eastern time. Same-day floats are not offered.</p>
+          <p id="date-empty" class="placeholder-note">Choose a session and a studio to see days.</p>
+          <div id="date-options" class="choice-row" hidden></div>
+        </fieldset>
+
+        <fieldset id="time-group" tabindex="-1">
+          <legend>4. Start time</legend>
+          <p class="field-help">Every start finishes before the studio closes.</p>
+          <div id="time-options" class="choice-row" hidden></div>
+        </fieldset>
+
+        <fieldset id="guest-group">
+          <legend>5. Your details</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="guest-name">Name <span class="req">*</span></label>
+              <input id="guest-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="guest-email">Email <span class="req">*</span></label>
+              <input id="guest-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+            </div>
+            <div class="field">
+              <label for="guest-phone">Phone</label>
+              <input id="guest-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+            </div>
+            <div class="field field-span">
+              <label for="guest-notes">Anything we should set before you arrive</label>
+              <textarea id="guest-notes" name="notes" maxlength="400"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset id="family-fields" hidden>
+          <legend>Child coming with you</legend>
+          <p class="field-help">You stay in the cabin the whole time. One child, ages 8 to 15.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="child-name">Child’s name <span class="req">*</span></label>
+              <input id="child-name" name="child-name" type="text" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="child-age">Age <span class="req">*</span></label>
+              <input id="child-age" name="child-age" type="number" inputmode="numeric" min="8" max="15" step="1">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>6. The cabin</legend>
+          <p class="field-help">Optional. Leave these clear if you want to decide when you arrive.</p>
+          <label class="check"><input type="checkbox" name="sensory" value="Lights off"> Lights off</label>
+          <label class="check"><input type="checkbox" name="sensory" value="Silence"> Silence, no music</label>
+          <label class="check"><input type="checkbox" name="sensory" value="Door unlocked"> Leave the door unlocked</label>
+          <label class="check"><input type="checkbox" name="sensory" value="Extra time to enter and leave"> Extra time to get in and out</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>7. Confirm</legend>
+          <label class="check">
+            <input id="concept-ok" name="concept-ok" type="checkbox">
+            <span>I understand this is a concept. It will not email me, charge me, or hold a tank. <span class="req">*</span></span>
+          </label>
+          <button class="btn btn-primary" type="submit">Confirm this float</button>
+        </fieldset>
+      </form>
+
+      <aside class="summary" aria-label="Booking summary">
+        <h2>This float</h2>
+        <dl>
+          <dt>Session</dt>
+          <dd id="sum-session">Not chosen</dd>
+          <dt>Studio</dt>
+          <dd id="sum-studio">Not chosen</dd>
+          <dt>When</dt>
+          <dd id="sum-when">Not chosen</dd>
+        </dl>
+        <p class="summary-total"><span>Total</span> <strong id="sum-price">—</strong></p>
+        <div id="summary-status" class="visually-hidden" aria-live="polite"></div>
+      </aside>
+    </div>
+
+    <section id="confirmation" class="section confirmation" hidden tabindex="-1" aria-labelledby="confirmation-title">
+      <p class="kicker">Saved in this tab</p>
+      <h2 id="confirmation-title">This float is noted. Nothing was reserved.</h2>
+      <p>Your reference, if you want to remember it:</p>
+      <p class="ref" id="confirmation-ref"></p>
+      <dl id="confirmation-details"></dl>
+      <p>No email was sent and no card was charged. Close the tab and this confirmation is gone.</p>
+      <button type="button" class="btn btn-primary" id="book-another">Book another float</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>Seacoast Flōte is a concept prototype. Locations, prices, and bookings are not real.</p>
+      <nav aria-label="Footer">
+        <a href="visit.html">What to expect</a>
+        <a href="studios.html">Studios</a>
+        <a href="index.html">Home</a>
+        <a href="../index.html#portfolio">Back to portfolio</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

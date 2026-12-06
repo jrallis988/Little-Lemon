@@ -751,6 +751,16 @@ a:hover { opacity: 0.8; }
     background: linear-gradient(135deg, rgba(0, 102, 255, 0.12), rgba(0, 102, 255, 0.1));
 }
 
+a.portfolio-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+a.portfolio-card:hover {
+    opacity: 1;
+}
+
 .portfolio-card::after {
     content: '';
     position: absolute;
@@ -798,7 +808,9 @@ a:hover { opacity: 0.8; }
 }
 
 .portfolio-image--flote {
-    background: linear-gradient(135deg, #0B4F5C 0%, #1B7A8B 55%, #3EAEB8 100%);
+    background:
+        radial-gradient(ellipse at 50% 120%, rgba(213, 230, 226, 0.45), transparent 55%),
+        linear-gradient(160deg, #071f24 0%, #0c3a42 52%, #1d646c 100%);
 }
 
 .portfolio-image--hannaford {
