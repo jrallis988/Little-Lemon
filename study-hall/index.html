@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Study Hall is a shared study room. Take a seat, say what you're working on, and keep one clock together.">
+  <meta name="theme-color" content="#1b1612">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <title>Study Hall</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <p class="mode-note" id="mode-note"></p>
+  <main>
+    <section class="lobby" id="lobby">
+      <div class="lamp" aria-hidden="true">
+        <span class="lamp-glow"></span>
+        <span class="lamp-shade"></span>
+        <span class="lamp-stem"></span>
+        <span class="lamp-base"></span>
+      </div>
+      <p class="eyebrow">Study Hall</p>
+      <h1>Pull up a chair.</h1>
+      <p class="lede">A shared room for studying. Put your name on a seat, say what you're working on, and keep one clock together.</p>
+
+      <div class="card">
+        <h2>Open a room</h2>
+        <form id="create-form">
+          <label>
+            Your name
+            <input id="create-name" name="name" required maxlength="32" autocomplete="nickname" placeholder="James">
+          </label>
+          <label>
+            Working on
+            <input id="create-topic" name="topic" maxlength="80" placeholder="Chapter 7, problem set">
+          </label>
+          <label>
+            Room name
+            <input id="create-room" name="room" required maxlength="48" placeholder="Thursday organic">
+          </label>
+          <label>
+            Tonight
+            <input id="create-goal" name="goal" maxlength="120" placeholder="Finish the mechanisms, then stop">
+          </label>
+          <p class="form-error" id="create-error" role="alert"></p>
+          <button class="btn btn-primary" type="submit">Open a room</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Take a seat</h2>
+        <form id="join-form">
+          <label>
+            Your name
+            <input id="join-name" name="name" required maxlength="32" autocomplete="nickname" placeholder="James">
+          </label>
+          <label>
+            Working on
+            <input id="join-topic" name="topic" maxlength="80" placeholder="What you'll study in this room">
+          </label>
+          <label>
+            Room code
+            <input id="join-code" name="code" required maxlength="4" minlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="MINT" inputmode="text">
+          </label>
+          <p class="hint">Four letters. Someone in the room can say them out loud.</p>
+          <p class="form-error" id="join-error" role="alert"></p>
+          <button class="btn btn-primary" type="submit">Take a seat</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="room" id="room" hidden>
+      <article class="sheet">
+        <header class="sheet-head">
+          <div>
+            <p class="eyebrow eyebrow-ink">Study Hall</p>
+            <h1 id="room-title">Room</h1>
+            <label class="goal">
+              <span>Tonight</span>
+              <input id="goal" maxlength="120" placeholder="What this room is working on">
+            </label>
+          </div>
+          <div class="code-block">
+            <p class="code-caption">Say this code</p>
+            <p class="code" id="room-code">MINT</p>
+            <div class="code-actions">
+              <button class="btn btn-ghost" id="copy-code" type="button">Copy code</button>
+              <button class="btn btn-ghost" id="leave" type="button">Leave</button>
+            </div>
+          </div>
+        </header>
+
+        <div class="room-grid">
+          <section class="clock-card" aria-labelledby="phase-label">
+            <p class="kicker" id="phase-label">Focus</p>
+            <p class="clock" id="clock">25:00</p>
+            <p class="cycle" id="cycle">Block 1</p>
+            <p class="hint" id="clock-hint"></p>
+            <div class="clock-actions">
+              <button class="btn btn-primary" id="start" type="button">Start focus</button>
+              <button class="btn btn-primary" id="pause" type="button" hidden>Pause</button>
+              <button class="btn btn-ghost" id="skip" type="button">Skip to break</button>
+              <button class="btn btn-ghost" id="reset" type="button">Reset clock</button>
+            </div>
+            <label class="chime">
+              <input id="chime" type="checkbox">
+              Soft chime when the block ends
+            </label>
+            <p class="live" id="live" aria-live="polite"></p>
+          </section>
+
+          <section class="board-card">
+            <div class="board-head">
+              <h2>On the table</h2>
+              <p id="board-count">0 / 280</p>
+            </div>
+            <textarea id="board" maxlength="280" rows="5" placeholder="A formula, a page number, a question for the room. One note, shared."></textarea>
+            <p class="hint">The room shares this note. It saves when you leave the box.</p>
+          </section>
+
+          <section class="desk" aria-labelledby="desk-heading">
+            <h2 id="desk-heading">Your seat</h2>
+            <div class="desk-fields">
+              <label>
+                Name
+                <input id="me-name" maxlength="32" autocomplete="nickname">
+              </label>
+              <label>
+                Working on
+                <input id="me-topic" maxlength="80" placeholder="The page in front of you">
+              </label>
+            </div>
+            <div class="status-row" role="group" aria-label="Your status">
+              <button class="status" type="button" data-status="focusing">Focusing</button>
+              <button class="status" type="button" data-status="here">Here</button>
+              <button class="status" type="button" data-status="break">On a break</button>
+              <button class="status" type="button" data-status="stuck">Stuck</button>
+            </div>
+          </section>
+
+          <section class="seats" aria-labelledby="seats-heading">
+            <h2 id="seats-heading">Seats</h2>
+            <ul id="seat-list"></ul>
+          </section>
+        </div>
+      </article>
+
+      <section class="log-wrap" aria-labelledby="log-heading">
+        <h2 id="log-heading">What happened</h2>
+        <ol id="log"></ol>
+      </section>
+    </section>
+  </main>
+  <noscript>
+    <p class="mode-note">Study Hall needs JavaScript to keep the shared clock.</p>
+  </noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

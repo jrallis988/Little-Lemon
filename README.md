@@ -35,6 +35,14 @@ Opens a local static server at [http://localhost:3000](http://localhost:3000).
 
 Or open `index.html` directly in a browser.
 
+Study Hall is a shared study room for students:
+
+```bash
+npm run study-hall
+```
+
+Opens at [http://localhost:4173](http://localhost:4173). Create a room, say the four-letter code, and keep one clock together. `npm test` checks the room rules.
+
 ## Structure
 
 ```
@@ -49,5 +57,6 @@ Or open `index.html` directly in a browser.
 ├── services/
 ├── blog/
 ├── images/
+├── study-hall/    # shared study rooms
 └── *.otf          # brand fonts
 ```

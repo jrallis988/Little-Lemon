@@ -1,4 +1,5 @@
 node_modules/
+study-hall/.rooms.json
 .DS_Store
 .vscode/
 .idea/
