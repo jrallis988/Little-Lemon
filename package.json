@@ -5,6 +5,8 @@
   "description": "Artistic Fountain — strategic design studio portfolio",
   "scripts": {
     "start": "npx --yes serve -l 3000",
-    "dev": "npx --yes serve -l 3000"
+    "dev": "npx --yes serve -l 3000",
+    "study-hall": "node study-hall/server.mjs",
+    "test": "node --test study-hall/room-logic.test.mjs"
   }
 }
