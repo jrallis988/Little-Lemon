@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Study Room is a quiet desk for one sitting: one subject, a focus clock, a short task list, and notes. It stays in this browser.">
+  <meta name="theme-color" content="#1e4a38">
+  <title>Study Room</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="status" class="visually-hidden" aria-live="polite"></div>
+
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="index.html">
+        <svg class="lamp" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M7 18h26l-4 8H11L7 18z" fill="#1e4a38"/>
+          <path d="M13 18c1.4-5 3.6-8 7-8s5.6 3 7 8" fill="none" stroke="#f3eee4" stroke-width="1.4"/>
+          <path d="M20 26v5M13 33h14" fill="none" stroke="#1e4a38" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>Study Room</span>
+      </a>
+      <p class="top-note">One desk. This browser. No account.</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="lobby" aria-labelledby="lobby-title">
+      <div class="intro">
+        <h1 id="lobby-title">Sit down for one thing.</h1>
+        <p class="lede">Name the subject, say what done looks like, and start the clock. Tasks and notes stay on the desk until you leave.</p>
+      </div>
+
+      <form id="door-form" class="door" novalidate>
+        <div id="door-errors" class="errors" hidden tabindex="-1" role="alert"></div>
+
+        <div class="field">
+          <label for="subject">What are you studying? <span class="req">*</span></label>
+          <input id="subject" name="subject" type="text" maxlength="80" autocomplete="off" required>
+        </div>
+
+        <div class="field">
+          <label for="aim">What does done look like?</label>
+          <input id="aim" name="aim" type="text" maxlength="160" autocomplete="off" placeholder="Finish the practice set">
+        </div>
+
+        <fieldset>
+          <legend>How long will you sit?</legend>
+          <div class="presets">
+            <label class="choice">
+              <input type="radio" name="preset" value="classic" checked>
+              <span class="choice-face"><strong>Classic</strong><span>25 focus · 5 break</span></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="preset" value="long">
+              <span class="choice-face"><strong>Long sit</strong><span>50 focus · 10 break</span></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="preset" value="custom">
+              <span class="choice-face"><strong>Your own</strong><span>Set the minutes</span></span>
+            </label>
+          </div>
+          <div class="minutes">
+            <div class="field">
+              <label for="focus-min">Focus minutes</label>
+              <input id="focus-min" type="number" inputmode="numeric" min="5" max="90" step="1" value="25">
+            </div>
+            <div class="field">
+              <label for="short-min">Short break</label>
+              <input id="short-min" type="number" inputmode="numeric" min="1" max="20" step="1" value="5">
+            </div>
+            <div class="field">
+              <label for="long-min">Long break</label>
+              <input id="long-min" type="number" inputmode="numeric" min="5" max="30" step="1" value="15">
+            </div>
+          </div>
+          <p class="hint">A long break arrives after every fourth focus. Focus is 5–90 minutes.</p>
+        </fieldset>
+
+        <button class="btn btn-primary" type="submit">Sit down</button>
+      </form>
+
+      <section class="history" aria-labelledby="history-title">
+        <h2 id="history-title">Earlier sittings</h2>
+        <div id="history-list"></div>
+      </section>
+    </section>
+
+    <section id="room" hidden aria-labelledby="room-subject">
+      <div class="room-bar">
+        <div>
+          <p class="kicker" id="room-phase">Focus</p>
+          <h1 id="room-subject" tabindex="-1"></h1>
+          <p id="room-aim" class="aim"></p>
+        </div>
+        <button class="btn" type="button" id="leave">Leave the room</button>
+      </div>
+
+      <div class="timer">
+        <p class="clock" id="clock" aria-hidden="true">25:00</p>
+        <div class="pencil" aria-hidden="true"><span id="pencil-fill"></span></div>
+        <p id="round-label" class="round-label"></p>
+        <p id="break-note" class="break-note" hidden>Step away from the screen until the clock finishes. Look at something far away.</p>
+        <p id="desk-time" class="desk-time"></p>
+        <div class="timer-actions">
+          <button class="btn btn-primary" type="button" id="pause">Pause</button>
+          <button class="btn" type="button" id="skip">Skip</button>
+          <button class="btn" type="button" id="sound-toggle" aria-pressed="true">Sound on</button>
+        </div>
+      </div>
+
+      <div class="desk">
+        <section class="sheet" aria-labelledby="tasks-title">
+          <h2 id="tasks-title">On the desk</h2>
+          <form id="task-form">
+            <label class="visually-hidden" for="task-input">Add a task</label>
+            <input id="task-input" type="text" maxlength="140" placeholder="Next small step" autocomplete="off">
+            <button class="btn" type="submit">Add</button>
+          </form>
+          <ul id="task-list" class="task-list"></ul>
+        </section>
+
+        <section class="sheet sheet-notes" aria-labelledby="notes-title">
+          <h2 id="notes-title">Notes</h2>
+          <label class="visually-hidden" for="notes">Notes for this sitting</label>
+          <textarea id="notes" maxlength="4000" rows="10" placeholder="Formulas, page numbers, the question you don't want to lose"></textarea>
+        </section>
+      </div>
+    </section>
+
+    <section id="recap" hidden aria-labelledby="recap-title">
+      <p class="kicker">Sitting over</p>
+      <h1 id="recap-title" tabindex="-1"></h1>
+      <p id="recap-note" class="lede"></p>
+      <dl class="recap-stats">
+        <div><dt>Focused</dt><dd id="recap-focus"></dd></div>
+        <div><dt>Tasks</dt><dd id="recap-tasks"></dd></div>
+        <div><dt>Done looks like</dt><dd id="recap-aim"></dd></div>
+      </dl>
+      <h2>Notes you kept</h2>
+      <p id="recap-notes" class="notes-copy"></p>
+      <div class="timer-actions">
+        <button class="btn btn-primary" type="button" id="sit-again">Sit down again</button>
+        <button class="btn" type="button" id="back-door">Back to the door</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Study Room keeps this sitting in local storage on this browser. Closing the tab does not delete it. Nothing is sent to a server.</p>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Study Room needs JavaScript to run the clock and save the sitting in this browser.</p>
+  </noscript>
+  <script src="app.js"></script>
+</body>
+</html>
