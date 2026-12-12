@@ -1,11 +1,12 @@
 package com.lattice.checkers.ui.components;
 
 import com.lattice.checkers.controller.GameController;
+import com.lattice.checkers.controller.HintLevel;
+import com.lattice.checkers.controller.UserPreferences;
 import com.lattice.checkers.model.Faction;
 import com.lattice.checkers.model.Move;
 import com.lattice.checkers.model.Piece;
 import com.lattice.checkers.model.PieceRank;
-import com.lattice.checkers.model.Position;
 import com.lattice.checkers.model.Side;
 import com.lattice.checkers.score.ScoreEvent;
 import javafx.animation.FadeTransition;
@@ -47,7 +48,8 @@ public final class StatusBar extends HBox {
             Runnable onResign,
             Runnable onHint,
             Consumer<String> onNavigate,
-            boolean reducedMotion
+            boolean reducedMotion,
+            Runnable onBoardChanged
     ) {
         this.controller = controller;
         getStyleClass().add("status-bar");
@@ -83,7 +85,24 @@ public final class StatusBar extends HBox {
         VBox comboBox = section("BEST COMBO", comboLabel);
 
         HBox controls = new HBox(8,
-                barButton("HINT", ArcadeIcons.hint(), onHint),
+                barButton("HINT", ArcadeIcons.hint(), () -> {
+                    if (UserPreferences.get().hintLevel() != HintLevel.TOURNAMENT) {
+                        onHint.run();
+                    }
+                }),
+                barButton("1–32", ArcadeIcons.hint(), () -> {
+                    UserPreferences prefs = UserPreferences.get();
+                    prefs.setSquareNumbers(!prefs.squareNumbers());
+                    if (onBoardChanged != null) {
+                        onBoardChanged.run();
+                    }
+                }),
+                barButton("DRAW", ArcadeIcons.resign(), () -> {
+                    controller.state().ifPresent(state -> controller.offerDraw(state.sideToMove()));
+                    if (onBoardChanged != null) {
+                        onBoardChanged.run();
+                    }
+                }),
                 barButton("RESTART", ArcadeIcons.restart(), onRestart),
                 barButton("RESIGN", ArcadeIcons.resign(), onResign),
                 barButton("MENU", ArcadeIcons.menu(), () -> {
@@ -111,7 +130,8 @@ public final class StatusBar extends HBox {
             );
             playerName.setText(faction.displayName() + "  (" + faction.playerLabel() + ")");
             boolean over = state.status().isTerminal();
-            turnBadge.setText(over ? "MATCH OVER" : "YOUR TURN");
+            String banner = controller.statusText();
+            turnBadge.setText(over ? "MATCH OVER" : banner);
             turnLamp.setFill(over
                     ? Color.web("#7E8798")
                     : faction == Faction.FROG ? Color.web("#7CDE3A") : Color.web("#F4A024"));
@@ -122,7 +142,7 @@ public final class StatusBar extends HBox {
             lastMove.setText("—");
         } else {
             Move move = log.get(log.size() - 1);
-            lastMove.setText(coord(move.from()) + "  →  " + coord(move.to()));
+            lastMove.setText(move.americanNotation());
         }
 
         var last = controller.scoreState().lastEvent();
@@ -185,9 +205,5 @@ public final class StatusBar extends HBox {
         button.getStyleClass().add("bar-button");
         button.setOnAction(e -> action.run());
         return button;
-    }
-
-    private static String coord(Position p) {
-        return "" + (char) ('A' + p.col()) + (8 - p.row());
     }
 }

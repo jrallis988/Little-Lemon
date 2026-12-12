@@ -1,6 +1,8 @@
 package com.lattice.checkers.ui.components;
 
 import com.lattice.checkers.controller.GameController;
+import com.lattice.checkers.controller.HintLevel;
+import com.lattice.checkers.controller.UserPreferences;
 import com.lattice.checkers.history.MoveRecord;
 import com.lattice.checkers.model.Board;
 import com.lattice.checkers.model.Faction;
@@ -117,7 +119,6 @@ public final class BoardView extends VBox {
         setFocusTraversable(true);
         setOnKeyPressed(e -> {
             if (!inputEnabled) {
-                e.consume();
                 return;
             }
             if (e.getCode() == KeyCode.UP) {
@@ -247,8 +248,8 @@ public final class BoardView extends VBox {
                             return created;
                         });
                 tint.setFill(playable
-                        ? Color.rgb(8, 12, 8, 0.20)
-                        : Color.rgb(255, 255, 255, 0.05));
+                        ? Color.rgb(4, 10, 4, 0.38)
+                        : Color.rgb(255, 255, 255, 0.10));
 
                 if (selected.isPresent() && selected.get().equals(pos)) {
                     Color glow = Faction.of(state.sideToMove()) == Faction.FROG
@@ -259,7 +260,10 @@ public final class BoardView extends VBox {
                     wash.setMouseTransparent(true);
                     cell.getChildren().add(wash);
                 }
-                if (forcedOrigins.contains(pos) && selected.isEmpty()) {
+                HintLevel hints = UserPreferences.get().hintLevel();
+                boolean showHints = hints.showDestinations(forced);
+                boolean showForced = hints.showForcedOrigins();
+                if (showForced && forcedOrigins.contains(pos) && selected.isEmpty()) {
                     Rectangle force = new Rectangle(CELL - 8, CELL - 8);
                     force.setFill(Color.TRANSPARENT);
                     force.setStroke(Color.web("#E07060"));
@@ -267,7 +271,7 @@ public final class BoardView extends VBox {
                     force.setMouseTransparent(true);
                     cell.getChildren().add(force);
                 }
-                if (destinations.contains(pos)) {
+                if (showHints && destinations.contains(pos)) {
                     if (captureLandings.contains(pos)) {
                         Circle ring = new Circle(CELL * 0.16);
                         ring.getStyleClass().add("capture-marker");
@@ -296,6 +300,14 @@ public final class BoardView extends VBox {
                         focus.setMouseTransparent(true);
                         cell.getChildren().add(focus);
                     }
+                }
+
+                if (playable && UserPreferences.get().squareNumbers()) {
+                    Label number = new Label(String.valueOf(pos.americanNumber()));
+                    number.getStyleClass().add("square-number");
+                    number.setMouseTransparent(true);
+                    StackPane.setAlignment(number, Pos.TOP_LEFT);
+                    cell.getChildren().add(number);
                 }
 
                 board.get(pos).ifPresent(piece -> {
@@ -368,7 +380,7 @@ public final class BoardView extends VBox {
         points.addAll(move.path());
         Position end = move.to();
         SequentialTransition sequence = new SequentialTransition();
-        double duration = move.isJump() ? 170 : 140;
+        double duration = (move.isJump() ? 170 : 140) / UserPreferences.get().animationSpeed();
         pieceView.setTranslateX((move.from().col() - end.col()) * CELL);
         pieceView.setTranslateY((move.from().row() - end.row()) * CELL);
         for (int i = 1; i < points.size(); i++) {

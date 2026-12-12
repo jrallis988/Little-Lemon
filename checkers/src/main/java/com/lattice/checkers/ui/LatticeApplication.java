@@ -7,8 +7,10 @@ import com.lattice.checkers.ui.screens.HomeScreen;
 import com.lattice.checkers.ui.screens.HowToPlayScreen;
 import com.lattice.checkers.ui.screens.MatchAnalysisScreen;
 import com.lattice.checkers.ui.screens.MatchCompleteScreen;
+import com.lattice.checkers.ui.screens.MatchHistoryScreen;
 import com.lattice.checkers.ui.screens.NewGameScreen;
 import com.lattice.checkers.ui.screens.ScreenGallery;
+import com.lattice.checkers.ui.screens.SettingsScreen;
 import com.lattice.checkers.ui.theme.LatticeTheme;
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -17,6 +19,9 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -37,6 +42,8 @@ public final class LatticeApplication extends Application {
     private Label screenLabel;
     private GameController controller;
     private boolean reducedMotion;
+    private String currentScreen = "home";
+    private AiLabScreen liveLab;
 
     @Override
     public void start(Stage stage) {
@@ -52,10 +59,11 @@ public final class LatticeApplication extends Application {
         screenLabel = new Label();
         screenLabel.getStyleClass().add("chrome-label");
 
-        Button play = chromeButton("Play", () -> show("new-game"));
         Button home = chromeButton("Home", () -> show("home"));
-        Button gallery = chromeButton("All screens", () -> show("gallery"));
-        HBox left = new HBox(8, play, home, gallery);
+        HBox left = new HBox(8, home);
+        if (developerMode()) {
+            left.getChildren().add(chromeButton("All screens", () -> show("gallery")));
+        }
         left.setAlignment(Pos.CENTER_LEFT);
 
         chrome = new HBox(16, left, screenLabel);
@@ -70,6 +78,19 @@ public final class LatticeApplication extends Application {
 
         Scene scene = new Scene(shell, 1520, 980);
         LatticeTheme.apply(scene);
+        scene.getAccelerators().put(
+                new KeyCodeCombination(KeyCode.N, KeyCombination.SHORTCUT_DOWN),
+                () -> show("new-game"));
+        scene.setOnKeyPressed(e -> {
+            if (e.getCode() == KeyCode.ESCAPE && !"home".equals(currentScreen)) {
+                show("home");
+                e.consume();
+            } else if ("ai-lab".equals(currentScreen) && liveLab != null
+                    && e.getCode() == KeyCode.SPACE) {
+                liveLab.toggleWatch();
+                e.consume();
+            }
+        });
 
         stage.setTitle(APP_NAME);
         stage.setScene(scene);
@@ -81,15 +102,24 @@ public final class LatticeApplication extends Application {
     }
 
     private void show(String id) {
+        liveLab = null;
+        currentScreen = id;
         Node content = switch (id) {
-            case "gallery" -> new ScreenGallery(this::show).getRoot();
+            case "gallery" -> developerMode()
+                    ? new ScreenGallery(this::show).getRoot()
+                    : new HomeScreen(controller, this::show, reducedMotion).getRoot();
             case "home" -> new HomeScreen(controller, this::show, reducedMotion).getRoot();
             case "new-game" -> new NewGameScreen(controller, this::show, reducedMotion).getRoot();
             case "game-board" -> new GameBoardScreen(controller, this::show, reducedMotion).getRoot();
             case "match-complete" -> new MatchCompleteScreen(controller, this::show).getRoot();
             case "match-analysis" -> new MatchAnalysisScreen(controller, this::show, reducedMotion).getRoot();
-            case "ai-lab" -> new AiLabScreen(controller, this::show, reducedMotion).getRoot();
+            case "ai-lab" -> {
+                liveLab = new AiLabScreen(controller, this::show, reducedMotion);
+                yield liveLab.getRoot();
+            }
             case "how-to-play" -> new HowToPlayScreen(this::show, reducedMotion).getRoot();
+            case "settings" -> new SettingsScreen(this::show).getRoot();
+            case "match-history" -> new MatchHistoryScreen(controller, this::show).getRoot();
             default -> new StackPane(new Label("Unknown screen: " + id));
         };
 
@@ -106,6 +136,11 @@ public final class LatticeApplication extends Application {
         button.getStyleClass().add("chrome-button");
         button.setOnAction(e -> action.run());
         return button;
+    }
+
+    public static boolean developerMode() {
+        return Boolean.getBoolean("dev.mode")
+                || "true".equalsIgnoreCase(System.getenv("FROGGER_DEV_MODE"));
     }
 
     private static boolean detectReducedMotion() {

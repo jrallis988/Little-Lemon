@@ -16,7 +16,9 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Slider;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -123,11 +125,32 @@ public final class MatchAnalysisScreen {
         });
 
         start = navButton("START", () -> jumpTo(0));
-        back = navButton("BACK", () -> jumpTo(ply - 1));
+        back = navButton("PREV", () -> jumpTo(ply - 1));
         next = navButton("NEXT", () -> jumpTo(ply + 1));
         end = navButton("END", () -> jumpTo(history.size()));
         HBox stepper = new HBox(8, start, back, next, end);
         stepper.setAlignment(Pos.CENTER);
+
+        VBox tape = new VBox(4);
+        for (var record : history.records()) {
+            Label line = new Label((record.plyIndex() + 1) + ". "
+                    + record.move().americanNotation()
+                    + (record.promoted() ? "K" : ""));
+            line.getStyleClass().add("move-tape-line");
+            int target = record.plyIndex() + 1;
+            line.setOnMouseClicked(e -> jumpTo(target));
+            tape.getChildren().add(line);
+        }
+        if (tape.getChildren().isEmpty()) {
+            tape.getChildren().add(ScreenStub.muted("No moves recorded."));
+        }
+        ScrollPane tapeScroll = new ScrollPane(tape);
+        tapeScroll.setFitToWidth(true);
+        tapeScroll.setPrefHeight(180);
+        tapeScroll.getStyleClass().add("move-tape-scroll");
+        VBox tapePanel = new VBox(6, labeled("1–32 NOTATION"), tapeScroll);
+        tapePanel.getStyleClass().add("preview-panel");
+        tapePanel.setPadding(new Insets(12));
 
         VBox timeline = new VBox(10, plyLabel, moveLabel, tagsLabel, slider, stepper);
         timeline.getStyleClass().add("preview-panel");
@@ -155,7 +178,7 @@ public final class MatchAnalysisScreen {
                 record -> turningPointLabel.setText(
                         "Ply " + (record.plyIndex() + 1) + "  ·  "
                                 + Faction.of(record.side()).displayName() + "  "
-                                + record.notation()),
+                                + record.move().americanNotation()),
                 () -> turningPointLabel.setText("No swing yet — the opening is still even.")
         );
 
@@ -190,7 +213,7 @@ public final class MatchAnalysisScreen {
         HBox nav = new HBox(10, complete, home);
         nav.setAlignment(Pos.CENTER_LEFT);
 
-        VBox sidebar = new VBox(12, timeline, stats, turning, whatIf, nav);
+        VBox sidebar = new VBox(12, timeline, tapePanel, stats, turning, whatIf, nav);
         sidebar.setPrefWidth(320);
         sidebar.setMinWidth(280);
 
@@ -203,7 +226,18 @@ public final class MatchAnalysisScreen {
         root = new VBox(16, header, stage);
         root.setPadding(new Insets(20, 28, 24, 28));
         root.getStyleClass().addAll("screen-root", "analysis-root");
+        root.setOnKeyPressed(e -> {
+            if (e.getCode() == KeyCode.LEFT) {
+                jumpTo(ply - 1);
+                e.consume();
+            } else if (e.getCode() == KeyCode.RIGHT) {
+                jumpTo(ply + 1);
+                e.consume();
+            }
+        });
+        root.setFocusTraversable(true);
         showPly();
+        root.requestFocus();
     }
 
     public VBox getRoot() {
@@ -245,7 +279,8 @@ public final class MatchAnalysisScreen {
         }
         MoveRecord record = history.recordAt(ply - 1).orElseThrow();
         plyLabel.setText("PLY  " + ply + "  /  " + history.size());
-        moveLabel.setText(Faction.of(record.side()).displayName() + "  " + record.notation());
+        moveLabel.setText(Faction.of(record.side()).displayName() + "  "
+                + record.move().americanNotation() + (record.promoted() ? "K" : ""));
         String tags = analyses.stream()
                 .filter(analysis -> analysis.record().plyIndex() == record.plyIndex())
                 .findFirst()

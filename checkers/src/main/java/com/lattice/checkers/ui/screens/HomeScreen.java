@@ -7,7 +7,6 @@ import com.lattice.checkers.model.PieceRank;
 import com.lattice.checkers.model.Side;
 import com.lattice.checkers.ui.LatticeApplication;
 import com.lattice.checkers.ui.components.CrossingWorld;
-import com.lattice.checkers.ui.components.HowToPlayOverlay;
 import com.lattice.checkers.ui.components.PieceView;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -69,28 +68,24 @@ public final class HomeScreen {
         Label crossing = new Label("An environmental crossing. The strategy is still American checkers.");
         crossing.getStyleClass().add("phase-note");
 
-        HowToPlayOverlay overlay = new HowToPlayOverlay(null, reducedMotion);
-
-        Button play = new Button("PLAY NOW");
+        Button play = new Button("NEW GAME");
         play.getStyleClass().add("primary-cta");
         play.setOnAction(e -> {
-            if (controller != null) {
-                controller.startHumanVsHuman("Frogger", "Traffic");
-            }
             if (onNavigate != null) {
-                onNavigate.accept("game-board");
+                onNavigate.accept("new-game");
             }
         });
 
-        HBox actions = new HBox(12, play, HowToPlayOverlay.openButton(overlay::show));
+        HBox actions = new HBox(12, play);
         actions.setAlignment(Pos.CENTER);
 
         HBox destinations = new HBox(12);
         destinations.setAlignment(Pos.CENTER);
         destinations.getChildren().addAll(
-                destinationButton("New Game", "Choose a matchup", "new-game", onNavigate),
-                destinationButton("Analysis", "Replay the match", "match-analysis", onNavigate),
-                destinationButton("AI Lab", "Watch two computers play", "ai-lab", onNavigate)
+                destinationButton("Match History", "Saved games & analysis", "match-history", onNavigate),
+                destinationButton("AI Lab", "Watch two computers play", "ai-lab", onNavigate),
+                destinationButton("How to Play", "American checkers rules", "how-to-play", onNavigate),
+                destinationButton("Settings", "Numbers, hints, contrast", "settings", onNavigate)
         );
 
         VBox page = new VBox(16, brand, tagline, worldFrame, matchup, crossing, actions, destinations);
@@ -98,7 +93,7 @@ public final class HomeScreen {
         page.setPadding(new Insets(28, 40, 32, 40));
         page.getStyleClass().addAll("screen-root", "home-root");
 
-        root = new StackPane(page, overlay);
+        root = new StackPane(page);
     }
 
     public StackPane getRoot() {

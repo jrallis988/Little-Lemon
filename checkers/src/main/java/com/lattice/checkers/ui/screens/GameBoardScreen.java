@@ -8,6 +8,7 @@ import com.lattice.checkers.ui.LatticeApplication;
 import com.lattice.checkers.ui.components.BoardView;
 import com.lattice.checkers.ui.components.FactionHud;
 import com.lattice.checkers.ui.components.HowToPlayOverlay;
+import com.lattice.checkers.ui.components.MoveTape;
 import com.lattice.checkers.ui.components.StatusBar;
 import javafx.animation.PauseTransition;
 import javafx.application.Platform;
@@ -34,6 +35,7 @@ public final class GameBoardScreen {
     private final FactionHud frogHud;
     private final FactionHud trafficHud;
     private final StatusBar statusBar;
+    private final MoveTape moveTape;
     private final HowToPlayOverlay howToPlay;
     private final boolean reducedMotion;
     private final Consumer<String> onNavigate;
@@ -68,6 +70,7 @@ public final class GameBoardScreen {
 
         frogHud = new FactionHud(controller, Faction.FROG);
         trafficHud = new FactionHud(controller, Faction.TRAFFIC);
+        moveTape = new MoveTape(controller);
         VBox.setVgrow(frogHud, Priority.ALWAYS);
         VBox.setVgrow(trafficHud, Priority.ALWAYS);
 
@@ -75,7 +78,7 @@ public final class GameBoardScreen {
         Region rightPad = new Region();
         HBox.setHgrow(leftPad, Priority.SOMETIMES);
         HBox.setHgrow(rightPad, Priority.SOMETIMES);
-        HBox stage = new HBox(18, leftPad, frogHud, boardView, trafficHud, rightPad);
+        HBox stage = new HBox(16, leftPad, frogHud, boardView, trafficHud, moveTape, rightPad);
         stage.setAlignment(Pos.TOP_CENTER);
         stage.getStyleClass().add("arcade-stage");
         HBox.setHgrow(boardView, Priority.NEVER);
@@ -86,7 +89,8 @@ public final class GameBoardScreen {
                 this::resign,
                 this::hint,
                 onNavigate,
-                reducedMotion
+                reducedMotion,
+                this::refreshBoard
         );
 
         VBox body = new VBox(8, header, stage, statusBar);
@@ -208,9 +212,15 @@ public final class GameBoardScreen {
         pause.play();
     }
 
+    private void refreshBoard() {
+        boardView.refresh();
+        afterChange();
+    }
+
     private void afterChange() {
         frogHud.refresh();
         trafficHud.refresh();
+        moveTape.refresh();
         statusBar.refresh(reducedMotion);
         controller.state().ifPresent(state -> {
             if (state.status().isTerminal() && onNavigate != null && !matchCompleteScheduled

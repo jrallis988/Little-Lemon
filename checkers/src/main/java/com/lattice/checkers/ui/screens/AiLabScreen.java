@@ -11,6 +11,7 @@ import com.lattice.checkers.model.PieceRank;
 import com.lattice.checkers.model.Side;
 import com.lattice.checkers.ui.LatticeApplication;
 import com.lattice.checkers.ui.components.BoardView;
+import com.lattice.checkers.ui.components.MoveTape;
 import com.lattice.checkers.ui.components.PieceView;
 import javafx.animation.PauseTransition;
 import javafx.application.Platform;
@@ -38,6 +39,7 @@ public final class AiLabScreen {
     private final Consumer<String> onNavigate;
     private final boolean reducedMotion;
     private final BoardView boardView;
+    private final MoveTape moveTape;
 
     private AIProfile frogStyle = AIProfile.STRATEGIST;
     private AIProfile trafficStyle = AIProfile.AGGRESSOR;
@@ -57,6 +59,7 @@ public final class AiLabScreen {
     private boolean watching;
     private boolean computerBusy;
     private int computerJob;
+    private double speed = 1;
 
     public AiLabScreen() {
         this(null, null, true);
@@ -92,6 +95,7 @@ public final class AiLabScreen {
 
         boardView = new BoardView(this.controller, ignored -> refreshHud(), reducedMotion);
         boardView.setInputEnabled(false);
+        moveTape = new MoveTape(this.controller);
 
         statusLabel.getStyleClass().add("lab-status");
         statusLabel.setWrapText(true);
@@ -105,9 +109,16 @@ public final class AiLabScreen {
         watchButton.getStyleClass().add("primary-cta");
         pauseButton = actionButton("PAUSE", this::pause);
         stepButton = actionButton("STEP", this::step);
-        Button restart = actionButton("RESTART", this::restartMatch);
-        HBox transport = new HBox(8, watchButton, pauseButton, stepButton, restart);
-        transport.setAlignment(Pos.CENTER_LEFT);
+        Button stepBack = actionButton("BACK", this::stepBack);
+        Button restart = actionButton("RESET", this::restartMatch);
+        Button speed1 = actionButton("1×", () -> speed = 1);
+        Button speed2 = actionButton("2×", () -> speed = 2);
+        Button speed4 = actionButton("4×", () -> speed = 4);
+        HBox playback = new HBox(8, watchButton, pauseButton, stepBack, stepButton, restart);
+        playback.setAlignment(Pos.CENTER_LEFT);
+        HBox speeds = new HBox(8, speed1, speed2, speed4);
+        speeds.setAlignment(Pos.CENTER_LEFT);
+        VBox transport = new VBox(8, playback, speeds);
 
         difficultyRow.setAlignment(Pos.CENTER_LEFT);
         frogStyles.setAlignment(Pos.CENTER_LEFT);
@@ -147,7 +158,7 @@ public final class AiLabScreen {
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
-        HBox stage = new HBox(18, boardView, sidebar, spacer);
+        HBox stage = new HBox(18, boardView, sidebar, moveTape, spacer);
         stage.setAlignment(Pos.TOP_CENTER);
         HBox.setHgrow(boardView, Priority.NEVER);
 
@@ -169,6 +180,14 @@ public final class AiLabScreen {
         return "AI Lab";
     }
 
+    public void toggleWatch() {
+        if (watching || computerBusy) {
+            pause();
+        } else {
+            watch();
+        }
+    }
+
     private void watch() {
         if (isTerminal()) {
             return;
@@ -182,6 +201,16 @@ public final class AiLabScreen {
         watching = false;
         computerJob++;
         computerBusy = false;
+        refreshHud();
+    }
+
+    private void stepBack() {
+        pause();
+        if (controller.history().size() == 0) {
+            return;
+        }
+        controller.restorePly(controller.history().size() - 1);
+        boardView.refresh();
         refreshHud();
     }
 
@@ -210,7 +239,8 @@ public final class AiLabScreen {
         computerBusy = true;
         refreshHud();
         final int job = computerJob;
-        PauseTransition pause = new PauseTransition(Duration.millis(reducedMotion ? 40 : 260));
+        PauseTransition pause = new PauseTransition(Duration.millis(
+                (reducedMotion ? 40 : 260) / Math.max(0.5, speed)));
         pause.setOnFinished(event -> {
             if (job != computerJob) {
                 return;
@@ -265,6 +295,7 @@ public final class AiLabScreen {
         stepButton.setDisable(watching || computerBusy || isTerminal());
         rebuildStyleRows();
         rebuildDifficultyRow();
+        moveTape.refresh();
     }
 
     private boolean isTerminal() {

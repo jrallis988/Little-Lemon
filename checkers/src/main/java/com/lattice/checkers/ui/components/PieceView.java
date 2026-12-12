@@ -1,5 +1,6 @@
 package com.lattice.checkers.ui.components;
 
+import com.lattice.checkers.controller.UserPreferences;
 import com.lattice.checkers.model.Faction;
 import com.lattice.checkers.model.Piece;
 import javafx.animation.ScaleTransition;
@@ -59,7 +60,12 @@ public final class PieceView extends Group {
         Circle disc = new Circle(radius);
         disc.setFill(gradient);
         disc.setStroke(piece.isKing() ? GOLD : deep.darker());
-        disc.setStrokeWidth(Math.max(2.6, radius * (piece.isKing() ? 0.16 : 0.11)));
+        double stroke = Math.max(2.6, radius * (piece.isKing() ? 0.16 : 0.11));
+        if (UserPreferences.get().highContrastPieces()) {
+            stroke += Math.max(1.4, radius * 0.06);
+            disc.setStroke(piece.isKing() ? GOLD : (frog ? Color.web("#C8FF7A") : Color.web("#FFE08A")));
+        }
+        disc.setStrokeWidth(stroke);
         disc.setEffect(new DropShadow(10, 0, 3, Color.rgb(0, 0, 0, 0.48)));
         getChildren().add(disc);
 
@@ -68,24 +74,38 @@ public final class PieceView extends Group {
         getChildren().add(sheen);
 
         if (piece.isKing()) {
-            Circle ring = new Circle(radius * 0.80);
-            ring.setFill(Color.TRANSPARENT);
-            ring.setStroke(GOLD);
-            ring.setStrokeWidth(Math.max(2.2, radius * 0.09));
-            ring.setStrokeType(StrokeType.CENTERED);
-            getChildren().add(ring);
+            Circle outer = new Circle(radius * 0.86);
+            outer.setFill(Color.TRANSPARENT);
+            outer.setStroke(GOLD);
+            outer.setStrokeWidth(Math.max(2.4, radius * 0.10));
+            outer.setStrokeType(StrokeType.CENTERED);
+            getChildren().add(outer);
+            if (frog) {
+                Circle inner = new Circle(radius * 0.70);
+                inner.setFill(Color.TRANSPARENT);
+                inner.setStroke(GOLD);
+                inner.setStrokeWidth(Math.max(1.6, radius * 0.07));
+                getChildren().add(inner);
+            } else {
+                Rectangle bar = new Rectangle(-radius * 0.42, -radius * 0.18, radius * 0.84, radius * 0.16);
+                bar.setArcWidth(radius * 0.12);
+                bar.setArcHeight(radius * 0.12);
+                bar.setFill(GOLD);
+                bar.setStroke(Color.web("#B8892A"));
+                getChildren().add(bar);
+            }
             Polygon crown = new Polygon(
-                    -radius * 0.24, -radius * 0.78,
-                    -radius * 0.14, -radius * 0.98,
-                    -radius * 0.04, -radius * 0.82,
-                    0, -radius * 1.00,
-                    radius * 0.04, -radius * 0.82,
-                    radius * 0.14, -radius * 0.98,
-                    radius * 0.24, -radius * 0.78
+                    -radius * 0.26, -radius * 0.82,
+                    -radius * 0.16, -radius * 1.04,
+                    -radius * 0.05, -radius * 0.86,
+                    0, -radius * 1.08,
+                    radius * 0.05, -radius * 0.86,
+                    radius * 0.16, -radius * 1.04,
+                    radius * 0.26, -radius * 0.82
             );
             crown.setFill(GOLD);
             crown.setStroke(Color.web("#B8892A"));
-            crown.setStrokeWidth(0.6);
+            crown.setStrokeWidth(0.7);
             getChildren().add(crown);
         }
 

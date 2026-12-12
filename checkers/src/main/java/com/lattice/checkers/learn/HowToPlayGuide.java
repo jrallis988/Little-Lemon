@@ -26,8 +26,8 @@ public final class HowToPlayGuide {
                         List.of(
                                 "Capture all of your opponent's pieces, or leave them with no legal moves.",
                                 "The board is 8×8. Each side has 12 pieces.",
-                                "Pieces start on the playable squares of the first three rows.",
-                                "Frogger (green) and Traffic (orange) replace the usual two checker colors."
+                                "Pieces start on the playable squares of the first three rows, numbered 1–32.",
+                                "Frogger (green) occupies 1–12 and moves first. Traffic (orange) occupies 21–32."
                         ),
                         HowToPlayDiagram.SETUP
                 ),
@@ -37,7 +37,8 @@ public final class HowToPlayGuide {
                         List.of(
                                 "A regular piece moves one square diagonally forward.",
                                 "It can only land on an empty playable square.",
-                                "Regular pieces cannot normally move backward."
+                                "Regular pieces cannot normally move backward.",
+                                "Squares use standard 1–32 numbers. Example: 11-15."
                         ),
                         HowToPlayDiagram.SLIDE
                 ),
@@ -47,7 +48,8 @@ public final class HowToPlayGuide {
                         List.of(
                                 "If an opponent sits diagonally next to you and the square beyond is empty, jump over them.",
                                 "The jumped piece is captured and removed.",
-                                "Captures are mandatory — if you can jump, you must."
+                                "Captures are mandatory — if you can jump, you must.",
+                                "Captures are written with x, for example 22x15."
                         ),
                         HowToPlayDiagram.JUMP
                 ),
@@ -66,7 +68,7 @@ public final class HowToPlayGuide {
                         List.of(
                                 "Reach the opposite end of the board to become a King.",
                                 "Kings move and capture diagonally forward and backward.",
-                                "A King has a gold ring and a small crown — not just a new icon."
+                                "Kings have a gold crown. Frogger kings add a double ring. Traffic kings add a hazard bar."
                         ),
                         HowToPlayDiagram.KING
                 ),
@@ -81,6 +83,16 @@ public final class HowToPlayGuide {
                         HowToPlayDiagram.WIN
                 ),
                 new HowToPlaySection(
+                        HowToPlayTopic.DRAW,
+                        "Draws",
+                        List.of(
+                                "Either side may offer a draw. If the other side also offers, the match is drawn.",
+                                "A position that appears three times with the same side to move is a draw.",
+                                "Forty moves by each side with no capture and no new king is a draw."
+                        ),
+                        HowToPlayDiagram.WIN
+                ),
+                new HowToPlaySection(
                         HowToPlayTopic.SCORE,
                         "Score System",
                         List.of(
@@ -91,7 +103,7 @@ public final class HowToPlayGuide {
                                         + ". A king capture is +" + table.kingCapture()
                                         + ". Becoming a King is +" + table.kingPromotion() + ".",
                                 "Multi-jumps can add combo bonuses.",
-                                "Squares have addresses. Columns A–H, rows 1–8. Example: C3 → E5."
+                                "Arcade score is a bonus metric only."
                         ),
                         HowToPlayDiagram.SCORE
                 )
