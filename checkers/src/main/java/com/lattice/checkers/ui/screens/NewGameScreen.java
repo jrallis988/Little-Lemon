@@ -3,6 +3,8 @@ package com.lattice.checkers.ui.screens;
 import com.lattice.checkers.ai.AIDifficulty;
 import com.lattice.checkers.ai.AIProfile;
 import com.lattice.checkers.controller.GameController;
+import com.lattice.checkers.controller.HintLevel;
+import com.lattice.checkers.controller.UserPreferences;
 import com.lattice.checkers.model.Faction;
 import com.lattice.checkers.model.Piece;
 import com.lattice.checkers.model.PieceRank;
@@ -27,8 +29,10 @@ public final class NewGameScreen {
     private final StackPane root;
     private AIDifficulty difficulty = AIDifficulty.defaultDifficulty();
     private boolean computerMatch;
+    private boolean humanPlaysFrogger = UserPreferences.get().humanPlaysFrogger();
     private VBox difficultyBlock;
     private Button startComputer;
+    private Label youPlay;
 
     public NewGameScreen() {
         this(null, null, true);
@@ -88,10 +92,58 @@ public final class NewGameScreen {
             }
         });
 
+        Label sideHeading = new Label("PLAY AS");
+        sideHeading.getStyleClass().add("panel-heading");
+        Button asFrog = new Button("FROGGER (MOVES FIRST)");
+        Button asTraffic = new Button("TRAFFIC");
+        asFrog.getStyleClass().add("difficulty-button");
+        asTraffic.getStyleClass().add("difficulty-button");
+        Runnable paintSide = () -> {
+            asFrog.getStyleClass().remove("difficulty-button-selected");
+            asTraffic.getStyleClass().remove("difficulty-button-selected");
+            (humanPlaysFrogger ? asFrog : asTraffic).getStyleClass().add("difficulty-button-selected");
+            youPlay.setText(humanPlaysFrogger
+                    ? "You play Frogger. The computer plays Traffic."
+                    : "You play Traffic. The computer plays Frogger.");
+        };
+        asFrog.setOnAction(e -> {
+            humanPlaysFrogger = true;
+            UserPreferences.get().setHumanPlaysFrogger(true);
+            paintSide.run();
+        });
+        asTraffic.setOnAction(e -> {
+            humanPlaysFrogger = false;
+            UserPreferences.get().setHumanPlaysFrogger(false);
+            paintSide.run();
+        });
+        HBox sides = new HBox(10, asFrog, asTraffic);
+        sides.setAlignment(Pos.CENTER);
+
+        Label hintHeading = new Label("HINT LEVEL");
+        hintHeading.getStyleClass().add("panel-heading");
+        HBox hints = new HBox(8);
+        hints.setAlignment(Pos.CENTER);
+        for (HintLevel level : HintLevel.values()) {
+            Button button = new Button(level.displayName());
+            button.getStyleClass().add("difficulty-button");
+            if (level == UserPreferences.get().hintLevel()) {
+                button.getStyleClass().add("difficulty-button-selected");
+            }
+            button.setOnAction(e -> {
+                UserPreferences.get().setHintLevel(level);
+                hints.getChildren().forEach(node -> node.getStyleClass().remove("difficulty-button-selected"));
+                button.getStyleClass().add("difficulty-button-selected");
+            });
+            hints.getChildren().add(button);
+        }
+        VBox extras = new VBox(10, sideHeading, sides, hintHeading, hints);
+        extras.setAlignment(Pos.CENTER);
+
         Label choose = new Label("CHOOSE DIFFICULTY");
         choose.getStyleClass().add("panel-heading");
-        Label youPlay = new Label("You play Frogger. The computer plays Traffic.");
+        youPlay = new Label("You play Frogger. The computer plays Traffic.");
         youPlay.getStyleClass().add("muted-copy");
+        paintSide.run();
         HBox difficulties = new HBox(10,
                 difficultyButton(AIDifficulty.EASY),
                 difficultyButton(AIDifficulty.MEDIUM),
@@ -102,7 +154,7 @@ public final class NewGameScreen {
         startComputer.getStyleClass().add("primary-cta");
         startComputer.setOnAction(e -> {
             if (controller != null) {
-                controller.startHumanVsComputer("Frogger", difficulty, true);
+                controller.startHumanVsComputer("You", difficulty, humanPlaysFrogger);
             }
             if (onNavigate != null) {
                 onNavigate.accept("game-board");
@@ -113,7 +165,7 @@ public final class NewGameScreen {
         difficultyBlock.setVisible(false);
         difficultyBlock.setManaged(false);
 
-        VBox modes = new VBox(12, hvh, hvc, lab, difficultyBlock);
+        VBox modes = new VBox(12, hvh, hvc, lab, extras, difficultyBlock);
         modes.setAlignment(Pos.CENTER);
         modes.setMaxWidth(480);
 

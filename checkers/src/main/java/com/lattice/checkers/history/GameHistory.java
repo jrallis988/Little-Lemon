@@ -47,6 +47,18 @@ public final class GameHistory {
     }
 
     /**
+     * Drop recorded plies after {@code ply} so a watch/step-back can rewind.
+     */
+    public void trimAfter(int ply) {
+        if (ply < 0 || ply > records.size()) {
+            throw new IllegalArgumentException("ply must be between 0 and " + records.size());
+        }
+        if (ply < records.size()) {
+            records.subList(ply, records.size()).clear();
+        }
+    }
+
+    /**
      * Position after {@code plyIndex} recorded plies. {@code 0} is the opening setup.
      */
     public GameState reconstruct(int plyIndex) {

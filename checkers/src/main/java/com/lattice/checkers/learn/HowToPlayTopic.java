@@ -11,5 +11,6 @@ public enum HowToPlayTopic {
     MULTI_JUMP,
     KING,
     WIN,
+    DRAW,
     SCORE
 }

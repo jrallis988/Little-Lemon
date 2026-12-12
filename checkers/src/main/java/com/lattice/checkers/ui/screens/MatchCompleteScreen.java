@@ -72,33 +72,57 @@ public final class MatchCompleteScreen {
         } else {
             score.getStyleClass().add("home-frog");
         }
-        Label caption = new Label("MATCH SCORE");
+        Label caption = new Label("BONUS ARCADE SCORE");
         caption.getStyleClass().add("hud-caption");
+        VBox arcade = new VBox(2, caption, score);
+        arcade.setAlignment(Pos.CENTER);
+        arcade.getStyleClass().add("arcade-score-badge");
 
-        String comboLabel = combo >= 3 ? "TRIPLE JUMP" : combo == 2 ? "DOUBLE JUMP" : combo + " JUMP";
+        int totalMoves = moves;
+        int totalCaptures = captures;
+        int totalKings = kings;
+        int totalCombo = combo;
+        String duration = "0:00";
+        if (controller != null) {
+            var scores = controller.scoreState();
+            totalMoves = scores.moves(Side.DARK) + scores.moves(Side.LIGHT);
+            totalCaptures = scores.captures(Side.DARK) + scores.captures(Side.LIGHT);
+            totalKings = scores.kingsCreated(Side.DARK) + scores.kingsCreated(Side.LIGHT);
+            totalCombo = Math.max(scores.bestCombo(Side.DARK), scores.bestCombo(Side.LIGHT));
+            duration = controller.matchClock();
+        }
+        String comboLabel = totalCombo >= 3 ? "TRIPLE JUMP" : totalCombo == 2 ? "DOUBLE JUMP" : totalCombo + " JUMP";
         HBox stats = new HBox(12,
-                ScreenStub.panel("CAPTURES", String.valueOf(captures)),
-                ScreenStub.panel("KINGS", String.valueOf(kings)),
-                ScreenStub.panel("BEST COMBO", comboLabel),
-                ScreenStub.panel("MOVES", String.valueOf(moves))
+                ScreenStub.panel("TOTAL MOVES", String.valueOf(totalMoves)),
+                ScreenStub.panel("CAPTURES", String.valueOf(totalCaptures)),
+                ScreenStub.panel("MULTI-JUMP COMBOS", comboLabel),
+                ScreenStub.panel("KINGS CROWNED", String.valueOf(totalKings)),
+                ScreenStub.panel("DURATION", duration)
         );
         stats.setAlignment(Pos.CENTER);
 
-        Button again = new Button("PLAY AGAIN");
+        Button again = new Button("PLAY AGAIN (SWAP SIDES)");
         again.getStyleClass().add("primary-cta");
         again.setOnAction(e -> {
             if (controller != null) {
-                controller.restart();
+                controller.playAgainSwapSides();
             }
             if (onNavigate != null) {
                 onNavigate.accept("game-board");
             }
         });
-        Button analysis = new Button("VIEW ANALYSIS");
+        Button analysis = new Button("ANALYZE MATCH");
         analysis.getStyleClass().add("action-button");
         analysis.setOnAction(e -> {
             if (onNavigate != null) {
                 onNavigate.accept("match-analysis");
+            }
+        });
+        Button newGame = new Button("NEW GAME");
+        newGame.getStyleClass().add("action-button");
+        newGame.setOnAction(e -> {
+            if (onNavigate != null) {
+                onNavigate.accept("new-game");
             }
         });
         Button home = new Button("HOME");
@@ -108,13 +132,13 @@ public final class MatchCompleteScreen {
                 onNavigate.accept("home");
             }
         });
-        HBox actions = new HBox(10, again, analysis, home);
+        HBox actions = new HBox(10, again, analysis, newGame, home);
         actions.setAlignment(Pos.CENTER);
 
-        Label note = ScreenStub.muted("Winner is decided by checkers rules. Match Score is arcade performance only.");
+        Label note = ScreenStub.muted("Winner is decided by checkers rules. Arcade score is a bonus metric only.");
         note.setAlignment(Pos.CENTER);
 
-        root = new VBox(16, identity, score, caption, stats, actions, note);
+        root = new VBox(16, identity, stats, arcade, actions, note);
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(36, 40, 36, 40));
         root.getStyleClass().addAll("screen-root", "match-complete-root");

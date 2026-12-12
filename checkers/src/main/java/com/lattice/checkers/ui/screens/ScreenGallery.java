@@ -42,13 +42,15 @@ public final class ScreenGallery {
         grid.getStyleClass().add("gallery-grid");
 
         List<TileSpec> tiles = List.of(
-                new TileSpec(HomeScreen.screenId(), "Home", "Play · How to Play · AI Lab", "Phase 1"),
-                new TileSpec(NewGameScreen.screenId(), "New Game", "Human/Computer · AI profiles", "Phases 5–7"),
-                new TileSpec(GameBoardScreen.screenId(), "Game Board", "Board · Focus · X-Ray · Dev", "Phases 5–6"),
-                new TileSpec(HowToPlayScreen.screenId(), "How to Play", "In-app checkers guide", "Help"),
-                new TileSpec(MatchCompleteScreen.screenId(), "Match Complete", "Result · basic stats", "Phases 6 / 10"),
-                new TileSpec(MatchAnalysisScreen.screenId(), "Match Analysis", "Replay timeline on the Crossing board", "Phases 9–10"),
-                new TileSpec(AiLabScreen.screenId(), "AI Lab", "Profile vs profile · telemetry", "Phase 12")
+                new TileSpec(HomeScreen.screenId(), "Home", "New Game · History · AI Lab · Settings", "Desktop"),
+                new TileSpec(NewGameScreen.screenId(), "New Game", "Mode · side · difficulty · hints", "Desktop"),
+                new TileSpec(GameBoardScreen.screenId(), "Game Board", "Crossing board · 1–32 tape", "Desktop"),
+                new TileSpec(HowToPlayScreen.screenId(), "How to Play", "American checkers guide", "Help"),
+                new TileSpec(MatchCompleteScreen.screenId(), "Match Complete", "Result · arcade bonus", "Desktop"),
+                new TileSpec(MatchAnalysisScreen.screenId(), "Match Analysis", "Replay · What If", "Desktop"),
+                new TileSpec(AiLabScreen.screenId(), "AI Lab", "Watch two computers", "Desktop"),
+                new TileSpec(MatchHistoryScreen.screenId(), "Match History", "Saved games & branches", "Desktop"),
+                new TileSpec(SettingsScreen.screenId(), "Settings", "Numbers, hints, contrast", "Desktop")
         );
 
         int index = 0;
@@ -119,6 +121,8 @@ public final class ScreenGallery {
                 () -> new MatchAnalysisScreen(finished, id -> { }, true).getRoot());
         GameController lab = new GameController();
         map.put(AiLabScreen.screenId(), () -> new AiLabScreen(lab, id -> { }, true).getRoot());
+        map.put(MatchHistoryScreen.screenId(), () -> new MatchHistoryScreen(live, id -> { }).getRoot());
+        map.put(SettingsScreen.screenId(), () -> new SettingsScreen(id -> { }).getRoot());
         return map;
     }
 
@@ -131,6 +135,8 @@ public final class ScreenGallery {
             case "match-complete" -> MatchCompleteScreen.displayName();
             case "match-analysis" -> MatchAnalysisScreen.displayName();
             case "ai-lab" -> AiLabScreen.displayName();
+            case "match-history" -> MatchHistoryScreen.displayName();
+            case "settings" -> SettingsScreen.displayName();
             case "gallery" -> "All Screens";
             default -> id;
         };

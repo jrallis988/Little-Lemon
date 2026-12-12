@@ -9,7 +9,10 @@ public enum GameStatus {
     DARK_WINS,
     LIGHT_WINS,
     RESIGNED_DARK,
-    RESIGNED_LIGHT;
+    RESIGNED_LIGHT,
+    DRAW_AGREED,
+    DRAW_REPETITION,
+    DRAW_FORTY_MOVE;
 
     public boolean isTerminal() {
         return this != NOT_STARTED && this != IN_PROGRESS;

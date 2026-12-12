@@ -713,3 +713,53 @@
     -fx-font-size: 13px;
     -fx-text-fill: #D5DBE6;
 }
+
+.square-number {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: rgba(242, 243, 245, 0.78);
+    -fx-padding: 3 0 0 5;
+}
+
+.move-tape {
+    -fx-min-width: 150px;
+}
+
+.move-tape-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.move-tape-line {
+    -fx-font-size: 13px;
+    -fx-font-family: "JetBrains Mono", "Menlo", monospace;
+    -fx-text-fill: #E8D48A;
+}
+
+.settings-check {
+    -fx-font-size: 14px;
+    -fx-text-fill: #F2F3F5;
+}
+
+.settings-root,
+.history-root {
+    -fx-background-color: #101218;
+}
+
+.history-root .scroll-pane,
+.history-root .scroll-pane .viewport,
+.history-root .scroll-pane .corner,
+.move-tape-scroll,
+.move-tape-scroll .viewport {
+    -fx-background-color: #151920;
+    -fx-background: #151920;
+}
+
+.arcade-score-badge {
+    -fx-background-color: rgba(232, 212, 138, 0.08);
+    -fx-border-color: #E8D48A;
+    -fx-border-width: 1;
+    -fx-padding: 10 22 12 22;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}

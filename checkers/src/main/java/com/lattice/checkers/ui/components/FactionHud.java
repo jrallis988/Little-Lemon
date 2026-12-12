@@ -50,7 +50,7 @@ public final class FactionHud extends VBox {
 
         scoreLabel = new Label("0");
         scoreLabel.getStyleClass().add("hud-score");
-        Label scoreCaption = new Label("MATCH SCORE");
+        Label scoreCaption = new Label("ARCADE SCORE");
         scoreCaption.getStyleClass().add("hud-caption");
         VBox scoreBlock = new VBox(0, scoreLabel, scoreCaption);
         scoreBlock.setAlignment(Pos.CENTER_LEFT);
@@ -74,7 +74,7 @@ public final class FactionHud extends VBox {
         ColumnConstraints values = new ColumnConstraints();
         values.setMinWidth(28);
         stats.getColumnConstraints().addAll(labels, values);
-        addStat(stats, 0, "CAPTURES", capturesStat);
+        addStat(stats, 0, "REMAINING", capturesStat);
         addStat(stats, 1, "KINGS", kingsStat);
         addStat(stats, 2, "BEST COMBO", comboStat);
         addStat(stats, 3, "MOVES", movesStat);
@@ -88,8 +88,9 @@ public final class FactionHud extends VBox {
         ScoreState scores = controller.scoreState();
         Side side = faction.side();
         scoreLabel.setText(String.format("%,d", scores.score(side)));
-        capturesStat.setText(String.valueOf(scores.captures(side)));
-        kingsStat.setText(String.valueOf(scores.kingsCreated(side)));
+        capturesStat.setText(String.valueOf(controller.remaining(side)));
+        kingsStat.setText(String.valueOf(
+                controller.state().map(state -> state.board().kings(side)).orElse(0)));
         comboStat.setText(String.valueOf(scores.bestCombo(side)));
         movesStat.setText(String.valueOf(scores.moves(side)));
 

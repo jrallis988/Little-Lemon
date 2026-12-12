@@ -114,6 +114,18 @@ public final class RulesEngine {
         return next;
     }
 
+    public GameState draw(GameState state, GameStatus reason) {
+        Objects.requireNonNull(state);
+        Objects.requireNonNull(reason);
+        if (!reason.name().startsWith("DRAW")) {
+            throw new IllegalArgumentException("not a draw status: " + reason);
+        }
+        GameState next = state.copy();
+        next.setContinuationFrom(null);
+        next.setStatus(reason);
+        return next;
+    }
+
     public GameState resign(GameState state, Side resigning) {
         Objects.requireNonNull(state);
         Objects.requireNonNull(resigning);

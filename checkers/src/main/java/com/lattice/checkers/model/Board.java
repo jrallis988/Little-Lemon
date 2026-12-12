@@ -38,6 +38,35 @@ public final class Board {
         return get(position).isEmpty();
     }
 
+    public int kings(Side side) {
+        int count = 0;
+        for (int r = 0; r < Position.BOARD_SIZE; r++) {
+            for (int c = 0; c < Position.BOARD_SIZE; c++) {
+                Piece piece = squares[r][c];
+                if (piece != null && piece.side() == side && piece.isKing()) {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    public String fingerprint() {
+        StringBuilder sb = new StringBuilder(64);
+        for (int r = 0; r < Position.BOARD_SIZE; r++) {
+            for (int c = 0; c < Position.BOARD_SIZE; c++) {
+                Piece piece = squares[r][c];
+                if (piece == null) {
+                    sb.append('.');
+                    continue;
+                }
+                char ch = piece.side() == Side.DARK ? 'd' : 'l';
+                sb.append(piece.isKing() ? Character.toUpperCase(ch) : ch);
+            }
+        }
+        return sb.toString();
+    }
+
     public int count(Side side) {
         int count = 0;
         for (int r = 0; r < Position.BOARD_SIZE; r++) {

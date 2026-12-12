@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 class HowToPlayGuideTest {
 
     @Test
-    void coversTheSevenTeachingPagesInOrder() {
+    void coversTheTeachingPagesInOrder() {
         List<HowToPlaySection> sections = HowToPlayGuide.sections();
         assertEquals(List.of(
                 HowToPlayTopic.GOAL,
@@ -20,6 +20,7 @@ class HowToPlayGuideTest {
                 HowToPlayTopic.MULTI_JUMP,
                 HowToPlayTopic.KING,
                 HowToPlayTopic.WIN,
+                HowToPlayTopic.DRAW,
                 HowToPlayTopic.SCORE
         ), sections.stream().map(HowToPlaySection::topic).toList());
     }
@@ -33,7 +34,7 @@ class HowToPlayGuideTest {
         assertTrue(joined.contains("+111"));
         assertTrue(joined.contains("+222"));
         assertTrue(joined.contains("+333"));
-        assertTrue(joined.contains("c3 → e5"));
+        assertTrue(joined.contains("bonus metric") || joined.contains("arcade"));
         assertFalse(joined.contains("highest score wins"));
     }
 

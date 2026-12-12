@@ -38,7 +38,10 @@ public final class ScreenExport extends Application {
 
         for (Map.Entry<String, Supplier<Parent>> entry : screens.entrySet()) {
             Parent root = entry.getValue().get();
-            boolean large = "game-board".equals(entry.getKey()) || "how-to-play".equals(entry.getKey());
+            boolean large = "game-board".equals(entry.getKey())
+                    || "how-to-play".equals(entry.getKey())
+                    || "match-analysis".equals(entry.getKey())
+                    || "ai-lab".equals(entry.getKey());
             Scene scene = new Scene(root, large ? 1520 : 1100, large ? 980 : 720);
             LatticeTheme.apply(scene);
             stage.setScene(scene);

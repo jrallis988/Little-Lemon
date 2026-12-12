@@ -30,4 +30,29 @@ class PositionTest {
         assertEquals(Side.LIGHT, Side.DARK.opposite());
         assertEquals(Side.DARK, Side.LIGHT.opposite());
     }
+
+    @Test
+    void americanNumbersCoverPlayableSquaresOneToThirtyTwo() {
+        assertEquals(1, new Position(0, 1).americanNumber());
+        assertEquals(4, new Position(0, 7).americanNumber());
+        assertEquals(5, new Position(1, 0).americanNumber());
+        assertEquals(32, new Position(7, 6).americanNumber());
+        for (int n = 1; n <= 32; n++) {
+            Position p = Position.fromAmericanNumber(n);
+            assertTrue(p.isDarkSquare());
+            assertEquals(n, p.americanNumber());
+        }
+        assertThrows(IllegalArgumentException.class, () -> Position.fromAmericanNumber(0));
+        assertThrows(IllegalArgumentException.class, () -> Position.fromAmericanNumber(33));
+    }
+
+    @Test
+    void americanNotationRoundTripsOpeningSlide() {
+        Move move = Move.slide(Position.fromAmericanNumber(11), Position.fromAmericanNumber(15));
+        assertEquals("11-15", move.americanNotation());
+        assertEquals(move, Move.parseAmerican("11-15"));
+        Move jump = Move.jump(Position.fromAmericanNumber(22), Position.fromAmericanNumber(15));
+        assertEquals("22x15", jump.americanNotation());
+        assertEquals(jump, Move.parseAmerican("22x15K"));
+    }
 }

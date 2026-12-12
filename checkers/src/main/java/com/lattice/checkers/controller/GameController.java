@@ -9,6 +9,8 @@ import com.lattice.checkers.engine.EngineDiagnostics;
 import com.lattice.checkers.engine.RulesEngine;
 import com.lattice.checkers.history.BoardSnapshot;
 import com.lattice.checkers.history.GameHistory;
+import com.lattice.checkers.history.MatchArchive;
+import com.lattice.checkers.history.MatchSummary;
 import com.lattice.checkers.history.MoveRecord;
 import com.lattice.checkers.model.Faction;
 import com.lattice.checkers.model.GameState;
@@ -22,10 +24,14 @@ import com.lattice.checkers.model.Side;
 import com.lattice.checkers.score.ScoreEvent;
 import com.lattice.checkers.score.ScoreManager;
 import com.lattice.checkers.score.ScoreState;
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * Application façade between JavaFX and the domain.
@@ -47,6 +53,15 @@ public final class GameController {
     private final List<Move> moveLog = new ArrayList<>();
     private final ScoreManager scoreManager = new ScoreManager();
     private List<ScoreEvent> lastScoreEvents = List.of();
+    private int quietPlies;
+    private final List<String> positionKeys = new ArrayList<>();
+    private Side pendingDrawOffer;
+    private Instant matchStarted = Instant.now();
+    private String matchMode = "HUMAN_VS_HUMAN";
+    private boolean archived;
+    private boolean lastHumanIsDark = true;
+    private AIDifficulty lastDifficulty = AIDifficulty.MEDIUM;
+    private Instant matchEnded;
 
     public GameController() {
         this.rulesEngine = new RulesEngine();
@@ -109,6 +124,7 @@ public final class GameController {
         computerOpponent = null;
         darkComputer = null;
         lightComputer = null;
+        matchMode = "HUMAN_VS_HUMAN";
         beginNewGame();
     }
 
@@ -134,6 +150,9 @@ public final class GameController {
             darkComputer = computerOpponent;
             lightComputer = null;
         }
+        matchMode = "HUMAN_VS_COMPUTER";
+        lastHumanIsDark = humanIsDark;
+        lastDifficulty = difficulty;
         beginNewGame();
     }
 
@@ -170,6 +189,7 @@ public final class GameController {
         darkComputer = new CheckersAI(rulesEngine, frogStyle, difficulty.searchDepth());
         lightComputer = new CheckersAI(rulesEngine, trafficStyle, difficulty.searchDepth());
         computerOpponent = darkComputer;
+        matchMode = "AI_VS_AI";
         beginNewGame();
     }
 
@@ -186,6 +206,52 @@ public final class GameController {
         history.clear();
         history.setInitial(new BoardSnapshot(
                 state.board().copy(), state.sideToMove(), state.status(), 0));
+        quietPlies = 0;
+        positionKeys.clear();
+        positionKeys.add(positionKey(state));
+        pendingDrawOffer = null;
+        matchStarted = Instant.now();
+        matchEnded = null;
+        archived = false;
+    }
+
+    public void loadArchive(MatchSummary summary) {
+        Objects.requireNonNull(summary);
+        startHumanVsHuman(summary.darkName(), summary.lightName());
+        matchMode = summary.mode();
+        matchStarted = summary.startedAt();
+        archived = true;
+        for (String ply : summary.americanMoves()) {
+            applyMove(Move.parseAmerican(ply));
+        }
+        if (state != null && !state.status().isTerminal() && summary.result().isTerminal()) {
+            switch (summary.result()) {
+                case RESIGNED_DARK -> resign(Side.DARK);
+                case RESIGNED_LIGHT -> resign(Side.LIGHT);
+                case DRAW_AGREED, DRAW_REPETITION, DRAW_FORTY_MOVE ->
+                        state = rulesEngine.draw(state, summary.result());
+                default -> {
+                }
+            }
+        }
+        matchEnded = Instant.now();
+    }
+
+    public void restorePly(int ply) {
+        if (state == null || ply < 0 || ply > history.size()) {
+            return;
+        }
+        state = history.reconstruct(ply);
+        selected = state.continuationFrom().orElse(null);
+        while (moveLog.size() > ply) {
+            moveLog.remove(moveLog.size() - 1);
+        }
+        history.trimAfter(ply);
+        pendingDrawOffer = null;
+        if (!state.status().isTerminal()) {
+            matchEnded = null;
+            archived = false;
+        }
     }
 
     public void selectSquare(Position position) {
@@ -258,12 +324,28 @@ public final class GameController {
         ));
 
         recordScore(before, move, state);
+        pendingDrawOffer = null;
 
         if (state.continuationFrom().isPresent()) {
             selected = state.continuationFrom().get();
         } else {
             selected = null;
+            boolean capture = move.capturedSquares(before.board()).size() > 0;
+            boolean promoted = before.board().get(move.from()).map(p -> !p.isKing()).orElse(false)
+                    && state.board().get(move.to()).map(Piece::isKing).orElse(false);
+            if (capture || promoted) {
+                quietPlies = 0;
+            } else {
+                quietPlies++;
+            }
+            positionKeys.add(positionKey(state));
+            if (state.status() == GameStatus.IN_PROGRESS && quietPlies >= 80) {
+                state = rulesEngine.draw(state, GameStatus.DRAW_FORTY_MOVE);
+            } else if (state.status() == GameStatus.IN_PROGRESS && repetitionCount(positionKey(state)) >= 3) {
+                state = rulesEngine.draw(state, GameStatus.DRAW_REPETITION);
+            }
         }
+        maybeArchive();
     }
 
     private void recordScore(GameState before, Move move, GameState after) {
@@ -304,8 +386,28 @@ public final class GameController {
         }
         state = rulesEngine.resign(state, side);
         selected = null;
+        pendingDrawOffer = null;
         winningSide(state.status()).ifPresent(winner ->
                 lastScoreEvents = scoreManager.recordPly(winner, 0, 0, false, false, true));
+        maybeArchive();
+    }
+
+    public void offerDraw(Side side) {
+        if (state == null || state.status() != GameStatus.IN_PROGRESS || side == null) {
+            return;
+        }
+        if (pendingDrawOffer != null && pendingDrawOffer != side) {
+            state = rulesEngine.draw(state, GameStatus.DRAW_AGREED);
+            selected = null;
+            pendingDrawOffer = null;
+            maybeArchive();
+            return;
+        }
+        pendingDrawOffer = side;
+    }
+
+    public Optional<Side> pendingDrawOffer() {
+        return Optional.ofNullable(pendingDrawOffer);
     }
 
     public void resign(Player player) {
@@ -320,6 +422,14 @@ public final class GameController {
             return;
         }
         beginNewGame();
+    }
+
+    public void playAgainSwapSides() {
+        if ("HUMAN_VS_COMPUTER".equals(matchMode)) {
+            startHumanVsComputer("You", lastDifficulty, !lastHumanIsDark);
+            return;
+        }
+        restart();
     }
 
     public Optional<EngineDiagnostics> diagnostics() {
@@ -345,17 +455,24 @@ public final class GameController {
             case IN_PROGRESS -> {
                 String side = Faction.of(state.sideToMove()).displayName();
                 if (state.continuationFrom().isPresent()) {
-                    yield side + " must continue capture";
+                    yield "Multi-Jump in Progress — Continue Sequence";
                 }
                 if (rulesEngine.hasForcedCapture(state)) {
-                    yield side + " to move — capture required";
+                    yield "Mandatory Capture — Jump Required";
+                }
+                if (pendingDrawOffer != null) {
+                    yield Faction.of(pendingDrawOffer).displayName()
+                            + " offers a draw — " + side + " to reply";
                 }
                 yield side + " to move";
             }
-            case DARK_WINS -> "Frogger wins";
-            case LIGHT_WINS -> "Traffic wins";
-            case RESIGNED_DARK -> "Traffic wins (Frogger resigned)";
-            case RESIGNED_LIGHT -> "Frogger wins (Traffic resigned)";
+            case DARK_WINS -> "Frogger Wins — All Traffic Captured";
+            case LIGHT_WINS -> "Traffic Wins — No Legal Moves Remaining";
+            case RESIGNED_DARK -> "Traffic Wins — Frogger Resigned";
+            case RESIGNED_LIGHT -> "Frogger Wins — Traffic Resigned";
+            case DRAW_AGREED -> "Draw — Mutual Agreement";
+            case DRAW_REPETITION -> "Draw — Threefold Repetition";
+            case DRAW_FORTY_MOVE -> "Draw — 40 Moves Without Capture";
         };
     }
 
@@ -411,6 +528,72 @@ public final class GameController {
 
     public int capturedCount(Side attacker) {
         return 12 - remaining(attacker.opposite());
+    }
+
+    public List<String> americanTape() {
+        List<String> tape = new ArrayList<>();
+        int number = 1;
+        for (int i = 0; i < history.records().size(); i++) {
+            MoveRecord record = history.records().get(i);
+            String label = record.move().americanNotation();
+            if (record.promoted()) {
+                label += "K";
+            }
+            if (record.side() == Side.DARK) {
+                tape.add(number + ". " + label);
+            } else if (tape.isEmpty()) {
+                tape.add(number + ". … " + label);
+                number++;
+            } else {
+                tape.set(tape.size() - 1, tape.get(tape.size() - 1) + "  " + label);
+                number++;
+            }
+        }
+        return List.copyOf(tape);
+    }
+
+    public String matchMode() {
+        return matchMode;
+    }
+
+    public String matchClock() {
+        Instant end = matchEnded == null ? Instant.now() : matchEnded;
+        long seconds = Math.max(0, java.time.Duration.between(matchStarted, end).getSeconds());
+        return (seconds / 60) + ":" + String.format("%02d", seconds % 60);
+    }
+
+    private void maybeArchive() {
+        if (archived || state == null || !state.status().isTerminal()) {
+            return;
+        }
+        archived = true;
+        matchEnded = Instant.now();
+        List<String> moves = history.records().stream()
+                .map(record -> record.move().americanNotation() + (record.promoted() ? "K" : ""))
+                .toList();
+        MatchArchive.save(new MatchSummary(
+                UUID.randomUUID().toString(),
+                matchStarted,
+                matchMode,
+                darkPlayer == null ? Faction.FROG.displayName() : darkPlayer.displayName(),
+                lightPlayer == null ? Faction.TRAFFIC.displayName() : lightPlayer.displayName(),
+                state.status(),
+                history.size(),
+                moves
+        ));
+    }
+
+    private static String positionKey(GameState state) {
+        String continuation = state.continuationFrom().map(Position::americanNumber).map(String::valueOf).orElse("-");
+        return state.board().fingerprint() + "|" + state.sideToMove() + "|" + continuation;
+    }
+
+    private int repetitionCount(String key) {
+        Map<String, Integer> counts = new HashMap<>();
+        for (String seen : positionKeys) {
+            counts.merge(seen, 1, Integer::sum);
+        }
+        return counts.getOrDefault(key, 0);
     }
 
     private Optional<Move> findMoveTo(Position from, Position clicked) {
