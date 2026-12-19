@@ -34,7 +34,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 1rem);
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
 }
 
 body {
@@ -280,6 +280,19 @@ input:focus-visible,
   outline-color: var(--forest);
 }
 
+.signup-success:focus,
+.signup-success:focus-visible,
+.form-status:focus,
+.form-status:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 4px;
+}
+
+.footer-signup .form-status:focus,
+.footer-signup .form-status:focus-visible {
+  outline-color: var(--mustard);
+}
+
 .btn-coral {
   background: var(--coral-deep);
   color: #fff;
@@ -437,10 +450,7 @@ input:focus-visible,
 }
 
 .badge-tagline {
-  font-family: var(--sans);
-  font-size: 15px;
-  letter-spacing: 0.12em;
-  fill: #2f4f3e;
+  display: none;
 }
 
 .freebie-brand {
@@ -458,10 +468,6 @@ input:focus-visible,
   width: 2.7rem;
   height: 2.7rem;
   flex: 0 0 auto;
-}
-
-.sticker-short {
-  display: none;
 }
 
 .freebie {
@@ -915,10 +921,6 @@ input:focus-visible,
     margin: 0.35rem 0;
   }
 
-  .brand-badge .badge-tagline {
-    display: none;
-  }
-
   .site-header .brand-wordmark {
     display: inline;
     font-size: 1.2rem;
@@ -1070,11 +1072,6 @@ input:focus-visible,
     padding: 0.38rem 0.55rem;
   }
 
-  .sticker-real,
-  .sticker-messy {
-    grid-column: 1 / -1;
-  }
-
   .series-card {
     flex-basis: min(86vw, 22rem);
   }
@@ -1087,6 +1084,11 @@ input:focus-visible,
 @media (max-width: 360px) {
   .polaroid img {
     height: 6.6rem;
+  }
+
+  .sticker-real,
+  .sticker-messy {
+    grid-column: 1 / -1;
   }
 }
 
