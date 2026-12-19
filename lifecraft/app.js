@@ -82,6 +82,7 @@
       if (success) {
         form.hidden = true;
         success.hidden = false;
+        success.focus();
         return;
       }
 
@@ -89,6 +90,8 @@
       if (status) {
         status.classList.remove("is-error");
         status.textContent = "You're on the list. The Tidy in Ten Checklist is on its way.";
+        status.setAttribute("tabindex", "-1");
+        status.focus();
       }
     });
   }
