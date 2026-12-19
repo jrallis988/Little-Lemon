@@ -34,7 +34,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  scroll-padding-top: calc(var(--header-h) + 2.2rem);
 }
 
 body {
@@ -285,7 +285,9 @@ input:focus-visible,
 .form-status:focus,
 .form-status:focus-visible {
   outline: 2px solid var(--forest);
-  outline-offset: 4px;
+  outline-offset: 6px;
+  padding: 0.35rem 0.45rem;
+  margin: -0.35rem -0.45rem;
 }
 
 .footer-signup .form-status:focus,
@@ -1068,8 +1070,8 @@ input:focus-visible,
   }
 
   .sticker {
-    font-size: 0.62rem;
-    padding: 0.38rem 0.55rem;
+    font-size: 0.74rem;
+    padding: 0.42rem 0.62rem;
   }
 
   .series-card {
