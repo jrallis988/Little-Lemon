@@ -34,7 +34,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 2.2rem);
+  scroll-padding-top: 7.6rem;
 }
 
 body {
@@ -285,9 +285,7 @@ input:focus-visible,
 .form-status:focus,
 .form-status:focus-visible {
   outline: 2px solid var(--forest);
-  outline-offset: 6px;
-  padding: 0.35rem 0.45rem;
-  margin: -0.35rem -0.45rem;
+  outline-offset: 4px;
 }
 
 .footer-signup .form-status:focus,
@@ -548,6 +546,10 @@ input:focus-visible,
 .form-status {
   margin: 0.75rem 0 0;
   font-size: 0.92rem;
+}
+
+.form-status:not(:empty) {
+  margin-top: 1rem;
 }
 
 .form-note {
