@@ -77,4 +77,30 @@
 
   bindSignup("hero-signup", "hero-status", "hero-success");
   bindSignup("footer-signup", "footer-status");
+
+  const track = document.getElementById("series-track");
+  const prev = document.getElementById("series-prev");
+  const next = document.getElementById("series-next");
+
+  function scrollSeries(direction) {
+    if (!track) return;
+    const card = track.querySelector(".series-card");
+    const amount = card ? card.getBoundingClientRect().width + 16 : 320;
+    track.scrollBy({ left: direction * amount, behavior: "smooth" });
+  }
+
+  function updateSeriesButtons() {
+    if (!track || !prev || !next) return;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    prev.disabled = track.scrollLeft <= 24;
+    next.disabled = track.scrollLeft >= maxScroll - 8;
+  }
+
+  if (prev) prev.addEventListener("click", function () { scrollSeries(-1); });
+  if (next) next.addEventListener("click", function () { scrollSeries(1); });
+  if (track) {
+    track.addEventListener("scroll", updateSeriesButtons, { passive: true });
+    window.addEventListener("resize", updateSeriesButtons);
+    updateSeriesButtons();
+  }
 })();
