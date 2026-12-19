@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LifeCraft — The Blueprint for Modern Living. A practical, grounded guide to home, food, routines, life admin, and everyday skills.">
+  <meta name="theme-color" content="#F6F1E7">
+  <title>LifeCraft — The Blueprint for Modern Living</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Great+Vibes&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="LifeCraft home">
+        <svg class="brand-badge" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#F6F1E7" stroke="#1E3344" stroke-width="1.6"/>
+          <circle cx="32" cy="32" r="25.8" fill="none" stroke="#B08D57" stroke-width="1"/>
+          <circle cx="32" cy="32" r="22" fill="none" stroke="#1E3344" stroke-width="1"/>
+          <polygon points="32,16.5 34.6,29.4 47.5,32 34.6,34.6 32,47.5 29.4,34.6 16.5,32 29.4,29.4" fill="#1E3344"/>
+          <circle cx="32" cy="32" r="2.1" fill="#F6F1E7"/>
+        </svg>
+        <span class="brand-wordmark">LifeCraft</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#pillars">Pillars</a></li>
+          <li><a href="#series">Series</a></li>
+          <li><a href="#freebie">Freebie</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+        <a class="btn btn-ghost" href="#freebie">Join the List</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">A practical lifestyle guide</p>
+          <h1 id="hero-heading">The Blueprint for Modern Living</h1>
+          <p class="hero-lead">LifeCraft is a grounded guide to home, food, routines, life admin, and the everyday skills that keep real life running.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#freebie">Get the Free Starter Guide</a>
+            <a class="text-link" href="#pillars">Explore the Pillars</a>
+          </div>
+        </div>
+
+        <figure class="hero-badge-wrap">
+          <svg class="lifecraft-badge" viewBox="0 0 400 400" role="img" aria-labelledby="badge-title badge-desc">
+            <title id="badge-title">LifeCraft badge</title>
+            <desc id="badge-desc">A three-ring circular badge with a compass star, the script word LifeCraft, and the tagline The Blueprint for Modern Living.</desc>
+            <defs>
+              <path id="tagline-arc" d="M 58 236 A 148 148 0 0 0 342 236"/>
+            </defs>
+            <circle cx="200" cy="200" r="188" fill="#FBF8F2" stroke="#1E3344" stroke-width="3.2"/>
+            <circle cx="200" cy="200" r="174" fill="none" stroke="#B08D57" stroke-width="1.6"/>
+            <circle cx="200" cy="200" r="162" fill="none" stroke="#1E3344" stroke-width="1.8"/>
+            <g class="badge-star" transform="translate(200 108)">
+              <polygon points="0,-30 6.6,-6.6 30,0 6.6,6.6 0,30 -6.6,6.6 -30,0 -6.6,-6.6" fill="#1E3344"/>
+              <polygon points="0,-16 3.8,-3.8 16,0 3.8,3.8 0,16 -3.8,3.8 -16,0 -3.8,-3.8" fill="#B08D57"/>
+              <circle cx="0" cy="0" r="3.2" fill="#FBF8F2"/>
+            </g>
+            <text class="badge-script" x="200" y="208" text-anchor="middle">LifeCraft</text>
+            <text class="badge-tagline">
+              <textPath href="#tagline-arc" startOffset="50%" text-anchor="middle">THE BLUEPRINT FOR MODERN LIVING</textPath>
+            </text>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <section class="freebie" id="freebie" aria-labelledby="freebie-heading">
+      <div class="freebie-inner">
+        <div class="freebie-copy">
+          <p class="eyebrow">Free starter guide</p>
+          <h2 id="freebie-heading">The Tidy in Ten Checklist</h2>
+          <p>A practical one-page reset for the rooms and routines that pile up first. Ten focused minutes, a short list, and a home that feels handled again.</p>
+          <ul class="freebie-points">
+            <li>A 10-minute sequence you can start tonight</li>
+            <li>Room-by-room prompts that skip the perfection trap</li>
+            <li>A simple weekly rhythm to keep the reset going</li>
+          </ul>
+        </div>
+
+        <div class="signup-card">
+          <form class="signup-form" id="hero-signup" novalidate>
+            <label for="hero-email">Email address</label>
+            <div class="signup-row">
+              <input id="hero-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required>
+              <button class="btn btn-primary" type="submit">Send It to Me</button>
+            </div>
+            <p class="form-note">No fluff, no spam — just practical tools you'll actually use.</p>
+            <p class="form-status" id="hero-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="signup-success" id="hero-success" hidden>
+            <p class="success-kicker">You're on the list</p>
+            <p class="success-title">The Tidy in Ten Checklist is on its way.</p>
+            <p>Check your inbox for the starter guide. If it isn't there in a few minutes, peek in promotions or spam.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pillars" id="pillars" aria-labelledby="pillars-heading">
+      <div class="section-intro">
+        <p class="eyebrow">What we cover</p>
+        <h2 id="pillars-heading">Eight pillars for a life that actually works</h2>
+        <p>LifeCraft is organized around the real categories people manage every week — home, food, time, care, making, paperwork, learning, and work.</p>
+      </div>
+
+      <div class="pillar-grid">
+        <article class="pillar-card">
+          <p class="pillar-index">01</p>
+          <h3>Unfiltered Order</h3>
+          <p>Home organization, planning, cleaning, and realistic maintenance.</p>
+        </article>
+        <article class="pillar-card">
+          <p class="pillar-index">02</p>
+          <h3>Feed Real Life</h3>
+          <p>Everyday cooking, meal prep, pantry staples, and low-stress food systems.</p>
+        </article>
+        <article class="pillar-card">
+          <p class="pillar-index">03</p>
+          <h3>The Realistic Reset</h3>
+          <p>Daily routines, time management, and practical schedules.</p>
+        </article>
+        <article class="pillar-card">
+          <p class="pillar-index">04</p>
+          <h3>Feel Good, No Fluff</h3>
+          <p>Grounded wellness, self-care, and modern mental resets.</p>
+        </article>
+        <article class="pillar-card">
+          <p class="pillar-index">05</p>
+          <h3>Crafting for the Chaos</h3>
+          <p>Approachable DIY, creative projects, and making without needing perfection.</p>
+        </article>
+        <article class="pillar-card">
+          <p class="pillar-index">06</p>
+          <h3>Modern Survival Skills</h3>
+          <p>Life admin, budgeting, paperwork, and everyday adulting.</p>
+        </article>
+        <article class="pillar-card">
+          <p class="pillar-index">07</p>
+          <h3>Education &amp; Learning</h3>
+          <p>College paths, choosing a major, and practical personal learning.</p>
+        </article>
+        <article class="pillar-card">
+          <p class="pillar-index">08</p>
+          <h3>Careers &amp; Adulting</h3>
+          <p>Job searching, resumes, career clarity, and workplace planning.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="series" id="series" aria-labelledby="series-heading">
+      <div class="section-intro">
+        <p class="eyebrow">Signature series</p>
+        <h2 id="series-heading">Recurring formats, ready for the feed</h2>
+        <p>These series will land as short guides, checklists, and Instagram carousels. Each one is built to be useful on a busy weekday.</p>
+      </div>
+
+      <div class="series-grid">
+        <article class="series-card">
+          <p class="series-format">Home reset</p>
+          <h3><em>Tidy in Ten</em></h3>
+          <p>Quick, high-impact 10-minute home resets.</p>
+          <span class="series-soon">Coming soon</span>
+        </article>
+        <article class="series-card">
+          <p class="series-format">Kitchen</p>
+          <h3><em>1 Ingredient, 3 Real-Life Dinners</em></h3>
+          <p>Flexible cooking from what you already have.</p>
+          <span class="series-soon">Coming soon</span>
+        </article>
+        <article class="series-card">
+          <p class="series-format">Food systems</p>
+          <h3><em>Fridge Check Fridays</em></h3>
+          <p>Practical food-saving routines before the weekend.</p>
+          <span class="series-soon">Coming soon</span>
+        </article>
+        <article class="series-card">
+          <p class="series-format">Planning</p>
+          <h3><em>Today's Good Enough Plan</em></h3>
+          <p>Realistic prioritization for busy days.</p>
+          <span class="series-soon">Coming soon</span>
+        </article>
+        <article class="series-card">
+          <p class="series-format">Life admin</p>
+          <h3><em>Life Admin Sundays</em></h3>
+          <p>Pay it, file it, forget it.</p>
+          <span class="series-soon">Coming soon</span>
+        </article>
+        <article class="series-card">
+          <p class="series-format">Field notes</p>
+          <h3><em>Life Hack or Lie?</em></h3>
+          <p>Testing popular internet advice in real life.</p>
+          <span class="series-soon">Coming soon</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <div class="about-inner">
+        <div class="about-copy">
+          <p class="eyebrow">About LifeCraft</p>
+          <h2 id="about-heading">Systems that serve real life</h2>
+          <p>LifeCraft started from a simple frustration: most lifestyle advice looks beautiful and falls apart by Wednesday. The kitchens are styled, the calendars are color-coded, and the advice assumes unlimited time, money, and patience.</p>
+          <p>This brand is the other version. Practical, grounded, and warm — closer to a trusted kitchen table conversation than a lecture. We help people build systems for home, food, routines, and adulting that hold up on ordinary days.</p>
+          <p>The goal is a life that works, with room to be human. Clean enough. Fed enough. Planned enough. Then back to the rest of living.</p>
+        </div>
+        <blockquote class="about-quote">
+          <p>Build the habits that carry a Tuesday, and the rest of the week gets lighter.</p>
+          <footer>LifeCraft · The Blueprint for Modern Living</footer>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="#top" aria-label="LifeCraft home">
+          <svg class="brand-badge" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#1E3344" stroke="#E8D7B0" stroke-width="1.6"/>
+            <circle cx="32" cy="32" r="25.8" fill="none" stroke="#B08D57" stroke-width="1"/>
+            <circle cx="32" cy="32" r="22" fill="none" stroke="#E8D7B0" stroke-width="1"/>
+            <polygon points="32,16.5 34.6,29.4 47.5,32 34.6,34.6 32,47.5 29.4,34.6 16.5,32 29.4,29.4" fill="#E8D7B0"/>
+            <circle cx="32" cy="32" r="2.1" fill="#1E3344"/>
+          </svg>
+          <span class="brand-wordmark">LifeCraft</span>
+        </a>
+        <p class="footer-tagline">The Blueprint for Modern Living</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#pillars">Pillars</a>
+        <a href="#series">Series</a>
+        <a href="#freebie">Freebie</a>
+        <a href="#about">About</a>
+        <a href="https://instagram.com/lifecraft" rel="noopener noreferrer">Instagram @lifecraft</a>
+        <a href="mailto:hello@lifecraft.example">Contact</a>
+      </nav>
+
+      <form class="footer-signup signup-form" id="footer-signup" novalidate>
+        <label for="footer-email">Join the list</label>
+        <div class="signup-row">
+          <input id="footer-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required>
+          <button class="btn btn-gold" type="submit">Send It to Me</button>
+        </div>
+        <p class="form-note">No fluff, no spam — just practical tools you'll actually use.</p>
+        <p class="form-status" id="footer-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <p class="copyright">© 2026 LifeCraft. All rights reserved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
