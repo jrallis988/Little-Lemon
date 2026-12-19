@@ -28,13 +28,13 @@
           <defs>
             <path id="tagline-arc" d="M 58 236 A 148 148 0 0 0 342 236"/>
           </defs>
-          <circle cx="200" cy="200" r="188" fill="#FBF8F2" stroke="#1E3344" stroke-width="3.2"/>
-          <circle cx="200" cy="200" r="174" fill="none" stroke="#B08D57" stroke-width="1.6"/>
-          <circle cx="200" cy="200" r="162" fill="none" stroke="#1E3344" stroke-width="1.8"/>
+          <circle cx="200" cy="200" r="188" fill="#FBF6EE" stroke="#2F4F3E" stroke-width="3.2"/>
+          <circle cx="200" cy="200" r="174" fill="none" stroke="#E2B13C" stroke-width="1.6"/>
+          <circle cx="200" cy="200" r="162" fill="none" stroke="#2F4F3E" stroke-width="1.8"/>
           <g class="badge-star" transform="translate(200 108)">
-            <polygon points="0,-30 6.6,-6.6 30,0 6.6,6.6 0,30 -6.6,6.6 -30,0 -6.6,-6.6" fill="#1E3344"/>
-            <polygon points="0,-16 3.8,-3.8 16,0 3.8,3.8 0,16 -3.8,3.8 -16,0 -3.8,-3.8" fill="#B08D57"/>
-            <circle cx="0" cy="0" r="3.2" fill="#FBF8F2"/>
+            <polygon points="0,-30 6.6,-6.6 30,0 6.6,6.6 0,30 -6.6,6.6 -30,0 -6.6,-6.6" fill="#2F4F3E"/>
+            <polygon points="0,-16 3.8,-3.8 16,0 3.8,3.8 0,16 -3.8,3.8 -16,0 -3.8,-3.8" fill="#E2B13C"/>
+            <circle cx="0" cy="0" r="3.2" fill="#FBF6EE"/>
           </g>
           <text class="badge-script" x="200" y="208" text-anchor="middle">LifeCraft</text>
           <text class="badge-tagline">
@@ -105,7 +105,7 @@
             <img src="images/hero-craft.jpg" alt="">
             <figcaption>Make something</figcaption>
           </figure>
-          <span class="sticker sticker-real">REAL LIFE • NOT PERFECTION</span>
+          <span class="sticker sticker-real"><span class="sticker-full">REAL LIFE • NOT PERFECTION</span><span class="sticker-short">REAL LIFE</span></span>
           <span class="sticker sticker-messy">MESSY BUT GOOD</span>
         </div>
       </div>
@@ -114,7 +114,17 @@
     <section class="freebie" id="freebie" aria-labelledby="freebie-heading">
       <div class="freebie-inner">
         <div class="freebie-copy">
-          <p class="eyebrow">Free starter guide</p>
+          <div class="freebie-brand">
+            <svg class="brand-badge-small brand-mark-reversed" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="30" fill="#2F4F3E" stroke="#F6EBDC" stroke-width="1.6"/>
+              <circle cx="32" cy="32" r="25.8" fill="none" stroke="#E2B13C" stroke-width="1"/>
+              <circle cx="32" cy="32" r="22" fill="none" stroke="#F6EBDC" stroke-width="1"/>
+              <polygon points="32,16.5 34.6,29.4 47.5,32 34.6,34.6 32,47.5 29.4,34.6 16.5,32 29.4,29.4" fill="#F6EBDC"/>
+              <polygon points="32,21.2 33.4,30.6 42.8,32 33.4,33.4 32,42.8 30.6,33.4 21.2,32 30.6,30.6" fill="#E2B13C"/>
+              <circle cx="32" cy="32" r="2.1" fill="#2F4F3E"/>
+            </svg>
+            <p class="eyebrow">Free starter guide</p>
+          </div>
           <h2 id="freebie-heading">The Tidy in Ten Checklist</h2>
           <p>A practical one-page reset for the rooms and routines that pile up first. Ten focused minutes, a short list, and a home that feels handled again.</p>
           <ul class="freebie-points">
@@ -128,7 +138,7 @@
           <form class="signup-form" id="hero-signup" novalidate>
             <label for="hero-email">Email address</label>
             <div class="signup-row">
-              <input id="hero-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required>
+              <input id="hero-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required aria-describedby="hero-status">
               <button class="btn btn-mustard" type="submit">Send It to Me</button>
             </div>
             <p class="form-note">No fluff, no spam — just practical tools you'll actually use.</p>
@@ -332,12 +342,13 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="brand brand-footer" href="#top" aria-label="LifeCraft home">
-          <svg class="brand-badge-small" viewBox="0 0 64 64" aria-hidden="true">
-            <circle cx="32" cy="32" r="30" fill="#1E3344" stroke="#E8D7B0" stroke-width="1.6"/>
-            <circle cx="32" cy="32" r="25.8" fill="none" stroke="#B08D57" stroke-width="1"/>
-            <circle cx="32" cy="32" r="22" fill="none" stroke="#E8D7B0" stroke-width="1"/>
-            <polygon points="32,16.5 34.6,29.4 47.5,32 34.6,34.6 32,47.5 29.4,34.6 16.5,32 29.4,29.4" fill="#E8D7B0"/>
-            <circle cx="32" cy="32" r="2.1" fill="#1E3344"/>
+          <svg class="brand-badge-small brand-mark-reversed" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#24382D" stroke="#F6EBDC" stroke-width="1.6"/>
+            <circle cx="32" cy="32" r="25.8" fill="none" stroke="#E2B13C" stroke-width="1"/>
+            <circle cx="32" cy="32" r="22" fill="none" stroke="#F6EBDC" stroke-width="1"/>
+            <polygon points="32,16.5 34.6,29.4 47.5,32 34.6,34.6 32,47.5 29.4,34.6 16.5,32 29.4,29.4" fill="#F6EBDC"/>
+            <polygon points="32,21.2 33.4,30.6 42.8,32 33.4,33.4 32,42.8 30.6,33.4 21.2,32 30.6,30.6" fill="#E2B13C"/>
+            <circle cx="32" cy="32" r="2.1" fill="#24382D"/>
           </svg>
           <span class="brand-wordmark">LifeCraft</span>
         </a>
@@ -356,7 +367,7 @@
       <form class="footer-signup signup-form" id="footer-signup" novalidate>
         <label for="footer-email">Join the club</label>
         <div class="signup-row">
-          <input id="footer-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required>
+          <input id="footer-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required aria-describedby="footer-status">
           <button class="btn btn-mustard" type="submit">Send It to Me</button>
         </div>
         <p class="form-note">No fluff, no spam — just practical tools you'll actually use.</p>

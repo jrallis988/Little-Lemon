@@ -8,6 +8,7 @@
     nav.classList.remove("is-open");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open menu");
+    document.body.classList.remove("nav-open");
   }
 
   if (toggle && nav) {
@@ -15,10 +16,15 @@
       const open = nav.classList.toggle("is-open");
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.classList.toggle("nav-open", open);
     });
 
     nav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", closeNav);
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1100) closeNav();
     });
   }
 
@@ -43,11 +49,22 @@
     const success = successId ? document.getElementById(successId) : null;
     const input = form.querySelector('input[type="email"]');
 
+    input.addEventListener("input", function () {
+      if (input.getAttribute("aria-invalid") === "true" && isValidEmail((input.value || "").trim())) {
+        input.removeAttribute("aria-invalid");
+        if (status) {
+          status.textContent = "";
+          status.classList.remove("is-error");
+        }
+      }
+    });
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       const email = (input.value || "").trim();
 
       if (!isValidEmail(email)) {
+        input.setAttribute("aria-invalid", "true");
         if (status) {
           status.textContent = "Please enter a valid email address.";
           status.classList.add("is-error");
@@ -56,6 +73,7 @@
         return;
       }
 
+      input.removeAttribute("aria-invalid");
       if (status) {
         status.textContent = "";
         status.classList.remove("is-error");
@@ -93,13 +111,22 @@
     if (!track || !prev || !next) return;
     const maxScroll = track.scrollWidth - track.clientWidth;
     prev.disabled = track.scrollLeft <= 24;
-    next.disabled = track.scrollLeft >= maxScroll - 8;
+    next.disabled = maxScroll <= 8 || track.scrollLeft >= maxScroll - 8;
   }
 
   if (prev) prev.addEventListener("click", function () { scrollSeries(-1); });
   if (next) next.addEventListener("click", function () { scrollSeries(1); });
   if (track) {
     track.addEventListener("scroll", updateSeriesButtons, { passive: true });
+    track.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        scrollSeries(1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        scrollSeries(-1);
+      }
+    });
     window.addEventListener("resize", updateSeriesButtons);
     updateSeriesButtons();
   }
