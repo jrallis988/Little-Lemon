@@ -18,7 +18,7 @@
   --line: #eadcc8;
   --shadow: 0 16px 34px rgba(47, 79, 62, 0.14);
   --announce-h: 2.4rem;
-  --header-h: 5.4rem;
+  --header-h: 6.6rem;
   --serif: "Playfair Display", "Palatino Linotype", Palatino, serif;
   --sans: "Plus Jakarta Sans", "Segoe UI", sans-serif;
   --script: "Caveat", "Segoe Script", cursive;
@@ -34,7 +34,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--announce-h) + var(--header-h) + 1.4rem);
+  scroll-padding-top: 7.3rem;
 }
 
 body {
@@ -89,8 +89,11 @@ p {
   z-index: 120;
 }
 
-.skip-link:focus {
+.skip-link:focus,
+.skip-link:focus-visible {
   top: 0.75rem;
+  outline: 2px solid var(--mustard);
+  outline-offset: 3px;
 }
 
 .announce {
@@ -152,9 +155,9 @@ p {
 }
 
 .brand-badge {
-  width: 5.6rem;
-  height: 5.6rem;
-  margin-bottom: -2.1rem;
+  width: 5.8rem;
+  height: 5.8rem;
+  margin: 0.35rem 0;
   filter: drop-shadow(0 10px 16px rgba(47, 79, 62, 0.16));
 }
 
@@ -256,12 +259,38 @@ p {
 .site-nav a:focus-visible,
 .footer-nav a:focus-visible,
 .announce a:focus-visible,
+.brand:focus-visible,
 input:focus-visible,
 .nav-toggle:focus-visible,
 .carousel-btn:focus-visible,
 .series-track:focus-visible {
   outline: 2px solid var(--forest);
   outline-offset: 3px;
+}
+
+.announce a:focus-visible,
+.site-footer a:focus-visible,
+.site-footer input:focus-visible {
+  outline-color: var(--mustard);
+}
+
+.btn-mustard:focus-visible,
+.freebie .btn-mustard:focus-visible,
+.site-footer .btn-mustard:focus-visible {
+  outline-color: var(--forest);
+}
+
+.signup-success:focus,
+.signup-success:focus-visible,
+.form-status:focus,
+.form-status:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 4px;
+}
+
+.footer-signup .form-status:focus,
+.footer-signup .form-status:focus-visible {
+  outline-color: var(--mustard);
 }
 
 .btn-coral {
@@ -417,14 +446,28 @@ input:focus-visible,
 .badge-script {
   font-family: var(--badge-script);
   font-size: 56px;
-  fill: #1e3344;
+  fill: #2f4f3e;
 }
 
 .badge-tagline {
-  font-family: var(--sans);
-  font-size: 14.5px;
-  letter-spacing: 0.12em;
-  fill: #2f5d62;
+  display: none;
+}
+
+.freebie-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.7rem;
+}
+
+.freebie-brand .eyebrow {
+  margin: 0;
+}
+
+.freebie-brand .brand-badge-small {
+  width: 2.7rem;
+  height: 2.7rem;
+  flex: 0 0 auto;
 }
 
 .freebie {
@@ -503,6 +546,10 @@ input:focus-visible,
 .form-status {
   margin: 0.75rem 0 0;
   font-size: 0.92rem;
+}
+
+.form-status:not(:empty) {
+  margin-top: 1rem;
 }
 
 .form-note {
@@ -873,13 +920,34 @@ input:focus-visible,
   }
 
   .brand-badge {
-    width: 4.4rem;
-    height: 4.4rem;
-    margin-bottom: -1.4rem;
+    width: 3.7rem;
+    height: 3.7rem;
+    margin: 0.35rem 0;
   }
 
   .site-header .brand-wordmark {
-    display: none;
+    display: inline;
+    font-size: 1.2rem;
+  }
+
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav-toggle span {
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+
+  body.nav-open {
+    overflow: hidden;
   }
 }
 
@@ -904,7 +972,55 @@ input:focus-visible,
   }
 
   .hero-collage {
-    min-height: 28rem;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 0.9rem;
+    padding: 0.4rem 0.35rem 0.6rem;
+  }
+
+  .polaroid,
+  .polaroid-a,
+  .polaroid-b,
+  .polaroid-c,
+  .polaroid-d {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+  }
+
+  .polaroid-a { transform: rotate(-3deg); }
+  .polaroid-b { transform: rotate(3deg); }
+  .polaroid-c { transform: rotate(2deg); }
+  .polaroid-d { transform: rotate(-2deg); }
+
+  .polaroid img {
+    height: 8.6rem;
+  }
+
+  .polaroid figcaption {
+    min-height: 2.5em;
+    display: grid;
+    place-items: center;
+  }
+
+  .sticker-real,
+  .sticker-messy {
+    position: static;
+    transform: none;
+    justify-self: center;
+    white-space: nowrap;
+  }
+
+  .sticker-real {
+    grid-column: 1;
+  }
+
+  .sticker-messy {
+    grid-column: 2;
   }
 
   .series-intro {
@@ -939,54 +1055,44 @@ input:focus-visible,
   }
 
   .hero-collage {
-    min-height: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.85rem 0.7rem;
-    padding: 0.3rem 0.15rem 1.4rem;
+    gap: 0.9rem 0.65rem;
+    padding: 0.35rem 0.2rem 0.5rem;
   }
 
-  .polaroid,
-  .polaroid-a,
-  .polaroid-b,
-  .polaroid-c,
-  .polaroid-d {
-    position: relative;
-    top: auto;
-    right: auto;
-    bottom: auto;
-    left: auto;
-    width: 100%;
+  .polaroid {
+    padding: 0.45rem 0.45rem 1.55rem;
   }
-
-  .polaroid-a { transform: rotate(-3deg); }
-  .polaroid-b { transform: rotate(3deg); }
-  .polaroid-c { transform: rotate(2deg); }
-  .polaroid-d { transform: rotate(-2deg); }
 
   .polaroid img {
-    height: 7.4rem;
+    height: 7.1rem;
+  }
+
+  .polaroid figcaption {
+    font-size: 1.05rem;
+  }
+
+  .sticker {
+    font-size: 0.74rem;
+    padding: 0.42rem 0.62rem;
+  }
+
+  .series-card {
+    flex-basis: min(86vw, 22rem);
+  }
+
+  .series-visual img {
+    min-height: 10.5rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .polaroid img {
+    height: 6.6rem;
   }
 
   .sticker-real,
   .sticker-messy {
-    position: static;
-    transform: none;
-    justify-self: center;
-  }
-
-  .sticker-real {
-    grid-column: 1;
-    margin-top: -0.4rem;
-  }
-
-  .sticker-messy {
-    grid-column: 2;
-    margin-top: -0.4rem;
-  }
-
-  .series-card {
-    flex-basis: 86vw;
+    grid-column: 1 / -1;
   }
 }
 
