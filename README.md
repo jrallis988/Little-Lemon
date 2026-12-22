@@ -27,6 +27,8 @@ Static site: HTML, CSS, and vanilla JS (built in Cursor). Custom typefaces (Arca
 
 ## Develop
 
+SurveillanceOS interactive prototype: see [`surveillance-os/`](surveillance-os/).
+
 ```bash
 npm start
 ```
