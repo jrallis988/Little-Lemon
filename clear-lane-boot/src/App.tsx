@@ -1,11 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
-  Check,
   ChevronLeft,
   ChevronRight,
   CloudOff,
   CreditCard,
-  HardDrive,
   Lock,
   Monitor,
   Printer,
@@ -15,6 +13,7 @@ import {
   Wallet,
 } from 'lucide-react'
 import { ApertureMark } from './components/ApertureMark'
+import { RegisterShift } from './components/RegisterShift'
 import type { CheckState, LedgerEvent, PeripheralId, StageId } from './types'
 
 const STAGES = [
@@ -80,7 +79,6 @@ function CheckRow({
 
 export default function App() {
   const [stage, setStage] = useState<StageId>(0)
-  const shiftPrompted = useRef(false)
   const [powered, setPowered] = useState(false)
   const [sealIndex, setSealIndex] = useState(-1)
   const [laneId, setLaneId] = useState('LANE-04')
@@ -94,8 +92,7 @@ export default function App() {
   const [settingsLocked, setSettingsLocked] = useState(false)
   const [wanOutage, setWanOutage] = useState(false)
   const [shiftLocked, setShiftLocked] = useState(false)
-  const [staffNote, setStaffNote] = useState('Lane quiet. Watching register zone.')
-  const [sqliteLive, setSqliteLive] = useState(true)
+  const [registerMounted, setRegisterMounted] = useState(false)
   const [events, setEvents] = useState<LedgerEvent[]>([
     { id: 1, time: nowStamp(), type: 'shift_open', action: 'ledger_ready' },
   ])
@@ -137,21 +134,9 @@ export default function App() {
     return () => window.clearTimeout(t)
   }, [stage, periIndex])
 
-  useEffect(() => {
-    if (stage !== 5 || shiftPrompted.current) return
-    const t = window.setTimeout(() => {
-      shiftPrompted.current = true
-      setStaffNote('Verify tag — declared price does not match observed item.')
-      setEvents((prev) => [
-        { id: prev.length + 1, time: nowStamp(), type: 'tag_switch', action: 'cashier_verify_queued' },
-        ...prev,
-      ])
-    }, 1800)
-    return () => window.clearTimeout(t)
-  }, [stage])
-
   function go(next: StageId) {
     if (next > maxStage) return
+    if (next === 5) setRegisterMounted(true)
     setStage(next)
   }
 
@@ -160,9 +145,7 @@ export default function App() {
     setSettingsLocked(true)
   }
 
-  function pushStaffAction(type: string, action: string, note: string) {
-    setStaffNote(note)
-    setSqliteLive(true)
+  function pushLedger(type: string, action: string) {
     setEvents((prev) => [{ id: prev.length + 1, time: nowStamp(), type, action }, ...prev])
   }
 
@@ -178,69 +161,12 @@ export default function App() {
     setUnlockError(true)
   }
 
-  if (shiftLocked) {
-    return (
-      <div className="min-h-screen bg-[#0E1116] text-[#E6EDF3]">
-        <ShiftPreview
-          laneId={laneId}
-          location={location}
-          staffNote={staffNote}
-          events={events}
-          sqliteLive={sqliteLive}
-          wanOutage={wanOutage}
-          locked
-          onVerify={() => pushStaffAction('cashier_verified', 'tag_verified', 'Tag verified. Lane clear.')}
-          onOverride={() =>
-            pushStaffAction('manager_override', 'override_recorded', 'Manager override recorded on local ledger.')
-          }
-          onUnlockRequest={() => setShowUnlock(true)}
-        />
-        {showUnlock && (
-          <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/50 p-4">
-            <div className="panel w-full max-w-sm p-5">
-              <p className="text-sm font-medium">Technician unlock</p>
-              <p className="mt-1 text-sm text-[#8B949E]">Enter the admin PIN to restore provisioning controls.</p>
-              <input
-                type="password"
-                value={unlockPin}
-                onChange={(e) => setUnlockPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                className="mono mt-4 w-full border border-[#262C36] bg-[#0E1116] px-3 py-2 text-sm outline-none focus:border-[#3B82A6]"
-                placeholder="Admin PIN"
-                inputMode="numeric"
-                autoComplete="current-password"
-              />
-              {unlockError && <p className="mt-2 text-xs text-[#C46B6B]">PIN did not match.</p>}
-              <div className="mt-4 flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowUnlock(false)
-                    setUnlockPin('')
-                    setUnlockError(false)
-                  }}
-                  className="flex-1 border border-[#262C36] px-3 py-2 text-sm"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={tryUnlock}
-                  className="flex-1 border border-[#3B82A6] bg-[#3B82A6]/15 px-3 py-2 text-sm"
-                >
-                  Unlock
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    )
-  }
-
   return (
     <div className="min-h-screen bg-[#0E1116] text-[#E6EDF3]">
+      {!shiftLocked && (
+      <>
       <header className="border-b border-[#262C36]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 lg:flex-row lg:items-center lg:justify-between lg:px-6">
+        <div className={`mx-auto flex flex-col gap-4 px-4 py-4 lg:flex-row lg:items-center lg:justify-between lg:px-6 ${stage === 5 ? 'max-w-[1600px]' : 'max-w-6xl'}`}>
           <div className="flex items-center gap-3">
             <ApertureMark />
             <div>
@@ -276,13 +202,17 @@ export default function App() {
 
       {wanOutage && (
         <div className="border-b border-[#C4A15A]/30 bg-[#C4A15A]/8 px-4 py-2.5 text-sm lg:px-6">
-          <div className="mx-auto max-w-6xl">
+          <div className={`mx-auto ${stage === 5 ? 'max-w-[1600px]' : 'max-w-6xl'}`}>
             WAN outage simulated. Local Ethernet, RTSP ingest, and cashier alerts continue on 192.168.50.0/24.
           </div>
         </div>
       )}
 
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:px-6">
+      <div
+        className={`mx-auto grid max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:px-6 ${
+          stage === 5 ? 'hidden' : ''
+        }`}
+      >
         <aside className="panel h-fit p-3">
           <p className="px-2 pb-2 text-[11px] uppercase tracking-[0.16em] text-[#8B949E]">First boot</p>
           <ol className="space-y-1">
@@ -317,7 +247,7 @@ export default function App() {
           </ol>
         </aside>
 
-        <main className="rise-in panel min-h-[560px] p-5 sm:p-7">
+        <main className={`rise-in ${stage === 5 ? '' : 'panel min-h-[560px] p-5 sm:p-7'}`}>
           {stage === 0 && (
             <section>
               <p className="text-[11px] uppercase tracking-[0.16em] text-[#8B949E]">Stage 01</p>
@@ -525,30 +455,6 @@ export default function App() {
             </section>
           )}
 
-          {stage === 5 && (
-            <section>
-              <p className="text-[11px] uppercase tracking-[0.16em] text-[#8B949E]">Stage 06</p>
-              <h1 className="mt-2 text-2xl font-medium tracking-tight">Handoff to live shift mode</h1>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-[#8B949E]">
-                Provisioning is complete. Review both surfaces, then lock the lane for the shift.
-              </p>
-              <div className="mt-6">
-                <ShiftPreview
-                  laneId={laneId}
-                  location={location}
-                  staffNote={staffNote}
-                  events={events}
-                  sqliteLive={sqliteLive}
-                  wanOutage={wanOutage}
-                  onVerify={() => pushStaffAction('cashier_verified', 'tag_verified', 'Tag verified. Lane clear.')}
-                  onOverride={() =>
-                    pushStaffAction('manager_override', 'override_recorded', 'Manager override recorded on local ledger.')
-                  }
-                />
-              </div>
-            </section>
-          )}
-
           <div className="mt-8 flex items-center justify-between border-t border-[#262C36] pt-4">
             <button
               type="button"
@@ -565,7 +471,11 @@ export default function App() {
             <button
               type="button"
               disabled={stage === 5 || !canAdvance}
-              onClick={() => setStage((stage + 1) as StageId)}
+              onClick={() => {
+                const next = (stage + 1) as StageId
+                if (next === 5) setRegisterMounted(true)
+                setStage(next)
+              }}
               className="inline-flex items-center gap-1 border border-[#3B82A6] bg-[#3B82A6]/15 px-3 py-2 text-sm disabled:cursor-not-allowed disabled:border-[#262C36] disabled:bg-transparent disabled:text-[#8B949E]"
             >
               Next
@@ -574,133 +484,132 @@ export default function App() {
           </div>
         </main>
       </div>
-    </div>
-  )
-}
+      </>
+      )}
 
-function ShiftPreview({
-  laneId,
-  location,
-  staffNote,
-  events,
-  sqliteLive,
-  wanOutage,
-  locked = false,
-  onVerify,
-  onOverride,
-  onUnlockRequest,
-}: {
-  laneId: string
-  location: string
-  staffNote: string
-  events: LedgerEvent[]
-  sqliteLive: boolean
-  wanOutage: boolean
-  locked?: boolean
-  onVerify: () => void
-  onOverride: () => void
-  onUnlockRequest?: () => void
-}) {
-  return (
-    <div className={locked ? 'min-h-screen' : ''}>
-      {locked && (
-        <div className="flex items-center gap-3 border-b border-[#262C36] px-4 py-3 lg:px-6">
-          <ApertureMark className="h-6 w-6" />
-          <div>
-            <p className="text-sm font-medium text-white">Clear Lane</p>
-            <p className="text-[11px] uppercase tracking-[0.16em] text-[#8B949E]">Shift mode · {laneId}</p>
+      {registerMounted && (
+        <div className={shiftLocked || stage === 5 ? '' : 'hidden'}>
+          <div
+            className={
+              shiftLocked
+                ? ''
+                : 'mx-auto grid max-w-[1600px] gap-6 px-4 py-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:px-6'
+            }
+          >
+            {!shiftLocked && (
+              <aside className="panel h-fit p-3">
+                <p className="px-2 pb-2 text-[11px] uppercase tracking-[0.16em] text-[#8B949E]">First boot</p>
+                <ol className="space-y-1">
+                  {STAGES.map((item) => {
+                    const active = item.id === stage
+                    const done = item.id < stage
+                    return (
+                      <li key={item.id}>
+                        <button
+                          type="button"
+                          onClick={() => go(item.id)}
+                          disabled={item.id > maxStage}
+                          className={`flex w-full items-start gap-3 px-2 py-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+                            active ? 'bg-[#0E1116] shadow-[inset_0_0_0_1px_#3B82A6]' : 'hover:bg-[#0E1116]'
+                          }`}
+                        >
+                          <span
+                            className={`mono mt-0.5 text-[11px] ${
+                              active ? 'text-[#38BDF8]' : done ? 'text-[#3d9b7a]' : 'text-[#8B949E]'
+                            }`}
+                          >
+                            {String(item.id + 1).padStart(2, '0')}
+                          </span>
+                          <span>
+                            <span className="block text-sm">{item.label}</span>
+                            <span className="block text-[11px] text-[#8B949E]">{item.detail}</span>
+                          </span>
+                        </button>
+                      </li>
+                    )
+                  })}
+                </ol>
+              </aside>
+            )}
+            <div>
+              {!shiftLocked && (
+                <div className="mb-4">
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#8B949E]">Stage 06</p>
+                  <h1 className="mt-2 text-2xl font-medium tracking-tight">Handoff to live shift mode</h1>
+                  <p className="mt-2 max-w-xl text-sm leading-6 text-[#8B949E]">
+                    Provisioning is complete. Run a sale on the register, then lock the lane for the shift.
+                  </p>
+                </div>
+              )}
+              <RegisterShift
+                key="live-register"
+                laneId={laneId}
+                location={location}
+                events={events}
+                wanOutage={wanOutage}
+                locked={shiftLocked}
+                onLedger={pushLedger}
+                onUnlockRequest={() => setShowUnlock(true)}
+              />
+              {!shiftLocked && (
+                <div className="mt-4 flex items-center justify-between border-t border-[#262C36] pt-4">
+                  <button
+                    type="button"
+                    onClick={() => go(4)}
+                    className="inline-flex items-center gap-1 border border-[#262C36] px-3 py-2 text-sm"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                    Back
+                  </button>
+                  <p className="mono text-[11px] text-[#8B949E]">
+                    {laneId} · {wanOutage ? 'WAN DOWN' : 'AIR-GAPPED'}
+                  </p>
+                  <span className="w-[72px]" />
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}
-    <div className={`grid gap-4 ${locked ? 'p-4 lg:grid-cols-2 lg:p-6' : 'lg:grid-cols-2'}`}>
-      <section className="panel p-4">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.16em] text-[#8B949E]">Staff / cashier surface</p>
-            <h2 className="mt-1 text-base font-medium">
-              {laneId} · {location}
-            </h2>
-          </div>
-          {locked && onUnlockRequest && (
-            <button
-              type="button"
-              onClick={onUnlockRequest}
-              className="inline-flex items-center gap-1.5 border border-[#262C36] px-2 py-1.5 text-[11px] text-[#8B949E] hover:border-[#3B82A6]"
-            >
-              <Lock className="h-3.5 w-3.5" />
-              Technician
-            </button>
-          )}
-        </div>
-        <div className="mt-4 border border-[#262C36] bg-[#0E1116] p-4">
-          <p className="text-sm leading-6">{staffNote}</p>
-          <p className="mt-2 text-xs text-[#8B949E]">Customer display remains unchanged.</p>
-        </div>
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={onVerify}
-            className="inline-flex items-center justify-center gap-1.5 border border-[#3B82A6] bg-[#3B82A6]/15 px-3 py-2 text-sm"
-          >
-            <Check className="h-3.5 w-3.5" />
-            Verify tag
-          </button>
-          <button
-            type="button"
-            onClick={onOverride}
-            className="border border-[#262C36] px-3 py-2 text-sm hover:border-[#C4A15A]"
-          >
-            Manager override
-          </button>
-        </div>
-        <div className="mt-4 flex items-center justify-between text-xs text-[#8B949E]">
-          <span className="inline-flex items-center gap-2">
-            <HardDrive className="h-3.5 w-3.5 text-[#3B82A6]" />
-            SQLite ledger
-          </span>
-          <span className="mono inline-flex items-center gap-1.5 text-[#3d9b7a]">
-            <span className={`h-1.5 w-1.5 rounded-full bg-[#3d9b7a] ${sqliteLive ? 'live-dot' : ''}`} />
-            LIVE
-          </span>
-        </div>
-        {wanOutage && (
-          <p className="mt-2 text-xs text-[#C4A15A]">WAN down. Local alerts continue on the store switch.</p>
-        )}
-        <ul className="mono mt-3 max-h-36 space-y-1 overflow-auto text-[11px] text-[#8B949E]">
-          {events.slice(0, 5).map((event) => (
-            <li key={event.id} className="flex justify-between gap-3 border-t border-[#262C36] py-1.5">
-              <span>
-                {event.time} · {event.type}
-              </span>
-              <span>{event.action}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
 
-      <section className="border border-[#262C36] bg-[#12171e] p-4">
-        <p className="text-[11px] uppercase tracking-[0.16em] text-[#8B949E]">Customer surface</p>
-        <h2 className="mt-1 text-base font-medium">Welcome</h2>
-        <p className="mt-2 text-sm leading-6 text-[#8B949E]">Please place items on the counter. Your cashier will assist you.</p>
-        <div className="mt-6 space-y-2">
-          {[
-            ['Canvas tote', '$28.00'],
-            ['Wool scarf', '$42.00'],
-            ['Ceramic mug', '$16.00'],
-          ].map(([name, price]) => (
-            <div key={name} className="flex justify-between border-b border-[#262C36] py-2 text-sm">
-              <span>{name}</span>
-              <span className="mono text-[#8B949E]">{price}</span>
+      {showUnlock && (
+        <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/50 p-4">
+          <div className="panel w-full max-w-sm p-5">
+            <p className="text-sm font-medium">Technician unlock</p>
+            <p className="mt-1 text-sm text-[#8B949E]">Enter the admin PIN to restore provisioning controls.</p>
+            <input
+              type="password"
+              value={unlockPin}
+              onChange={(e) => setUnlockPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              className="mono mt-4 w-full border border-[#262C36] bg-[#0E1116] px-3 py-2 text-sm outline-none focus:border-[#3B82A6]"
+              placeholder="Admin PIN"
+              inputMode="numeric"
+              autoComplete="current-password"
+            />
+            {unlockError && <p className="mt-2 text-xs text-[#C46B6B]">PIN did not match.</p>}
+            <div className="mt-4 flex gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowUnlock(false)
+                  setUnlockPin('')
+                  setUnlockError(false)
+                }}
+                className="flex-1 border border-[#262C36] px-3 py-2 text-sm"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={tryUnlock}
+                className="flex-1 border border-[#3B82A6] bg-[#3B82A6]/15 px-3 py-2 text-sm"
+              >
+                Unlock
+              </button>
             </div>
-          ))}
+          </div>
         </div>
-        <div className="mt-4 flex justify-between text-sm">
-          <span>Total</span>
-          <span className="mono">$86.00</span>
-        </div>
-        <p className="mt-8 text-xs text-[#8B949E]">Thank you for shopping with us.</p>
-      </section>
-    </div>
+      )}
     </div>
   )
 }

@@ -12,4 +12,4 @@ npm run dev
 
 Open [http://127.0.0.1:5174](http://127.0.0.1:5174).
 
-The six-stage provisioning ritual, WAN-outage simulation, and split-screen shift preview all run in the browser.
+The six-stage provisioning ritual, WAN-outage simulation, Toast-style retail register, tag-switch verification, and Lock for Shift all run in the browser.
