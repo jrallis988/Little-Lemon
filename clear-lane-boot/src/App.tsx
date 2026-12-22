@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { ApertureMark } from './components/ApertureMark'
 import { RegisterShift } from './components/RegisterShift'
+import { WelcomeScreen } from './components/WelcomeScreen'
 import type { CheckState, LedgerEvent, PeripheralId, StageId } from './types'
 
 const STAGES = [
@@ -99,6 +100,7 @@ export default function App() {
   const [unlockPin, setUnlockPin] = useState('')
   const [unlockError, setUnlockError] = useState(false)
   const [showUnlock, setShowUnlock] = useState(false)
+  const [welcomed, setWelcomed] = useState(false)
 
   const sealDone = sealIndex >= SEAL_CHECKS.length && powered
   const netDone = netIndex >= NET_CHECKS.length
@@ -159,6 +161,10 @@ export default function App() {
       return
     }
     setUnlockError(true)
+  }
+
+  if (!welcomed) {
+    return <WelcomeScreen onBegin={() => setWelcomed(true)} />
   }
 
   return (
