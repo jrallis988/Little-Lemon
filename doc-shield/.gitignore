@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.doc-shield/
+dist/
+build/
+benchmarks/results/work/
+benchmarks/results/*.json
+benchmarks/results/*.md
+!benchmarks/results/.gitkeep
+!benchmarks/results/latest.json
+!benchmarks/results/latest.md
