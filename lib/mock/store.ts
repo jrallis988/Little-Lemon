@@ -13,7 +13,10 @@ import type {
   ProfileTheme,
   StatusUpdate,
   UserAccount,
+  VibeActivityCategory,
+  VibeMoment,
 } from "../types";
+import { vibeMoments } from "./vibe-social";
 import { createThemeFromPreset } from "../themes";
 import { isValidUsername, slugifyUsername } from "../utils";
 import {
@@ -31,7 +34,13 @@ import {
   mockUsers,
 } from "./data";
 
-const STORAGE_KEY = "vibe-mock-store-v4";
+const STORAGE_KEY = "vibe-mock-store-v5";
+
+export interface VibeAttendance {
+  joined: boolean;
+  hereNow: boolean;
+  reminder: boolean;
+}
 
 export interface MockStoreState {
   users: UserAccount[];
@@ -49,6 +58,10 @@ export interface MockStoreState {
   mutedIds: string[];
   featuredFriends: Record<string, string[]>;
   reports: Report[];
+  vibeAttendance: Record<string, Record<string, VibeAttendance>>;
+  createdVibes: VibeMoment[];
+  extraVibeUpdates: Record<string, VibeMoment["updates"]>;
+  conversationReads: Record<string, Record<string, string>>;
 }
 
 function seed(): MockStoreState {
@@ -68,6 +81,10 @@ function seed(): MockStoreState {
     mutedIds: [],
     featuredFriends: structuredClone(mockFeaturedFriends),
     reports: [],
+    vibeAttendance: {},
+    createdVibes: [],
+    extraVibeUpdates: {},
+    conversationReads: {},
   };
 }
 
@@ -76,7 +93,15 @@ function load(): MockStoreState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return seed();
-    return { ...seed(), ...JSON.parse(raw) } as MockStoreState;
+    const parsed = JSON.parse(raw) as Partial<MockStoreState>;
+    return {
+      ...seed(),
+      ...parsed,
+      vibeAttendance: parsed.vibeAttendance || {},
+      createdVibes: parsed.createdVibes || [],
+      extraVibeUpdates: parsed.extraVibeUpdates || {},
+      conversationReads: parsed.conversationReads || {},
+    } as MockStoreState;
   } catch {
     return seed();
   }
@@ -113,6 +138,46 @@ export function subscribeMockStore(listener: () => void) {
 
 export function getMockSnapshot() {
   return getState();
+}
+
+function mergeVibe(vibe: VibeMoment, state: MockStoreState): VibeMoment {
+  const attendance = state.vibeAttendance[vibe.id] || {};
+  const attendeeIds = new Set(vibe.attendeeIds);
+  const hereNowIds = new Set(vibe.hereNowIds);
+  Object.entries(attendance).forEach(([userId, flags]) => {
+    if (flags.joined || flags.hereNow) attendeeIds.add(userId);
+    if (flags.hereNow) hereNowIds.add(userId);
+  });
+  return {
+    ...vibe,
+    attendeeIds: [...attendeeIds],
+    hereNowIds: [...hereNowIds],
+    updates: [...(state.extraVibeUpdates[vibe.id] || []), ...vibe.updates],
+  };
+}
+
+function upsertVibeAttendance(
+  vibeId: string,
+  userId: string,
+  flags: VibeAttendance
+) {
+  const state = getState();
+  const current = state.vibeAttendance[vibeId]?.[userId];
+  setState({
+    ...state,
+    vibeAttendance: {
+      ...state.vibeAttendance,
+      [vibeId]: {
+        ...(state.vibeAttendance[vibeId] || {}),
+        [userId]: {
+          joined: flags.joined || Boolean(current?.joined),
+          hereNow: flags.hereNow || Boolean(current?.hereNow && flags.joined),
+          reminder: flags.reminder || Boolean(current?.reminder),
+        },
+      },
+    },
+  });
+  return flags;
 }
 
 export const mockApi = {
@@ -519,11 +584,19 @@ export const mockApi = {
         ...notifications,
       ];
     }
+    const conversationReads = {
+      ...state.conversationReads,
+      [conversationId]: {
+        ...(state.conversationReads[conversationId] || {}),
+        [senderId]: now,
+      },
+    };
     setState({
       ...state,
       messages: [...state.messages, message],
       conversations,
       notifications,
+      conversationReads,
     });
     return message;
   },
@@ -614,6 +687,147 @@ export const mockApi = {
       ...state,
       mutedIds: Array.from(new Set([...state.mutedIds, userId])),
     });
+  },
+
+  markConversationRead(conversationId: string, userId: string) {
+    const now = new Date().toISOString();
+    const state = getState();
+    const conversationReads = {
+      ...state.conversationReads,
+      [conversationId]: {
+        ...(state.conversationReads[conversationId] || {}),
+        [userId]: now,
+      },
+    };
+    const notifications = state.notifications.map((notification) =>
+      notification.userId === userId &&
+      notification.href === `/messages/${conversationId}`
+        ? { ...notification, read: true }
+        : notification
+    );
+    setState({ ...state, conversationReads, notifications });
+  },
+
+  isConversationUnread(conversationId: string, userId: string) {
+    const state = getState();
+    const lastRead = state.conversationReads[conversationId]?.[userId];
+    return state.messages.some(
+      (message) =>
+        message.conversationId === conversationId &&
+        message.senderId !== userId &&
+        (!lastRead || message.createdAt > lastRead)
+    );
+  },
+
+  unreadConversationCount(userId: string) {
+    const state = getState();
+    return state.conversations.filter(
+      (conversation) =>
+        conversation.memberIds.includes(userId) &&
+        this.isConversationUnread(conversation.id, userId)
+    ).length;
+  },
+
+  listVibes(): VibeMoment[] {
+    const state = getState();
+    const byId = new Map<string, VibeMoment>();
+    [...vibeMoments, ...state.createdVibes].forEach((vibe) => {
+      byId.set(vibe.id, mergeVibe(vibe, state));
+    });
+    return [...byId.values()];
+  },
+
+  getVibe(vibeId: string) {
+    return this.listVibes().find((vibe) => vibe.id === vibeId);
+  },
+
+  joinVibe(vibeId: string, userId: string) {
+    return upsertVibeAttendance(vibeId, userId, {
+      joined: true,
+      hereNow: false,
+      reminder: false,
+    });
+  },
+
+  markHereNow(vibeId: string, userId: string) {
+    return upsertVibeAttendance(vibeId, userId, {
+      joined: true,
+      hereNow: true,
+      reminder: false,
+    });
+  },
+
+  setVibeReminder(vibeId: string, userId: string) {
+    return upsertVibeAttendance(vibeId, userId, {
+      joined: false,
+      hereNow: false,
+      reminder: true,
+    });
+  },
+
+  postVibeUpdate(vibeId: string, authorId: string, body: string) {
+    const update = {
+      id: `vu${Date.now()}`,
+      authorId,
+      body: body.trim(),
+      createdAt: new Date().toISOString(),
+    };
+    const state = getState();
+    setState({
+      ...state,
+      extraVibeUpdates: {
+        ...state.extraVibeUpdates,
+        [vibeId]: [update, ...(state.extraVibeUpdates[vibeId] || [])],
+      },
+    });
+    return update;
+  },
+
+  createVibe(input: {
+    hostId: string;
+    title: string;
+    category: VibeActivityCategory;
+    locationName: string;
+    schoolId?: string;
+    description?: string;
+  }) {
+    const now = new Date().toISOString();
+    const vibe: VibeMoment = {
+      id: `vibe-${Date.now()}`,
+      hostId: input.hostId,
+      title: input.title,
+      category: input.category,
+      status: "live",
+      coverUrl: `https://picsum.photos/seed/vibe-${Date.now()}/960/640`,
+      locationName: input.locationName || "Around school",
+      schoolId: input.schoolId,
+      startsAt: now,
+      attendeeIds: [input.hostId],
+      hereNowIds: [input.hostId],
+      description: input.description,
+      updates: [
+        {
+          id: `vu${Date.now()}`,
+          authorId: input.hostId,
+          body: "Just started this vibe. Come hang if you’re free.",
+          createdAt: now,
+        },
+      ],
+      visibility: "school",
+    };
+    const state = getState();
+    setState({
+      ...state,
+      createdVibes: [vibe, ...state.createdVibes],
+      vibeAttendance: {
+        ...state.vibeAttendance,
+        [vibe.id]: {
+          ...(state.vibeAttendance[vibe.id] || {}),
+          [input.hostId]: { joined: true, hereNow: true, reminder: false },
+        },
+      },
+    });
+    return vibe;
   },
 
   reactToFeedItem(itemId: string) {

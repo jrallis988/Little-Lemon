@@ -1,14 +1,11 @@
 "use client";
 
 import { useMemo } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth/AuthProvider";
-import {
-  unreadMessageCount,
-  unreadNonMessageCount,
-  usingMockSocial,
-} from "@/lib/social/api";
+import { unreadNonMessageCount, usingMockSocial } from "@/lib/social/api";
 import { useSocialStore } from "@/lib/social/useSocialStore";
+import { useMessagesStore } from "@/lib/messages/useMessagesStore";
 import { mockApi } from "@/lib/mock/store";
 import { AppShell } from "@/components/layout/AppShell";
 
@@ -21,23 +18,15 @@ export function AuthenticatedShell({
 }) {
   const { profile, logout, usingMock } = useAuth();
   const router = useRouter();
-  const pathname = usePathname();
   const social = useSocialStore();
+  const messages = useMessagesStore();
 
   const unreadNotifications = useMemo(() => {
     if (!profile) return 0;
     return unreadNonMessageCount(social.notifications, profile.userId);
   }, [social.notifications, profile]);
 
-  const unreadMessages = useMemo(() => {
-    if (!profile) return 0;
-    return unreadMessageCount(social.notifications, profile.userId);
-  }, [social.notifications, profile]);
-
-  const chrome =
-    pathname?.startsWith("/home") || pathname?.startsWith("/vibe")
-      ? "dark"
-      : "light";
+  const unreadMessages = messages.unreadConversationIds.length;
 
   if (!profile) return null;
 
@@ -47,7 +36,7 @@ export function AuthenticatedShell({
       unreadNotifications={unreadNotifications}
       unreadMessages={unreadMessages}
       mainClassName={mainClassName}
-      chrome={chrome}
+      chrome="light"
       onLogout={async () => {
         await logout();
         if (usingMock || usingMockSocial()) mockApi.logout();

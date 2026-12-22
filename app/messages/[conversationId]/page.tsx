@@ -16,7 +16,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { mockApi } from "@/lib/mock/store";
-import { profileByUserId, profilesByUserId, useMockStore } from "@/lib/mock/social";
+import { messageApi } from "@/lib/messages/api";
+import { useMessagesStore } from "@/lib/messages/useMessagesStore";
+import { socialApi } from "@/lib/social/api";
+import { useSocialStore } from "@/lib/social/useSocialStore";
 import type { Message, Profile, ReportTargetType } from "@/lib/types";
 
 type ReportTarget = {
@@ -41,27 +44,21 @@ export default function ConversationPage({
 
 function ConversationContent({ conversationId }: { conversationId: string }) {
   const { user, profile } = useAuth();
-  const state = useMockStore();
+  const social = useSocialStore();
+  const inbox = useMessagesStore();
   const router = useRouter();
   const [notice, setNotice] = React.useState<string | null>(null);
   const [reportTarget, setReportTarget] = React.useState<ReportTarget | null>(null);
 
-  const conversation = state.conversations.find((item) => item.id === conversationId);
+  const conversation = inbox.conversations.find((item) => item.id === conversationId);
 
+  const markRead = inbox.mutate;
   React.useEffect(() => {
     if (!user) return;
-    const unreadIds = state.notifications
-      .filter(
-        (notification) =>
-          notification.userId === user.id &&
-          !notification.read &&
-          notification.href === `/messages/${conversationId}`
-      )
-      .map((notification) => notification.id);
-    if (unreadIds.length) {
-      mockApi.markNotificationsRead(user.id, unreadIds);
-    }
-  }, [conversationId, state.notifications, user]);
+    void messageApi.markConversationRead(conversationId, user.id).then(() => {
+      markRead();
+    });
+  }, [conversationId, user, markRead]);
 
   if (!user || !profile) return null;
 
@@ -74,13 +71,15 @@ function ConversationContent({ conversationId }: { conversationId: string }) {
     );
   }
 
-  const messages = state.messages.filter(
+  const messages = inbox.messages.filter(
     (message) => message.conversationId === conversation.id
   );
-  const participants = profilesByUserId(state.profiles);
+  const participants = Object.fromEntries(
+    social.profiles.map((item) => [item.userId, item])
+  );
   const others = conversation.memberIds
     .filter((id) => id !== user.id)
-    .map((id) => profileByUserId(state.profiles, id))
+    .map((id) => social.profiles.find((item) => item.userId === id))
     .filter((item): item is Profile => Boolean(item));
   const primaryOther = others[0];
 
@@ -88,16 +87,19 @@ function ConversationContent({ conversationId }: { conversationId: string }) {
     setReportTarget({ targetType, targetId });
   };
 
-  const blockOther = () => {
+  const blockOther = async () => {
     if (!primaryOther) return;
-    mockApi.blockUser(user.id, primaryOther.userId);
+    await socialApi.blockUser(user.id, primaryOther.userId);
+    await social.refresh();
+    social.mutate();
     setNotice(`${primaryOther.displayName} was blocked.`);
     router.push("/messages");
   };
 
   const muteOther = () => {
     if (!primaryOther) return;
-    mockApi.muteUser(primaryOther.userId);
+    messageApi.muteUser(primaryOther.userId);
+    inbox.mutate();
     setNotice(`${primaryOther.displayName} was muted.`);
   };
 
@@ -119,12 +121,18 @@ function ConversationContent({ conversationId }: { conversationId: string }) {
           participants={participants}
           currentUser={profile}
           onSendMessage={(body) => {
-            mockApi.sendMessage(conversation.id, user.id, body);
+            void messageApi.sendMessage(conversation.id, user.id, body).then(() => {
+              void inbox.refresh();
+              inbox.mutate();
+            });
           }}
           onReportMessage={(message) => openReport("message", message.id)}
-          onDeleteMessage={(message: Message) =>
-            mockApi.deleteMessage(message.id, user.id)
-          }
+          onDeleteMessage={(message: Message) => {
+            void messageApi.deleteMessage(message.id, user.id).then(() => {
+              void inbox.refresh();
+              inbox.mutate();
+            });
+          }}
         />
       </div>
 
@@ -165,10 +173,10 @@ function ConversationContent({ conversationId }: { conversationId: string }) {
                   variant="secondary"
                   className="w-full"
                   onClick={muteOther}
-                  disabled={state.mutedIds.includes(primaryOther.userId)}
+                  disabled={inbox.mutedIds.includes(primaryOther.userId)}
                 >
                   <BellOff className="h-4 w-4" aria-hidden />
-                  {state.mutedIds.includes(primaryOther.userId) ? "Muted" : "Mute"}
+                  {inbox.mutedIds.includes(primaryOther.userId) ? "Muted" : "Mute"}
                 </Button>
                 <Button
                   variant="ghost"
@@ -178,7 +186,11 @@ function ConversationContent({ conversationId }: { conversationId: string }) {
                   <Flag className="h-4 w-4" aria-hidden />
                   Report member
                 </Button>
-                <Button variant="danger" className="w-full" onClick={blockOther}>
+                <Button
+                  variant="danger"
+                  className="w-full"
+                  onClick={() => void blockOther()}
+                >
                   <Ban className="h-4 w-4" aria-hidden />
                   Block member
                 </Button>

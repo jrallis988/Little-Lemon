@@ -11,12 +11,12 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import {
   activityCatalog,
-  vibeMoments,
   vibeProfiles,
   vibeSchools,
 } from "@/lib/mock/vibe-social";
 import type { VibeActivityCategory } from "@/lib/types";
 import { useAuth } from "@/lib/auth/AuthProvider";
+import { loopApi } from "@/lib/loop/api";
 import { cn } from "@/lib/utils";
 
 function StartVibeContent() {
@@ -41,12 +41,18 @@ function StartVibeContent() {
   }, [query]);
 
   const startVibe = () => {
-    const match =
-      vibeMoments.find((vibe) => vibe.category === selected) ?? vibeMoments[0];
-    setNotice(
-      `Draft started for ${activityCatalog.find((item) => item.id === selected)?.label}.`
-    );
-    window.setTimeout(() => router.push(`/vibe/${match.id}`), 600);
+    if (!currentProfile) return;
+    const activity = activityCatalog.find((item) => item.id === selected);
+    const vibe = loopApi.createVibe({
+      hostId: currentProfile.userId,
+      title: `${activity?.label ?? "Hangout"} with ${currentProfile.displayName}`,
+      category: selected,
+      locationName: location.trim() || currentSchool?.name || "Around school",
+      schoolId: currentProfile.schoolId,
+      description: `${currentProfile.displayName} started a ${activity?.label ?? "hangout"} vibe.`,
+    });
+    setNotice(`Started ${vibe.title}.`);
+    window.setTimeout(() => router.push(`/vibe/${vibe.id}`), 400);
   };
 
   return (

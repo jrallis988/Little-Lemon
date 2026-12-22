@@ -13,7 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Input } from "@/components/ui/Input";
 import { useAuth } from "@/lib/auth/AuthProvider";
-import { mockApi } from "@/lib/mock/store";
+import { messageApi } from "@/lib/messages/api";
 import { friendshipStatusFromData, socialApi } from "@/lib/social/api";
 import { useSocialStore } from "@/lib/social/useSocialStore";
 import type { Profile } from "@/lib/types";
@@ -70,8 +70,11 @@ function BrowseContent() {
     }
   };
 
-  const message = (target: Profile) => {
-    const conversation = mockApi.startConversation(user.id, target.userId);
+  const message = async (target: Profile) => {
+    const conversation = await messageApi.startConversation(
+      user.id,
+      target.userId
+    );
     router.push(`/messages/${conversation.id}`);
   };
 

@@ -688,3 +688,72 @@ create policy featured_manage_own on public.featured_friends
       where p.id = profile_id and p.user_id = auth.uid()
     )
   );
+
+-- Messaging RLS
+alter table public.conversations enable row level security;
+alter table public.conversation_members enable row level security;
+alter table public.messages enable row level security;
+
+drop policy if exists conversation_members_select_own on public.conversation_members;
+create policy conversation_members_select_own on public.conversation_members
+  for select using (
+    auth.uid() = user_id
+    or exists (
+      select 1 from public.conversation_members mine
+      where mine.conversation_id = conversation_members.conversation_id
+        and mine.user_id = auth.uid()
+    )
+  );
+
+drop policy if exists conversation_members_insert_self on public.conversation_members;
+create policy conversation_members_insert_self on public.conversation_members
+  for insert with check (auth.uid() is not null);
+
+drop policy if exists conversation_members_update_own on public.conversation_members;
+create policy conversation_members_update_own on public.conversation_members
+  for update using (auth.uid() = user_id);
+
+drop policy if exists conversations_select_member on public.conversations;
+create policy conversations_select_member on public.conversations
+  for select using (
+    exists (
+      select 1 from public.conversation_members m
+      where m.conversation_id = conversations.id and m.user_id = auth.uid()
+    )
+  );
+
+drop policy if exists conversations_insert_authenticated on public.conversations;
+create policy conversations_insert_authenticated on public.conversations
+  for insert with check (auth.uid() is not null);
+
+drop policy if exists conversations_update_member on public.conversations;
+create policy conversations_update_member on public.conversations
+  for update using (
+    exists (
+      select 1 from public.conversation_members m
+      where m.conversation_id = conversations.id and m.user_id = auth.uid()
+    )
+  );
+
+drop policy if exists messages_select_member on public.messages;
+create policy messages_select_member on public.messages
+  for select using (
+    exists (
+      select 1 from public.conversation_members m
+      where m.conversation_id = messages.conversation_id and m.user_id = auth.uid()
+    )
+  );
+
+drop policy if exists messages_insert_member on public.messages;
+create policy messages_insert_member on public.messages
+  for insert with check (
+    auth.uid() = sender_id
+    and exists (
+      select 1 from public.conversation_members m
+      where m.conversation_id = messages.conversation_id and m.user_id = auth.uid()
+    )
+  );
+
+drop policy if exists messages_delete_own on public.messages;
+create policy messages_delete_own on public.messages
+  for delete using (auth.uid() = sender_id);

@@ -27,7 +27,7 @@ export function LoopFilters({
               "shrink-0 rounded-full border px-4 py-2 text-sm font-black transition",
               selected
                 ? "border-brand-light bg-brand text-white shadow-[0_10px_30px_rgba(255,122,24,0.35)]"
-                : "border-white/10 bg-white/5 text-zinc-300 hover:border-brand-light/60 hover:text-white"
+                : "border-surface-border bg-white text-navy-700 hover:border-brand-light/60 hover:text-navy-900"
             )}
             onClick={() => onChange(filter.id)}
           >

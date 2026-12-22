@@ -56,7 +56,7 @@ Invite code during onboarding: `VIBE2026`
 3. In the Supabase SQL editor, run `supabase/schema.sql` (tables + auth trigger + RLS)
 4. Restart `npm run dev`
 
-When configured, signup/login/session/profile update use Supabase Auth, and **friends / notifications / blocks / featured friends** use Supabase tables. Loop, groups, events, messages threads, and uploads remain mock until those APIs are wired.
+When configured, signup/login/session/profile update use Supabase Auth. **Friends / notifications / blocks / featured friends / messages** use Supabase tables. Loop join, remind, I’m here, and newly started vibes persist in the local demo store. Groups, events RSVP, and uploads remain mock until those APIs are wired.
 
 ## Key routes
 
@@ -82,8 +82,11 @@ components/
   profile/           # Profile modules, bulletin, music, photos
 lib/
   auth/              # AuthProvider (mock or Supabase)
+  loop/              # Loop attendance + created vibes
+  messages/          # Dual-mode inbox API
   mock/              # Seed data + vibe-social (schools, moments, groups)
-  supabase/          # Browser/server clients, mappers, auth API
+  social/            # Dual-mode friends/notifications
+  supabase/          # Browser/server clients, mappers, auth/social/messages APIs
   types.ts           # Domain models
 middleware.ts        # Supabase session refresh (no-op in mock mode)
 supabase/schema.sql  # Postgres tables, auth trigger, RLS starter policies

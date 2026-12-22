@@ -12,25 +12,28 @@ export function StartingSoonRow({
   vibes,
   profiles,
   onRemind,
+  remindedIds = [],
 }: {
   vibes: VibeMoment[];
   profiles: Profile[];
   onRemind: (vibe: VibeMoment) => void;
+  remindedIds?: string[];
 }) {
   return (
     <div className="space-y-3">
       {vibes.map((vibe) => {
         const host = profiles.find((profile) => profile.userId === vibe.hostId);
+        const reminded = remindedIds.includes(vibe.id);
         return (
           <article
             key={vibe.id}
-            className="flex items-center gap-3 rounded-[18px] border border-white/10 bg-white/[0.04] p-3 text-white"
+            className="flex items-center gap-3 rounded-[18px] border border-surface-border bg-white p-3 text-navy-900"
           >
             <Link
               href={`/vibe/${vibe.id}`}
               className="flex min-w-0 flex-1 items-center gap-3 hover:no-underline"
             >
-              <div className="h-14 w-14 overflow-hidden rounded-[16px] bg-zinc-900">
+              <div className="h-14 w-14 overflow-hidden rounded-[16px] bg-surface-muted">
                 <img
                   src={vibe.coverUrl}
                   alt=""
@@ -39,12 +42,12 @@ export function StartingSoonRow({
                 />
               </div>
               <div className="min-w-0">
-                <h3 className="truncate text-sm font-black text-white">{vibe.title}</h3>
-                <p className="mt-1 flex items-center gap-1 text-xs text-zinc-400">
-                  <Clock3 className="h-3.5 w-3.5 text-brand-light" aria-hidden />
+                <h3 className="truncate text-sm font-black text-navy-900">{vibe.title}</h3>
+                <p className="mt-1 flex items-center gap-1 text-xs text-navy-500">
+                  <Clock3 className="h-3.5 w-3.5 text-brand" aria-hidden />
                   {formatDateTime(vibe.startsAt)}
                 </p>
-                <p className="mt-1 truncate text-xs text-zinc-500">
+                <p className="mt-1 truncate text-xs text-navy-500">
                   {vibe.locationName}
                 </p>
               </div>
@@ -56,8 +59,9 @@ export function StartingSoonRow({
               size="sm"
               className="rounded-full border-brand-light bg-brand text-white hover:bg-brand-light"
               onClick={() => onRemind(vibe)}
+              disabled={reminded}
             >
-              Remind
+              {reminded ? "Set" : "Remind"}
             </Button>
           </article>
         );

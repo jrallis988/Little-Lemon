@@ -15,8 +15,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Input } from "@/components/ui/Input";
 import { useAuth } from "@/lib/auth/AuthProvider";
-import { mockApi } from "@/lib/mock/store";
 import { mutualFriendCount } from "@/lib/mock/social";
+import { messageApi } from "@/lib/messages/api";
 import {
   friendProfilesFromData,
   friendshipStatusFromData,
@@ -80,8 +80,11 @@ function FriendsContent() {
   });
   const featuredIds = state.featuredFriends[profile.id] ?? [];
 
-  const startConversation = (friend: Profile) => {
-    const conversation = mockApi.startConversation(user.id, friend.userId);
+  const startConversation = async (friend: Profile) => {
+    const conversation = await messageApi.startConversation(
+      user.id,
+      friend.userId
+    );
     router.push(`/messages/${conversation.id}`);
   };
 

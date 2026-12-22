@@ -9,13 +9,14 @@ import { AuthenticatedShell } from "@/components/auth/AuthenticatedShell";
 import { RequireAuth } from "@/components/auth/RequireAuth";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Input } from "@/components/ui/Input";
 import { useAuth } from "@/lib/auth/AuthProvider";
-import { mockApi } from "@/lib/mock/store";
-import { friendProfiles, profileByUserId, useMockStore } from "@/lib/mock/social";
+import { messageApi } from "@/lib/messages/api";
+import { useMessagesStore } from "@/lib/messages/useMessagesStore";
+import { friendProfilesFromData } from "@/lib/social/api";
+import { useSocialStore } from "@/lib/social/useSocialStore";
 import { formatRelativeTime } from "@/lib/utils";
 import type { Conversation, Profile } from "@/lib/types";
 
@@ -31,21 +32,21 @@ export default function MessagesPage() {
 
 function MessagesContent() {
   const { user } = useAuth();
-  const state = useMockStore();
+  const social = useSocialStore();
+  const inbox = useMessagesStore();
   const router = useRouter();
   const [query, setQuery] = React.useState("");
+  const [error, setError] = React.useState("");
 
   if (!user) return null;
 
-  const friends = friendProfiles(state, user.id);
-  const conversations = state.conversations
-    .filter((conversation) => conversation.memberIds.includes(user.id))
-    .sort(
-      (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
-    );
+  const friends = friendProfilesFromData(social, user.id);
+  const conversations = [...inbox.conversations].sort(
+    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+  );
   const visibleConversations = conversations.filter((conversation) => {
     const participants = conversation.memberIds
-      .map((id) => profileByUserId(state.profiles, id))
+      .map((id) => social.profiles.find((profile) => profile.userId === id))
       .filter((profile): profile is Profile => Boolean(profile));
     const haystack = [
       conversation.lastMessagePreview,
@@ -57,9 +58,18 @@ function MessagesContent() {
     return haystack.includes(query.toLowerCase().trim());
   });
 
-  const start = (friend: Profile) => {
-    const conversation = mockApi.startConversation(user.id, friend.userId);
-    router.push(`/messages/${conversation.id}`);
+  const start = async (friend: Profile) => {
+    try {
+      const conversation = await messageApi.startConversation(
+        user.id,
+        friend.userId
+      );
+      await inbox.refresh();
+      inbox.mutate();
+      router.push(`/messages/${conversation.id}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not start conversation.");
+    }
   };
 
   return (
@@ -70,6 +80,12 @@ function MessagesContent() {
           Search conversations, catch unread messages, and start a new thread.
         </p>
       </div>
+
+      {error ? (
+        <div className="rounded-card border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+          {error}
+        </div>
+      ) : null}
 
       <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
         <Card>
@@ -90,13 +106,8 @@ function MessagesContent() {
                     key={conversation.id}
                     conversation={conversation}
                     currentUserId={user.id}
-                    profiles={state.profiles}
-                    unread={state.notifications.some(
-                      (notification) =>
-                        notification.userId === user.id &&
-                        !notification.read &&
-                        notification.href === `/messages/${conversation.id}`
-                    )}
+                    profiles={social.profiles}
+                    unread={inbox.unreadConversationIds.includes(conversation.id)}
                   />
                 ))}
               </div>
@@ -105,6 +116,8 @@ function MessagesContent() {
                 icon={Search}
                 title="No conversations found"
                 description="Try another search, or start a new conversation."
+                actionLabel="Find people"
+                actionHref="/browse"
               />
             )}
           </CardContent>
@@ -121,7 +134,7 @@ function MessagesContent() {
                   <button
                     key={friend.id}
                     type="button"
-                    onClick={() => start(friend)}
+                    onClick={() => void start(friend)}
                     className="flex w-full items-center gap-3 rounded-card border border-surface-border bg-white p-2 text-left transition hover:border-brand/50 hover:bg-brand-soft"
                   >
                     <Avatar
@@ -169,7 +182,7 @@ function ConversationLink({
 }) {
   const others = conversation.memberIds
     .filter((id) => id !== currentUserId)
-    .map((id) => profileByUserId(profiles, id))
+    .map((id) => profiles.find((profile) => profile.userId === id))
     .filter((profile): profile is Profile => Boolean(profile));
   const title = others.length
     ? others.map((profile) => profile.displayName).join(", ")
@@ -183,7 +196,10 @@ function ConversationLink({
       }`}
     >
       <div className="flex -space-x-2">
-        {(others.length ? others : profiles.filter((p) => p.userId === currentUserId))
+        {(others.length
+          ? others
+          : profiles.filter((p) => p.userId === currentUserId)
+        )
           .slice(0, 3)
           .map((profile) => (
             <Avatar

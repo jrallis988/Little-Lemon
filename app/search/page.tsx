@@ -14,8 +14,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Input } from "@/components/ui/Input";
 import { useAuth } from "@/lib/auth/AuthProvider";
-import { getMockSnapshot, mockApi } from "@/lib/mock/store";
+import { getMockSnapshot } from "@/lib/mock/store";
 import { profileByUserId } from "@/lib/mock/social";
+import { messageApi } from "@/lib/messages/api";
 import { friendshipStatusFromData, socialApi } from "@/lib/social/api";
 import { useSocialStore } from "@/lib/social/useSocialStore";
 import { formatDate } from "@/lib/utils";
@@ -87,8 +88,11 @@ function SearchContent() {
     }
   };
 
-  const message = (profile: Profile) => {
-    const conversation = mockApi.startConversation(user.id, profile.userId);
+  const message = async (profile: Profile) => {
+    const conversation = await messageApi.startConversation(
+      user.id,
+      profile.userId
+    );
     router.push(`/messages/${conversation.id}`);
   };
 

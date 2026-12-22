@@ -10,22 +10,24 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import {
   scheduledSchoolEvents,
-  vibeMoments,
   vibeProfiles,
   vibeSchools,
 } from "@/lib/mock/vibe-social";
+import { listLoopVibes } from "@/lib/loop/api";
+import { useLoopStore } from "@/lib/loop/useLoopStore";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { formatDateTime } from "@/lib/utils";
 
 function EventsContent() {
   const { profile } = useAuth();
+  const { vibes } = useLoopStore();
   const [notice, setNotice] = useState("");
   const currentProfile =
     vibeProfiles.find((item) => item.userId === profile?.userId) ?? profile;
 
   const upcomingVibes = useMemo(
     () =>
-      vibeMoments
+      (vibes.length ? vibes : listLoopVibes())
         .filter((vibe) => vibe.status !== "ended")
         .map((vibe) => ({
           id: vibe.id,
@@ -38,7 +40,7 @@ function EventsContent() {
           href: `/vibe/${vibe.id}`,
           source: "vibe" as const,
         })),
-    []
+    [vibes]
   );
 
   const events = [...upcomingVibes, ...scheduledSchoolEvents.map((event) => ({

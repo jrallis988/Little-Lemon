@@ -26,6 +26,7 @@ import {
   useMockStore,
 } from "@/lib/mock/social";
 import { socialApi } from "@/lib/social/api";
+import { messageApi } from "@/lib/messages/api";
 import { themeToCssVars } from "@/lib/themes";
 import { cn, formatDate } from "@/lib/utils";
 import type {
@@ -195,8 +196,9 @@ export default function ProfilePage({
       setNotice(`${target.displayName} only accepts messages from friends.`);
       return;
     }
-    const conversation = mockApi.startConversation(currentProfile.userId, target.userId);
-    router.push(`/messages/${conversation.id}`);
+    void messageApi
+      .startConversation(currentProfile.userId, target.userId)
+      .then((conversation) => router.push(`/messages/${conversation.id}`));
   };
 
   const toggleFollow = () => {

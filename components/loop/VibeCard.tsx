@@ -20,6 +20,8 @@ export function VibeCard({
   profiles,
   school,
   onJoin,
+  joined = false,
+  reminded = false,
   compact = false,
   className,
 }: {
@@ -27,6 +29,8 @@ export function VibeCard({
   profiles: Profile[];
   school?: School;
   onJoin?: (vibe: VibeMoment) => void;
+  joined?: boolean;
+  reminded?: boolean;
   compact?: boolean;
   className?: string;
 }) {
@@ -42,7 +46,7 @@ export function VibeCard({
   return (
     <article
       className={cn(
-        "overflow-hidden rounded-[20px] border border-white/10 bg-zinc-950 text-white shadow-[0_18px_60px_rgba(0,0,0,0.32)]",
+        "overflow-hidden rounded-[20px] border border-surface-border bg-white text-navy-900 shadow-card",
         compact ? "min-w-[280px]" : "min-w-[310px]",
         className
       )}
@@ -82,13 +86,13 @@ export function VibeCard({
       </Link>
 
       <div className="space-y-4 p-4">
-        <div className="flex items-start justify-between gap-3 text-sm text-zinc-300">
+        <div className="flex items-start justify-between gap-3 text-sm text-navy-700">
           <div className="min-w-0 space-y-1">
             <p className="flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 text-brand-light" aria-hidden />
+              <MapPin className="h-4 w-4 text-brand" aria-hidden />
               <span className="truncate">{vibe.locationName}</span>
             </p>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-navy-500">
               {live ? formatRelativeTime(vibe.startsAt) : formatDateTime(vibe.startsAt)}
               {vibe.distanceLabel ? ` · ${vibe.distanceLabel}` : ""}
             </p>
@@ -98,7 +102,7 @@ export function VibeCard({
               name={host.displayName}
               src={host.avatarUrl}
               size="sm"
-              className="border-white/20"
+              className="border-surface-border"
             />
           ) : null}
         </div>
@@ -112,11 +116,11 @@ export function VibeCard({
                   name={profile.displayName}
                   src={profile.avatarUrl}
                   size="xs"
-                  className="border-2 border-zinc-950"
+                  className="border-2 border-white"
                 />
               ))}
             </div>
-            <p className="mt-2 flex items-center gap-1 text-xs font-bold text-zinc-400">
+            <p className="mt-2 flex items-center gap-1 text-xs font-bold text-navy-500">
               <Users className="h-3.5 w-3.5" aria-hidden />
               {hereNow.length > 0
                 ? `${hereNow.length} here now`
@@ -127,8 +131,9 @@ export function VibeCard({
             size="sm"
             className="rounded-full border-brand-light bg-brand px-4 text-white hover:bg-brand-light"
             onClick={() => onJoin?.(vibe)}
+            disabled={live ? joined : reminded}
           >
-            {live ? "Join" : "Remind me"}
+            {live ? (joined ? "Joined" : "Join") : reminded ? "Reminded" : "Remind me"}
           </Button>
         </div>
       </div>

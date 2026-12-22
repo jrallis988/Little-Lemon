@@ -11,16 +11,12 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Textarea } from "@/components/ui/Textarea";
-import {
-  vibeMoments,
-  vibeProfiles,
-  vibeSchools,
-} from "@/lib/mock/vibe-social";
-import type { Profile, VibeMoment } from "@/lib/types";
+import { vibeProfiles, vibeSchools } from "@/lib/mock/vibe-social";
+import type { Profile } from "@/lib/types";
 import { useAuth } from "@/lib/auth/AuthProvider";
+import { loopApi } from "@/lib/loop/api";
+import { useLoopStore } from "@/lib/loop/useLoopStore";
 import { formatDateTime, formatRelativeTime } from "@/lib/utils";
-
-type LocalUpdate = VibeMoment["updates"][number];
 
 function profileMap(profiles: Profile[]) {
   return profiles.reduce<Record<string, Profile>>((acc, profile) => {
@@ -32,13 +28,13 @@ function profileMap(profiles: Profile[]) {
 function VibeDetailContent() {
   const params = useParams<{ vibeId: string }>();
   const { profile } = useAuth();
-  const vibe = vibeMoments.find((item) => item.id === params.vibeId);
+  useLoopStore();
+  const vibe = loopApi.getVibe(params.vibeId);
   const profilesByUserId = useMemo(() => profileMap(vibeProfiles), []);
   const currentProfile =
     vibeProfiles.find((item) => item.userId === profile?.userId) ?? profile;
   const [notice, setNotice] = useState("");
   const [body, setBody] = useState("");
-  const [localUpdates, setLocalUpdates] = useState<LocalUpdate[]>([]);
 
   if (!vibe) {
     return (
@@ -69,8 +65,13 @@ function VibeDetailContent() {
   const hereNowProfiles = vibe.hereNowIds
     .map((id) => profilesByUserId[id])
     .filter((item): item is Profile => Boolean(item));
-  const allUpdates = [...localUpdates, ...vibe.updates];
   const live = vibe.status === "live";
+  const hereNow = Boolean(
+    currentProfile && vibe.hereNowIds.includes(currentProfile.userId)
+  );
+  const reminded = Boolean(
+    currentProfile && loopApi.hasReminder(vibe.id, currentProfile.userId)
+  );
 
   const notify = (message: string) => {
     setNotice(message);
@@ -82,23 +83,15 @@ function VibeDetailContent() {
       notify("Write a quick update first.");
       return;
     }
-    setLocalUpdates([
-      {
-        id: `local-${Date.now()}`,
-        authorId: currentProfile.userId,
-        body: body.trim(),
-        createdAt: new Date().toISOString(),
-      },
-      ...localUpdates,
-    ]);
+    loopApi.postUpdate(vibe.id, currentProfile.userId, body);
     setBody("");
     notify("Update posted to this vibe.");
   };
 
   return (
-    <AuthenticatedShell mainClassName="max-w-6xl bg-zinc-950 text-white">
+    <AuthenticatedShell mainClassName="max-w-6xl">
       <div className="space-y-5">
-        <section className="overflow-hidden rounded-[28px] border border-white/10 bg-black shadow-[0_24px_80px_rgba(0,0,0,0.35)]">
+        <section className="overflow-hidden rounded-[28px] border border-surface-border bg-white shadow-card">
           <div className="relative h-[360px]">
             <img src={vibe.coverUrl} alt="" className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
@@ -118,7 +111,7 @@ function VibeDetailContent() {
               <h1 className="mt-2 max-w-3xl font-display text-4xl font-black text-white sm:text-6xl">
                 {vibe.title}
               </h1>
-              <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-zinc-300">
+              <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-zinc-200">
                 <span className="inline-flex items-center gap-1">
                   <MapPin className="h-4 w-4 text-brand-light" aria-hidden />
                   {vibe.locationName}
@@ -138,23 +131,31 @@ function VibeDetailContent() {
 
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
           <main className="space-y-5">
-            <section className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5">
-              <h2 className="font-display text-2xl font-black text-white">
+            <section className="rounded-[24px] border border-surface-border bg-white p-5 shadow-card">
+              <h2 className="font-display text-2xl font-black text-navy-900">
                 Live details
               </h2>
-              <p className="mt-3 leading-7 text-zinc-300">{vibe.description}</p>
+              <p className="mt-3 leading-7 text-navy-700">{vibe.description}</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Button
                   className="rounded-full border-brand-light bg-brand text-white hover:bg-brand-light"
-                  onClick={() =>
-                    notify(live ? "You are marked here." : "Reminder saved.")
-                  }
+                  disabled={live ? hereNow : reminded}
+                  onClick={() => {
+                    if (!currentProfile) return;
+                    if (live) {
+                      loopApi.markHereNow(vibe.id, currentProfile.userId);
+                      notify("You are marked here.");
+                      return;
+                    }
+                    loopApi.setReminder(vibe.id, currentProfile.userId);
+                    notify("Reminder saved.");
+                  }}
                 >
-                  {live ? "I'm here" : "Remind me"}
+                  {live ? (hereNow ? "You're here" : "I'm here") : reminded ? "Reminded" : "Remind me"}
                 </Button>
                 <Button
                   variant="secondary"
-                  className="rounded-full border-white/10 bg-white/10 text-white hover:bg-white/15"
+                  className="rounded-full"
                   onClick={() => notify("Invite link copied for your friends.")}
                 >
                   <Share2 className="h-4 w-4" aria-hidden />
@@ -162,7 +163,7 @@ function VibeDetailContent() {
                 </Button>
                 <Button
                   variant="ghost"
-                  className="rounded-full text-zinc-200 hover:bg-white/10"
+                  className="rounded-full"
                   onClick={() => notify("You will get updates from this vibe.")}
                 >
                   <BellPlus className="h-4 w-4" aria-hidden />
@@ -171,8 +172,8 @@ function VibeDetailContent() {
               </div>
             </section>
 
-            <section className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5">
-              <h2 className="font-display text-2xl font-black text-white">
+            <section className="rounded-[24px] border border-surface-border bg-white p-5 shadow-card">
+              <h2 className="font-display text-2xl font-black text-navy-900">
                 Updates
               </h2>
               <div className="mt-4 space-y-3">
@@ -180,7 +181,7 @@ function VibeDetailContent() {
                   value={body}
                   onChange={(event) => setBody(event.target.value)}
                   placeholder="Drop a quick update for everyone joining..."
-                  className="min-h-24 border-white/10 bg-black/30 text-white placeholder:text-zinc-500"
+                  className="min-h-24"
                 />
                 <Button
                   className="rounded-full border-brand-light bg-brand text-white hover:bg-brand-light"
@@ -192,12 +193,12 @@ function VibeDetailContent() {
               </div>
 
               <div className="mt-6 space-y-4">
-                {allUpdates.map((update) => {
+                {vibe.updates.map((update) => {
                   const author = profilesByUserId[update.authorId];
                   return (
                     <article
                       key={update.id}
-                      className="rounded-[20px] border border-white/10 bg-black/25 p-4"
+                      className="rounded-[20px] border border-surface-border bg-surface-muted p-4"
                     >
                       <div className="flex gap-3">
                         {author ? (
@@ -209,14 +210,14 @@ function VibeDetailContent() {
                         ) : null}
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <p className="font-black text-white">
+                            <p className="font-black text-navy-900">
                               {author?.displayName ?? "Vibe update"}
                             </p>
-                            <span className="text-xs text-zinc-500">
+                            <span className="text-xs text-navy-500">
                               {formatRelativeTime(update.createdAt)}
                             </span>
                           </div>
-                          <p className="mt-2 leading-6 text-zinc-300">{update.body}</p>
+                          <p className="mt-2 leading-6 text-navy-700">{update.body}</p>
                           {update.photoUrl ? (
                             <img
                               src={update.photoUrl}
@@ -235,9 +236,9 @@ function VibeDetailContent() {
           </main>
 
           <aside className="space-y-5">
-            <section className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5">
-              <h2 className="flex items-center gap-2 font-display text-2xl font-black text-white">
-                <UsersRound className="h-5 w-5 text-brand-light" aria-hidden />
+            <section className="rounded-[24px] border border-surface-border bg-white p-5 shadow-card">
+              <h2 className="flex items-center gap-2 font-display text-2xl font-black text-navy-900">
+                <UsersRound className="h-5 w-5 text-brand" aria-hidden />
                 Who&apos;s here
               </h2>
               <div className="mt-4 space-y-3">
@@ -246,7 +247,7 @@ function VibeDetailContent() {
                     <Link
                       key={attendee.id}
                       href={`/profile/${attendee.username}`}
-                      className="flex items-center gap-3 rounded-[18px] border border-white/10 bg-black/25 p-3 hover:border-brand-light/60 hover:no-underline"
+                      className="flex items-center gap-3 rounded-[18px] border border-surface-border bg-surface-muted p-3 hover:border-brand-light/60 hover:no-underline"
                     >
                       <Avatar
                         name={attendee.displayName}
@@ -256,10 +257,10 @@ function VibeDetailContent() {
                         showOnlineIndicator
                       />
                       <span className="min-w-0">
-                        <span className="block truncate font-black text-white">
+                        <span className="block truncate font-black text-navy-900">
                           {attendee.displayName}
                         </span>
-                        <span className="text-xs text-zinc-500">
+                        <span className="text-xs text-navy-500">
                           {vibe.hereNowIds.includes(attendee.userId)
                             ? "Here now"
                             : "Interested"}
