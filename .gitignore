@@ -7,6 +7,7 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
+node_modules/
 
 # testing
 /coverage
@@ -17,6 +18,8 @@
 
 # production
 /build
+dist/
+.cache/
 
 # misc
 .DS_Store
@@ -25,6 +28,9 @@
 .env*.local
 .expo/
 index.js
+.vscode/
+.idea/
+*.log
 
 # debug
 npm-debug.log*
@@ -34,3 +40,4 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
