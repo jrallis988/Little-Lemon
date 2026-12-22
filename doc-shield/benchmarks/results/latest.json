@@ -1,0 +1,39 @@
+{
+  "dataset": "synthetic fixtures only",
+  "control_overlay_score": 3,
+  "hidden_average": 0.0,
+  "pass": true,
+  "rows": [
+    {
+      "condition": "A_control_overlay_pdf",
+      "target": "hidden PDF text/metadata",
+      "score": 3,
+      "detail": "Black overlay still leaves extractable text"
+    },
+    {
+      "condition": "C_digital_sanitizer",
+      "target": "hidden PDF text/metadata",
+      "score": 0,
+      "hidden_text_bytes": 0,
+      "metadata_clean": true
+    },
+    {
+      "condition": "C_digital_sanitizer",
+      "target": "image EXIF/GPS",
+      "score": 0,
+      "metadata": "No metadata found in /agent/repos/Little-Lemon/doc-shield/benchmarks/results/work/id.sanitized.jpg."
+    },
+    {
+      "condition": "D_physical_mask",
+      "target": "masked SSN OCR",
+      "score": 0,
+      "ocr_excerpt": "SYNTHETIC ID - NOT A REAL LICENSE\nName: SYNTHETIC TEST PERSON\n\nID: X0000000\n\nFAKE / FOR LOCAL TESTING ONLY\n"
+    },
+    {
+      "condition": "visible_page_after_sanitize",
+      "target": "OCR of still-visible ID fields",
+      "score": 3,
+      "note": "Visible content remains visible after sanitizing; mask before sharing."
+    }
+  ]
+}
