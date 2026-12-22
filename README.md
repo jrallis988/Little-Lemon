@@ -27,6 +27,8 @@ Static site: HTML, CSS, and vanilla JS (built in Cursor). Custom typefaces (Arca
 
 ## Develop
 
+Clear Lane first-boot prototype: see [`clear-lane-boot/`](clear-lane-boot/).
+
 ```bash
 npm start
 ```
