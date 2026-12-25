@@ -1,5 +1,5 @@
 # dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -10,17 +10,25 @@
 
 # testing
 /coverage
+morgan-bright/coverage
 
 # next.js
-/.next/
+.next/
+morgan-bright/.next/
 /out/
+morgan-bright/out/
 
 # production
 /build
+dist/
+.cache/
 
 # misc
 .DS_Store
 *.pem
+.vscode/
+.idea/
+*.log
 
 # debug
 npm-debug.log*
@@ -31,10 +39,14 @@ yarn-error.log*
 # env files
 .env*.local
 .env
+morgan-bright/.env*.local
+morgan-bright/.env
 
 # lead capture storage
 /data
+morgan-bright/data
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+morgan-bright/next-env.d.ts

@@ -1,43 +1,64 @@
-# Morgan Bright
+# Artistic Fountain
 
-Portfolio case study: a multi-page **product website** for a fictional academic-software brand. The site explains how the platform works in classrooms, schools, and districts. Plans, demos, and pricing remain as one section of the site.
+Independent design venture portfolio — digital media, graphic design, visual identity, and creative media projects.
 
-## What this demonstrates
+## Dual-track separation
 
-- Product-first IA (home → features → about → FAQ), with sales pages kept intact
-- Product UI mockup, workflow, and role-based classroom / school / district views
-- McGraw Hill–style visual system (navy/red, Plus Jakarta Sans)
-- Next.js App Router, TypeScript, Tailwind
+| Track | Home | Houses |
+| --- | --- | --- |
+| **Creative** | Artistic Fountain (this repo) | Visual media, graphic identity, conceptual design, client design services |
+| **Engineering** | Developer portfolio (separate) | Back-end systems, Python/FastAPI, AI/RAG applications |
+
+See `STATUS.md` for the full status report.
 
 ## Stack
 
-- Next.js (App Router)
-- TypeScript
-- Tailwind CSS
+Static site: HTML, CSS, and vanilla JS (built in Cursor). Custom typefaces (Arcanite Slab, Goudy Heavyface) plus Inter for body copy.
 
 ## Pages
 
-- `/` — product homepage
-- `/features` — diagnostics, modules, dashboards
-- `/about` — mission and product story
-- `/faq` — platform questions
-- `/plans` — Classroom / School / District pricing + comparison
-- `/demo` — demo and pricing request forms (portfolio demo mode)
-- `/contact` — sales contact form
-- `/privacy` — sample privacy policy
-- `/terms` — sample terms of use
+- `index.html` — home (hero, designer, services, portfolio, blog, contact)
+- `nh-dmv/` — conceptual redesign of the New Hampshire DMV website (civic UX case study)
+- `morgan-bright/` — Morgan Bright academic-software product website (Next.js case study)
+- `services/` — detail pages for each service offering
+- `blog/` — blog index and post pages (content can be drafted in Blaze AI)
+- `privacy.html` — privacy policy
+- `terms.html` — terms & conditions
+- `resume.pdf` — downloadable resume
 
 ## Develop
 
 ```bash
+npm start
+```
+
+Opens a local static server at [http://localhost:3000](http://localhost:3000).
+
+Or open `index.html` directly in a browser.
+
+Morgan Bright lives in `morgan-bright/`:
+
+```bash
+cd morgan-bright
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+## Structure
 
-Forms POST to `/api/leads`. They validate, rate-limit, and show a success state. They do **not** notify a real sales team unless you optionally set `FORM_WEBHOOK_URL` or `RESEND_API_KEY`.
-
-## Optional env
-
-Copy `.env.example` only if you want a custom site URL or optional analytics. Nothing is required to run the demo.
+```
+.
+├── index.html
+├── privacy.html
+├── terms.html
+├── styles.css
+├── STATUS.md
+├── favicon.svg
+├── resume.pdf
+├── services/
+├── blog/
+├── nh-dmv/
+├── morgan-bright/
+├── images/
+└── *.otf          # brand fonts
+```
