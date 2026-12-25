@@ -19,6 +19,7 @@ Static site: HTML, CSS, and vanilla JS (built in Cursor). Custom typefaces (Arca
 
 - `index.html` — home (hero, designer, services, portfolio, blog, contact)
 - `nh-dmv/` — conceptual redesign of the New Hampshire DMV website (civic UX case study)
+- `morgan-bright/` — Morgan Bright academic-software product website (Next.js case study)
 - `services/` — detail pages for each service offering
 - `blog/` — blog index and post pages (content can be drafted in Blaze AI)
 - `privacy.html` — privacy policy
@@ -35,6 +36,14 @@ Opens a local static server at [http://localhost:3000](http://localhost:3000).
 
 Or open `index.html` directly in a browser.
 
+Morgan Bright lives in `morgan-bright/`:
+
+```bash
+cd morgan-bright
+npm install
+npm run dev
+```
+
 ## Structure
 
 ```
@@ -48,6 +57,8 @@ Or open `index.html` directly in a browser.
 ├── resume.pdf
 ├── services/
 ├── blog/
+├── nh-dmv/
+├── morgan-bright/
 ├── images/
 └── *.otf          # brand fonts
 ```
