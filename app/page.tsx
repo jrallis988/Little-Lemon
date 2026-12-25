@@ -4,23 +4,24 @@ import { Hero } from "@/components/Hero";
 import { AudiencePathways } from "@/components/AudiencePathways";
 import { CurriculumCard } from "@/components/CurriculumCard";
 import { SocialProof } from "@/components/SocialProof";
-import { features as siteFeatures } from "@/lib/site";
+import { FaqSection } from "@/components/FaqSection";
+import { capabilities, features as siteFeatures, productFaqs } from "@/lib/site";
 
-const buyingSteps = [
+const workflowSteps = [
   {
-    step: "1",
-    title: "See the platform",
-    body: "Review the core features teachers use every day: diagnose, assign, adapt, and track.",
+    step: "01",
+    title: "Diagnose",
+    body: "Screen for skill gaps and learning-style mismatches so the next lesson starts from evidence.",
   },
   {
-    step: "2",
-    title: "Choose a plan",
-    body: "Compare Classroom, School, and District licenses based on seats, reporting, and rollout needs.",
+    step: "02",
+    title: "Adapt",
+    body: "Assign a module that teaches the same skill through a different pathway.",
   },
   {
-    step: "3",
-    title: "Buy with confidence",
-    body: "Request a demo or pricing conversation so sales can match the right software package to your setting.",
+    step: "03",
+    title: "Monitor",
+    body: "Watch mastery, regroup students, and share a clear picture with families and support teams.",
   },
 ];
 
@@ -29,46 +30,32 @@ export default function HomePage() {
     <>
       <Hero />
 
-      <AudiencePathways />
+      <section className="border-b border-line bg-white">
+        <div className="mx-auto grid max-w-site grid-cols-2 gap-3 px-5 py-5 text-center text-sm font-semibold text-navy sm:grid-cols-3 sm:px-8 lg:grid-cols-6">
+          {capabilities.map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+        </div>
+      </section>
 
-      <SocialProof />
-
-      <section id="approach" className="bg-paper-warm">
+      <section id="how-it-works" className="bg-paper-warm">
         <div className="mx-auto max-w-site px-5 py-16 sm:px-8 sm:py-24">
-          <p className="section-label">Approach</p>
+          <p className="section-label">How it works</p>
           <h2 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-navy text-balance sm:text-4xl">
-            Academic software built around how students actually learn.
+            A classroom workflow teachers can follow every week.
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-mute">
-            Morgan Bright is a sales-ready learning platform for teachers,
-            schools, and districts. It turns learning differences into actionable
-            instructional decisions instead of leaving educators to invent a new
-            system from scratch.
+            Morgan Bright is built around the work of intervention: find the
+            barrier, try another path, and check whether the student moved.
           </p>
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                term: "Diagnose",
-                definition:
-                  "Pinpoint the academic barrier and the learning-style mismatch slowing a student down.",
-              },
-              {
-                term: "Adapt",
-                definition:
-                  "Assign software-guided lessons that reach the same skill through more than one instructional pathway.",
-              },
-              {
-                term: "Monitor",
-                definition:
-                  "Use clear dashboards and reports to decide who needs reteaching, regrouping, or advancement.",
-              },
-            ].map((item) => (
-              <div key={item.term} className="rounded bg-white p-6 shadow-card">
-                <div className="mb-4 h-1 w-10 bg-accent" />
-                <h3 className="text-xl font-bold text-navy">{item.term}</h3>
+            {workflowSteps.map((item) => (
+              <div key={item.step} className="rounded bg-white p-6 shadow-card">
+                <p className="text-sm font-bold text-accent">{item.step}</p>
+                <h3 className="mt-2 text-xl font-bold text-navy">{item.title}</h3>
                 <p className="mt-2 text-base leading-relaxed text-mute">
-                  {item.definition}
+                  {item.body}
                 </p>
               </div>
             ))}
@@ -76,21 +63,23 @@ export default function HomePage() {
         </div>
       </section>
 
+      <AudiencePathways />
+
       <section id="features" className="bg-white">
         <div className="mx-auto max-w-site px-5 py-16 sm:px-8 sm:py-24">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="section-label">Platform features</p>
               <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy text-balance sm:text-4xl">
-                Everything schools look for in academic support software.
+                The tools teachers use when one approach is not enough.
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-mute">
-                Clear diagnostics, adaptive instruction, and progress monitoring
-                in one platform teachers can buy, launch, and use.
+                Diagnostics, adaptive lessons, and progress monitoring live in
+                one product—so the next instructional decision is easier to make.
               </p>
             </div>
-            <Link href="/plans" className="btn-outline shrink-0 self-start">
-              Compare plans
+            <Link href="/features" className="btn-outline shrink-0 self-start">
+              View all features
             </Link>
           </div>
 
@@ -105,28 +94,29 @@ export default function HomePage() {
                 items={[...card.items]}
                 imageSrc={card.imageSrc}
                 imageAlt={card.imageAlt}
-                href="/demo"
-                ctaLabel="Request a demo"
+                href="/features"
+                ctaLabel="See this feature"
               />
             ))}
           </div>
         </div>
       </section>
 
+      <SocialProof />
+
       <section className="bg-navy text-white">
         <div className="mx-auto grid max-w-site items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-2 lg:gap-14">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.08em] text-white/70">
-              Why schools buy it
+              Why it exists
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-              A focused software purchase with a clear classroom job.
+              Software with a clear classroom job.
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-white/80">
-              Morgan Bright is not another broad content library. It is academic
-              software designed to help educators identify learning hurdles,
-              personalize instruction, and prove progress — then buy the plan
-              that fits their setting.
+              Morgan Bright is built for the moment a student stalls. Teachers
+              get a diagnosis, another way to teach the same skill, and a record
+              of what happened next.
             </p>
             <Link href="/about" className="btn-primary mt-8">
               About Morgan Bright
@@ -144,40 +134,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="buy" className="bg-paper-warm">
-        <div className="mx-auto max-w-site px-5 py-16 sm:px-8 sm:py-24">
-          <p className="section-label">How to buy</p>
-          <h2 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-navy text-balance sm:text-4xl">
-            A simple path from interest to purchase.
-          </h2>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-mute">
-            Explore the platform, compare license plans, then request pricing or
-            a demo. Sales will help you choose Classroom, School, or District.
-          </p>
+      <FaqSection
+        faqs={productFaqs}
+        heading="Questions educators ask about the platform"
+        description="How Morgan Bright works in a classroom, a school, or across a district."
+      />
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {buyingSteps.map((item) => (
-              <div key={item.step} className="rounded bg-white p-6 shadow-card">
-                <p className="text-sm font-bold text-accent">Step {item.step}</p>
-                <h3 className="mt-2 text-xl font-bold text-navy">{item.title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-mute">
-                  {item.body}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 max-w-2xl rounded bg-white p-8 shadow-card sm:p-10">
-            <h3 className="text-2xl font-bold tracking-tight text-navy text-balance">
-              Ready to buy Morgan Bright for your classroom, school, or district?
-            </h3>
+      <section className="bg-paper-warm">
+        <div className="mx-auto max-w-site px-5 py-16 sm:px-8 sm:py-20">
+          <div className="max-w-2xl rounded bg-white p-8 shadow-card sm:p-10">
+            <p className="section-label">Plans</p>
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-navy text-balance sm:text-3xl">
+              When you are ready to bring Morgan Bright to a classroom, school,
+              or district.
+            </h2>
             <p className="mt-4 text-lg leading-relaxed text-mute">
-              Tell us your setting and we’ll send plan recommendations, pricing
-              guidance, and demo options.
+              Licensing, quotes, and demos live on the Plans pages. The rest of
+              the site is here to show how the software works.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/demo?type=pricing" className="btn-primary">
-                Get pricing
+              <Link href="/plans" className="btn-primary">
+                View plans
               </Link>
               <Link href="/demo" className="btn-outline">
                 Request a demo

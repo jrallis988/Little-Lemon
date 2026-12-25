@@ -1,14 +1,21 @@
-import { faqs } from "@/lib/site";
+import { productFaqs } from "@/lib/site";
+
+type FaqItem = {
+  question: string;
+  answer: string;
+};
 
 type FaqSectionProps = {
+  faqs?: readonly FaqItem[];
   heading?: string;
   description?: string;
   className?: string;
 };
 
 export function FaqSection({
-  heading = "Questions schools ask before buying",
-  description = "Clear answers on pilots, pricing, implementation, and what happens after you reach out.",
+  faqs = productFaqs,
+  heading = "Questions educators ask about the platform",
+  description = "How Morgan Bright works in a classroom, a school, or across a district.",
   className = "bg-white",
 }: FaqSectionProps) {
   const jsonLd = {
@@ -37,7 +44,10 @@ export function FaqSection({
 
         <dl className="mt-10 divide-y divide-line border-y border-line">
           {faqs.map((faq) => (
-            <div key={faq.question} className="py-6 sm:grid sm:grid-cols-[1fr_1.4fr] sm:gap-8">
+            <div
+              key={faq.question}
+              className="py-6 sm:grid sm:grid-cols-[1fr_1.4fr] sm:gap-8"
+            >
               <dt className="text-lg font-bold text-navy">{faq.question}</dt>
               <dd className="mt-2 text-base leading-relaxed text-mute sm:mt-0">
                 {faq.answer}

@@ -35,17 +35,6 @@ export function Navbar() {
         scrolled || open ? "shadow-card" : "shadow-none"
       }`}
     >
-      <div className="border-b border-navy bg-navy text-white">
-        <div className="mx-auto flex h-9 max-w-site items-center justify-end gap-5 px-5 text-xs font-medium sm:px-8">
-          <Link href="/contact" className="transition-opacity hover:opacity-80">
-            Sales support
-          </Link>
-          <Link href="/demo" className="transition-opacity hover:opacity-80">
-            Request demo
-          </Link>
-        </div>
-      </div>
-
       <nav
         className="mx-auto flex h-[4.25rem] max-w-site items-center justify-between px-5 sm:px-8"
         aria-label="Primary"
@@ -77,11 +66,8 @@ export function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <Link href="/plans" className="btn-outline !py-2">
-            Compare plans
-          </Link>
-          <Link href="/demo?type=pricing" className="btn-primary !py-2">
-            Get pricing
+          <Link href="/features" className="btn-primary !py-2">
+            Explore the platform
           </Link>
         </div>
 
@@ -128,11 +114,8 @@ export function Navbar() {
             ))}
           </ul>
           <div className="flex flex-col gap-3 px-5 pb-6 sm:px-8">
-            <Link href="/plans" className="btn-outline">
-              Compare plans
-            </Link>
-            <Link href="/demo?type=pricing" className="btn-primary">
-              Get pricing
+            <Link href="/features" className="btn-primary">
+              Explore the platform
             </Link>
           </div>
         </div>

@@ -21,7 +21,7 @@ export default function PrivacyPage() {
           {site.portfolio ? (
             <p className="rounded border border-line bg-paper-warm p-4 text-sm">
               {site.portfolioNote} This page shows the legal pattern a live
-              sales site would ship; form submissions are not stored as a
+              product site would ship; form submissions are not stored as a
               production CRM record.
             </p>
           ) : null}

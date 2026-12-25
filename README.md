@@ -1,12 +1,12 @@
 # Morgan Bright
 
-Portfolio case study: a multi-page academic software **sales website** for a fictional brand. It shows how a classroom / school / district product would be marketed and sold — not a live company or student-facing app.
+Portfolio case study: a multi-page **product website** for a fictional academic-software brand. The site explains how the platform works in classrooms, schools, and districts. Plans, demos, and pricing remain as one section of the site.
 
 ## What this demonstrates
 
-- Education-software sales IA (home → features → plans → demo/pricing → contact)
-- McGraw Hill–style visual system (navy/red, Plus Jakarta Sans, full-bleed hero)
-- Plan comparison, FAQ, and lead-form UX
+- Product-first IA (home → features → about → FAQ), with sales pages kept intact
+- Product UI mockup, workflow, and role-based classroom / school / district views
+- McGraw Hill–style visual system (navy/red, Plus Jakarta Sans)
 - Next.js App Router, TypeScript, Tailwind
 
 ## Stack
@@ -17,11 +17,12 @@ Portfolio case study: a multi-page academic software **sales website** for a fic
 
 ## Pages
 
-- `/` — sales homepage
-- `/features` — platform features
+- `/` — product homepage
+- `/features` — diagnostics, modules, dashboards
+- `/about` — mission and product story
+- `/faq` — platform questions
 - `/plans` — Classroom / School / District pricing + comparison
 - `/demo` — demo and pricing request forms (portfolio demo mode)
-- `/about` — positioning + sample social proof
 - `/contact` — sales contact form
 - `/privacy` — sample privacy policy
 - `/terms` — sample terms of use

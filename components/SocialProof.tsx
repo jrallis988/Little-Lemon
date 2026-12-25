@@ -4,13 +4,13 @@ export function SocialProof() {
   return (
     <section className="border-y border-line bg-white">
       <div className="mx-auto max-w-site px-5 py-16 sm:px-8 sm:py-20">
-        <p className="section-label">Social proof pattern</p>
+        <p className="section-label">From the classroom</p>
         <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-navy text-balance">
-          The quotes schools would expect before a software purchase.
+          What educators notice when the next step is clearer.
         </h2>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-mute">
-          Sample testimonials for this concept — illustrating how a live sales
-          site would build trust.
+          Sample quotes for this portfolio concept, showing how teachers and
+          school leaders would describe the product.
         </p>
 
         <dl className="mt-10 grid gap-6 sm:grid-cols-3">

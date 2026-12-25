@@ -3,6 +3,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { LeadForm } from "@/components/LeadForm";
 import { PageHero } from "@/components/PageHero";
 import { normalizePlanInterest, type LeadType } from "@/lib/leads";
+import { salesFaqs } from "@/lib/site";
 
 type DemoPageProps = {
   searchParams?: Promise<{
@@ -80,7 +81,12 @@ export default async function DemoPage({ searchParams }: DemoPageProps) {
         </div>
       </section>
 
-      <FaqSection className="bg-paper-warm" />
+      <FaqSection
+        faqs={salesFaqs}
+        heading="Questions schools ask before a demo or quote"
+        description="What happens after you reach out, and how licensing usually works."
+        className="bg-paper-warm"
+      />
     </>
   );
 }

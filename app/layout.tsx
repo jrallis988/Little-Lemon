@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     "education software",
     "learning styles",
     "adaptive instruction",
-    "school software sales",
+    "progress monitoring",
   ],
   openGraph: {
     title: "Morgan Bright | Academic Software for Schools",

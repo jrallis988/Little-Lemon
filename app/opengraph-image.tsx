@@ -42,14 +42,14 @@ export default function OpenGraphImage() {
               maxWidth: 920,
             }}
           >
-            Academic software schools buy to personalize intervention.
+            See the learner. Change the path. Track the progress.
           </div>
           <div style={{ fontSize: 28, opacity: 0.92, maxWidth: 860 }}>
             Diagnose learning hurdles. Adapt instruction. Track progress.
           </div>
         </div>
         <div style={{ fontSize: 22, opacity: 0.85 }}>
-          Classroom · School · District plans
+          Diagnostics · Adaptive lessons · Progress monitoring
         </div>
       </div>
     ),

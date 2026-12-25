@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FaqSection } from "@/components/FaqSection";
 import { PageHero } from "@/components/PageHero";
-import { planComparison, plans } from "@/lib/site";
+import { planComparison, plans, salesFaqs } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Plans & Pricing",
@@ -151,7 +151,12 @@ export default function PlansPage() {
         </div>
       </section>
 
-      <FaqSection className="bg-paper-warm" />
+      <FaqSection
+        faqs={salesFaqs}
+        heading="Questions schools ask before buying"
+        description="Clear answers on pilots, pricing, billing, and what happens after you reach out."
+        className="bg-paper-warm"
+      />
     </>
   );
 }

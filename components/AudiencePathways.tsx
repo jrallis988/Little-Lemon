@@ -29,26 +29,26 @@ const plans: Plan[] = [
     id: "classroom",
     label: "Classroom",
     eyebrow: "Best for individual teachers",
-    title: "A classroom license for teachers who need flexible intervention tools now.",
+    title: "A classroom workspace for teachers who need flexible intervention tools now.",
     description:
       "Give one teacher a full software workspace: learner diagnostics, adaptive lesson paths, and progress tracking for their own students.",
-    cta: { href: "/demo?type=pricing&plan=Classroom", label: "Get classroom pricing" },
+    cta: { href: "/features", label: "Explore classroom tools" },
     cards: [
       {
         title: "Teacher workspace",
         description:
           "Set up classes, assign diagnostics, and launch lessons from one simple teacher dashboard.",
         kind: "plan",
-        eyebrow: "Classroom license",
+        eyebrow: "Classroom",
         items: [
           "1 teacher seat",
           "Up to 35 student profiles",
           "Class-level reporting",
         ],
-        href: "/plans#classroom",
+        href: "/features",
         imageSrc: "/images/card-diagnostic.jpg",
         imageAlt: "Teacher reviewing student progress on academic software",
-        ctaLabel: "See classroom plan",
+        ctaLabel: "See the teacher workspace",
       },
       {
         title: "Adaptive lesson library",
@@ -88,26 +88,26 @@ const plans: Plan[] = [
     id: "school",
     label: "School",
     eyebrow: "Best for campuses and intervention teams",
-    title: "A school license for shared use across teachers, grades, and support staff.",
+    title: "Shared tools for campuses and intervention teams.",
     description:
       "Standardize diagnostics and intervention workflows across a campus while giving leaders visibility into student progress.",
-    cta: { href: "/demo?type=pricing&plan=School", label: "Get school pricing" },
+    cta: { href: "/features", label: "See school workflows" },
     cards: [
       {
         title: "Multi-teacher access",
         description:
           "Equip classroom teachers and interventionists with shared tools, consistent workflows, and aligned reporting.",
         kind: "plan",
-        eyebrow: "School license",
+        eyebrow: "School",
         items: [
           "Multiple teacher seats",
           "Shared student records",
           "Campus implementation guide",
         ],
-        href: "/plans#school",
+        href: "/features",
         imageSrc: "/images/card-diagnostic.jpg",
         imageAlt: "School staff collaborating around instructional software",
-        ctaLabel: "See school plan",
+        ctaLabel: "See multi-teacher tools",
       },
       {
         title: "Intervention team workflows",
@@ -147,26 +147,26 @@ const plans: Plan[] = [
     id: "district",
     label: "District",
     eyebrow: "Best for multi-school rollout",
-    title: "A district license for consistent academic support software across schools.",
+    title: "Consistent academic support software across schools.",
     description:
-      "Deploy Morgan Bright with centralized administration, implementation support, and reporting built for district decision-makers.",
-    cta: { href: "/demo?type=pricing&plan=District", label: "Talk to district sales" },
+      "Give districts centralized administration, implementation support, and reporting built for leadership decisions.",
+    cta: { href: "/features", label: "See district tools" },
     cards: [
       {
         title: "Centralized administration",
         description:
           "Manage schools, seats, and permissions from one district control layer while keeping classroom tools simple for teachers.",
         kind: "plan",
-        eyebrow: "District license",
+        eyebrow: "District",
         items: [
           "Multi-school provisioning",
           "Role-based access",
           "District onboarding support",
         ],
-        href: "/plans#district",
+        href: "/features",
         imageSrc: "/images/card-diagnostic.jpg",
         imageAlt: "District team reviewing academic software rollout",
-        ctaLabel: "See district plan",
+        ctaLabel: "See administration tools",
       },
       {
         title: "Implementation support",
@@ -179,10 +179,10 @@ const plans: Plan[] = [
           "Rollout timeline guidance",
           "Ongoing success check-ins",
         ],
-        href: "/plans#district",
+        href: "/features",
         imageSrc: "/images/card-modules.jpg",
         imageAlt: "Educators in software training session",
-        ctaLabel: "Ask about rollout",
+        ctaLabel: "See rollout support",
       },
       {
         title: "District insights",
@@ -226,12 +226,12 @@ export function AudiencePathways() {
   }
 
   return (
-    <section id="plans" className="bg-white">
+    <section id="who-its-for" className="bg-white">
       <div className="border-b border-line bg-paper-warm">
         <div
           className="mx-auto flex max-w-site gap-1 overflow-x-auto px-5 sm:px-8"
           role="tablist"
-          aria-label="Software plans"
+          aria-label="Who Morgan Bright is for"
           onKeyDown={onTabKeyDown}
         >
           {plans.map((plan) => {

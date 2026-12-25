@@ -2,7 +2,7 @@ export const site = {
   name: "Morgan Bright",
   tagline: "Academic software for classrooms, schools, and districts",
   description:
-    "Buy Morgan Bright academic software to diagnose learning hurdles, adapt instruction, and track progress.",
+    "Morgan Bright academic software helps teachers diagnose learning hurdles, adapt instruction, and track progress.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://morganbright.learn",
   email: process.env.NEXT_PUBLIC_SALES_EMAIL ?? "sales@morganbright.learn",
   phone: process.env.NEXT_PUBLIC_SALES_PHONE ?? "(603) 555-0148",
@@ -12,14 +12,24 @@ export const site = {
   /** Fictional brand for a UI/UX portfolio case study — not a live product. */
   portfolio: true,
   portfolioNote:
-    "Portfolio concept. Morgan Bright is a fictional education-software brand built to demonstrate sales-site design, not a live company.",
+    "Portfolio concept. Morgan Bright is a fictional education-software brand built to demonstrate product-site design, not a live company.",
 };
 
 export const navLinks = [
   { href: "/features", label: "Features" },
-  { href: "/plans", label: "Plans" },
   { href: "/about", label: "About" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/plans", label: "Plans" },
   { href: "/contact", label: "Contact" },
+] as const;
+
+export const capabilities = [
+  "Learning diagnostics",
+  "Four learning pathways",
+  "Adaptive lesson modules",
+  "Class dashboards",
+  "Family-ready reports",
+  "School and district views",
 ] as const;
 
 export const plans = [
@@ -141,7 +151,7 @@ export const testimonials = [
     role: "Curriculum Director",
     org: "Lakeside Charter Network",
     quote:
-      "The purchasing path was simple: classroom pilot first, then school rollout. Sales understood our timeline and seat counts.",
+      "We could see classroom use and student movement in one place, then decide whether a wider rollout made sense.",
   },
 ] as const;
 
@@ -184,7 +194,35 @@ export const planComparison = [
   },
 ] as const;
 
-export const faqs = [
+export const productFaqs = [
+  {
+    question: "What is Morgan Bright?",
+    answer:
+      "Morgan Bright is academic software that helps teachers diagnose learning hurdles, assign adaptive lessons, and monitor student progress in one workspace.",
+  },
+  {
+    question: "Who is it for?",
+    answer:
+      "Classroom teachers use it with their own students. Schools use shared records and campus reporting. Districts use it to keep intervention consistent across schools.",
+  },
+  {
+    question: "Does it replace the teacher?",
+    answer:
+      "No. The platform surfaces evidence and next-step options. Teachers still choose the pathway, grouping, and whether a student needs reteaching or extension.",
+  },
+  {
+    question: "What are the four learning pathways?",
+    answer:
+      "Lessons can be assigned through visual, auditory, kinesthetic, and verbal routes so a student can meet the same skill from another direction.",
+  },
+  {
+    question: "How long does setup take?",
+    answer:
+      "A Classroom teacher can usually create a class, run a first diagnostic, and assign a module in under 30 minutes. School and district rollouts add account setup and training.",
+  },
+] as const;
+
+export const salesFaqs = [
   {
     question: "Can we pilot before a full campus purchase?",
     answer:
@@ -196,19 +234,9 @@ export const faqs = [
       "School plans are quoted by teacher seats and rollout scope. Typical campuses land between $2,400 and $6,000 per year. Share your seat count for a firm quote.",
   },
   {
-    question: "How long does implementation take?",
-    answer:
-      "Most Classroom teachers are productive in under 30 minutes. School and District rollouts usually include a short onboarding window for accounts, training, and first diagnostics.",
-  },
-  {
     question: "How do purchasing and billing work?",
     answer:
       "Classroom can be billed annually. School and District are quoted annually and can run through purchase order, invoice, or your preferred procurement process.",
-  },
-  {
-    question: "Is this site the student product, and what about student data?",
-    answer:
-      "This website is the sales and information site. Student learning data lives in the product application after purchase. Contact sales for product privacy, security, and district IT questions.",
   },
   {
     question: "What happens after I request a demo or pricing?",
@@ -216,3 +244,6 @@ export const faqs = [
       "Sales follows up within one business day to confirm goals, timeline, and the right license tier—then schedules a walkthrough, sends pricing guidance, or both.",
   },
 ] as const;
+
+/** @deprecated Use productFaqs or salesFaqs */
+export const faqs = productFaqs;

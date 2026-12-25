@@ -7,18 +7,18 @@ const columns = [
     title: "Product",
     links: [
       { href: "/features", label: "Platform features" },
-      { href: "/plans#classroom", label: "Classroom plan" },
-      { href: "/plans#school", label: "School plan" },
-      { href: "/plans#district", label: "District plan" },
+      { href: "/#how-it-works", label: "How it works" },
+      { href: "/about", label: "About Morgan Bright" },
+      { href: "/faq", label: "FAQ" },
     ],
   },
   {
-    title: "Buy",
+    title: "Plans",
     links: [
+      { href: "/plans", label: "Compare plans" },
       { href: "/demo", label: "Request a demo" },
       { href: "/demo?type=pricing", label: "Get pricing" },
       { href: "/contact", label: "Contact sales" },
-      { href: "/about", label: "About Morgan Bright" },
     ],
   },
   {
@@ -44,8 +44,8 @@ export function Footer() {
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
             Academic software that helps teachers diagnose learning hurdles,
-            adapt instruction, and track progress across classroom, school, and
-            district plans.
+            adapt instruction, and track progress in classrooms, schools, and
+            districts.
           </p>
           <p className="mt-4 text-sm text-white/55">{site.address}</p>
         </div>
@@ -88,7 +88,7 @@ export function Footer() {
           <p>
             {site.portfolio
               ? site.portfolioNote
-              : "Sales site for classroom, school, and district academic software."}
+              : "Academic software for classrooms, schools, and districts."}
           </p>
         </div>
       </div>
